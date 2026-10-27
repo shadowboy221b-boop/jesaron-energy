@@ -1,6 +1,6 @@
 /* ====== CLIENT DETAILS: edit only this block ====== */
 const SITE = {
-  phone: "",            // WhatsApp / call number with country code, digits only, e.g. "919876543210"
+  phone: "919360721393",          // WhatsApp / call number with country code, digits only, e.g. "919876543210"
   email: "",            // e.g. "info@jesaronenergy.com"
   area: "Tamil Nadu"    // service area shown in the contact box
 };
