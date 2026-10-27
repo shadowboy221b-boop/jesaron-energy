@@ -36,7 +36,7 @@ wa.href = SITE.phone ? `${waBase}?text=${encodeURIComponent("Hi Jesaron Energy, 
 if (!SITE.phone) wa.removeAttribute("target");
 const ph = $("[data-phone]"), ml = $("[data-mail]");
 if (SITE.phone) { ph.textContent = "+" + SITE.phone.replace(/^(\d{2})(\d+)$/, "$1 $2"); ph.href = "tel:+" + SITE.phone; }
-if (SITE.email) { ml.textContent = SITE.email; ml.href = "mailto:" + SITE.email; }
+if (SITE.email) { ml.textContent = SITE.email; ml.href = "mailto:" + SITE.email; } else ml.closest("li").hidden = true;
 $("[data-area]").textContent = SITE.area;
 
 /* ---------- hero scene: build roof panels ---------- */
