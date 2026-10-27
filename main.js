@@ -100,13 +100,21 @@ if (!still) {
 
 /* ---------- count-up ---------- */
 function countUp(el) {
-  const to = +el.dataset.count, suf = el.dataset.suffix || "", t0 = performance.now(), dur = 1800;
+  const to = +el.dataset.count, t0 = performance.now(), dur = 1800;
   (function f(t) {
     const k = Math.min(1, (t - t0) / dur), e = 1 - Math.pow(1 - k, 3);
-    el.textContent = Math.round(to * e) + suf;
-    if (k < 1) requestAnimationFrame(f);
+    el.textContent = Math.round(to * e) + suffixOf(el);
+    if (k < 1) requestAnimationFrame(f); else el.dataset.done = "1";
   })(t0);
 }
+const ta = () => document.documentElement.lang === "ta";
+const suffixOf = el => (ta() ? el.dataset.suffixTa : el.dataset.suffix) || "";
+// language switched: refresh text that JavaScript writes itself
+addEventListener("langchange", () => {
+  $$("[data-count][data-done]").forEach(el => el.textContent = el.dataset.count + suffixOf(el));
+  $$("#kw,#area,#gen").forEach(el => delete el.dataset.v);
+  calc();
+});
 
 /* ---------- reveal on scroll ---------- */
 $$(".card,.why div,.faq details,.calc,.docs,.form,.head,.day-grid>div:first-child").forEach(el => el.classList.add("rv"));
@@ -141,7 +149,7 @@ function calc() {
   const kw = Math.max(1, Math.round(u / 120 * 2) / 2);   // ~120 units per kW per month
   $("#uOut").textContent = u;
   tween($("#kw"), kw, v => (Math.round(v * 2) / 2) + " kW");
-  tween($("#area"), kw * 100, v => Math.round(v) + " sq ft");
+  tween($("#area"), kw * 100, v => Math.round(v) + (ta() ? " சதுர அடி" : " sq ft"));
   tween($("#gen"), kw * 120, v => Math.round(v));
   $("#bar").style.width = Math.min(100, kw / 12.5 * 100) + "%";
   const pct = (u - unitsIn.min) / (unitsIn.max - unitsIn.min) * 100;
@@ -150,7 +158,7 @@ function calc() {
 unitsIn.addEventListener("input", calc);
 calc();
 $("#calcCta").addEventListener("click", () => {
-  $("#enq [name=usage]").value = unitsIn.value + " units/month";
+  $("#enq [name=usage]").value = unitsIn.value + " units/month";   // goes to WhatsApp, kept in English
 });
 
 /* ---------- enquiry form -> WhatsApp ---------- */

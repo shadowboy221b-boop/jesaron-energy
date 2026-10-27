@@ -9,7 +9,7 @@
 <link rel="icon" href="favicon.png" type="image/png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Noto+Sans+Tamil:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
@@ -29,6 +29,7 @@
       <a href="#process">Process</a>
       <a href="#subsidy">Subsidy</a>
       <a href="#faq">FAQ</a>
+      <button class="lang" id="lang" type="button" aria-label="தமிழுக்கு மாற்று">தமிழ்</button>
       <a class="btn btn-sm" href="#contact">Free site visit</a>
     </nav>
     <button class="burger" id="burger" aria-label="Menu" aria-expanded="false"><span></span><span></span></button>
@@ -131,9 +132,9 @@
 <!-- FACT STRIP -->
 <section class="strip">
   <div class="wrap strip-in">
-    <div><b data-count="120" data-suffix=" units">0</b><span>made per month by 1 kW of solar</span></div>
-    <div><b data-count="100" data-suffix=" sq ft">0</b><span>shadow-free roof needed per kW</span></div>
-    <div><b data-count="25" data-suffix="+ yrs">0</b><span>typical life of a solar panel</span></div>
+    <div><b data-count="120" data-suffix=" units" data-suffix-ta=" யூனிட்">0</b><span>made per month by 1 kW of solar</span></div>
+    <div><b data-count="100" data-suffix=" sq ft" data-suffix-ta=" சதுர அடி">0</b><span>shadow-free roof needed per kW</span></div>
+    <div><b data-count="25" data-suffix="+ yrs" data-suffix-ta="+ ஆண்டுகள்">0</b><span>typical life of a solar panel</span></div>
     <div><b>₹0</b><span>for the site visit and quotation</span></div>
   </div>
 </section>
@@ -367,5 +368,6 @@
 </a>
 
 <script src="main.js"></script>
+<script src="i18n.js"></script>
 </body>
 </html>
