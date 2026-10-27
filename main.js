@@ -175,3 +175,10 @@ $("#enq").addEventListener("submit", e => {
   ].filter(Boolean).join("\n");
   window.open(`${waBase}?text=${encodeURIComponent(msg)}`, "_blank", "noopener");
 });
+
+/* ---------- size tabs ---------- */
+$$("#tabs button").forEach(b => b.addEventListener("click", () => {
+  $$("#tabs button").forEach(x => x.classList.toggle("on", x === b));
+  const f = b.dataset.f;
+  $$("#pkGrid .pk").forEach(c => c.classList.toggle("hide", f !== "all" && c.dataset.g !== f));
+}));
