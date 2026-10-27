@@ -182,3 +182,9 @@ $$("#tabs button").forEach(b => b.addEventListener("click", () => {
   const f = b.dataset.f;
   $$("#pkGrid .pk").forEach(c => c.classList.toggle("hide", f !== "all" && c.dataset.g !== f));
 }));
+
+/* ---------- marquee: duplicate content for a seamless loop ---------- */
+(function () {
+  const t = $("#mq"); if (!t) return;
+  t.innerHTML += t.innerHTML;
+})();
