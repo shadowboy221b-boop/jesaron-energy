@@ -1,0 +1,530 @@
+/* Builds the service pages, sitemap and SEO files for Jesaron Energy.
+   Run:  node build-site.js                       (uses the Vercel link for the sitemap)
+         node build-site.js https://your-domain.in  (once the real domain is connected)
+   Safe to run again: pages are regenerated, the homepage is only patched once. */
+const fs = require("fs");
+process.chdir(__dirname);
+const BASE = (process.argv[2] || "https://jeasaron-solar.vercel.app").replace(/\/$/, "");
+const PHONE = ["+919360721393", "+917904724241"];
+const ADDRESS = { "@type": "PostalAddress", streetAddress: "4/783-H, Suresh Complex, VOC Nagar, Suthamalli Vilakku", addressLocality: "Tirunelveli", addressRegion: "Tamil Nadu", postalCode: "627604", addressCountry: "IN" };
+const esc = s => s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+const TA = {};                                   // every Tamil string collected here goes into i18n.js
+const t = ([en, ta]) => { if (ta) TA[en] = ta; return esc(en); };
+
+/* ---------------- shared Tamil strings ---------------- */
+const C = {
+  home: ["Home", "முகப்பு"], what: ["What we do", "நாங்கள் என்ன செய்கிறோம்"], how: ["How we work", "நாங்கள் எப்படி செயல்படுகிறோம்"],
+  faq: ["Common questions", "பொதுவான கேள்விகள்"], other: ["Our other services", "எங்கள் மற்ற சேவைகள்"],
+  cta: ["Tell us about your project", "உங்கள் திட்டத்தைப் பற்றி சொல்லுங்கள்"], more: ["Learn more", "மேலும் அறிக"],
+  steps: [
+    [["Site visit and study", "தள ஆய்வு மற்றும் மதிப்பீடு"], ["We check your roof or land, your bills and your goals.", "உங்கள் மேற்கூரை அல்லது நிலம், பில்கள், இலக்குகளைப் பார்ப்போம்."]],
+    [["Design and quotation", "வடிவமைப்பு மற்றும் விலைப்பட்டியல்"], ["A system sized for your usage, with every item and price in writing.", "உங்கள் பயன்பாட்டிற்கு ஏற்ற சிஸ்டம்; ஒவ்வொரு பொருளும் விலையும் எழுத்தில்."]],
+    [["Installation and approvals", "நிறுவல் மற்றும் அனுமதிகள்"], ["Our team installs, and we help with net metering or scheme paperwork.", "எங்கள் குழு நிறுவும்; நெட் மீட்டரிங் அல்லது திட்ட ஆவணங்களில் உதவுவோம்."]],
+    [["Support and service", "ஆதரவு மற்றும் சேவை"], ["We stay reachable for questions and service.", "கேள்விகள் மற்றும் சேவைக்கு எப்போதும் தொடர்பில்."]]
+  ]
+};
+
+/* ---------------- the 7 pages ---------------- */
+const PAGES = [
+  {
+    slug: "residential-solar", name: ["Residential Solar", "வீட்டு சோலார்"], photo: "images/terrace-structure.webp", photoAlt: "Elevated solar structure being installed on a house terrace", pos: "50% 30%",
+    title: "Residential Solar Installation in Tirunelveli | Jesaron Energy",
+    desc: "Rooftop solar for homes in Tirunelveli and nearby. On-grid, hybrid and off-grid systems, free site visit, net metering and PM Surya Ghar subsidy support.",
+    titleTa: "வீட்டு சோலார் நிறுவல் | ஜெசரோன் எனர்ஜி",
+    h1: ["Rooftop solar for your home", "உங்கள் வீட்டிற்கான ரூஃப்டாப் சோலார்"],
+    lead: ["Cut your monthly EB bill with a rooftop solar system sized for your family's real usage. We handle the site visit, design, installation, net metering and subsidy paperwork.", "உங்கள் குடும்பத்தின் உண்மையான பயன்பாட்டிற்கு ஏற்ற ரூஃப்டாப் சோலார் மூலம் மாத EB பில்லைக் குறையுங்கள். தள ஆய்வு, வடிவமைப்பு, நிறுவல், நெட் மீட்டரிங், மானிய ஆவணங்கள் அனைத்தையும் நாங்கள் பார்த்துக்கொள்கிறோம்."],
+    feats: [
+      [["On-grid systems", "ஆன்-கிரிட் சிஸ்டம்கள்"], ["Solar runs your home in the daytime and extra units go to the grid through net metering. The lowest-cost way to save.", "பகலில் சோலார் உங்கள் வீட்டை இயக்கும்; மீதமுள்ள யூனிட்கள் நெட் மீட்டரிங் மூலம் கிரிட்டுக்குச் செல்லும். சேமிக்க குறைந்த செலவான வழி."]],
+      [["Hybrid systems with battery", "பேட்டரியுடன் ஹைப்ரிட் சிஸ்டம்கள்"], ["Keep fans, lights and essentials running during power cuts while still saving on your bill.", "மின்வெட்டிலும் மின்விசிறி, விளக்கு போன்ற அத்தியாவசியங்கள் இயங்கும்; பில்லிலும் சேமிக்கலாம்."]],
+      [["Elevated terrace structures", "உயர்த்தப்பட்ட மாடி ஸ்டாண்ட்கள்"], ["Raised structures keep your terrace usable for drying clothes and family use, while the panels sit above.", "பேனல்கள் மேலே இருக்க, துணி காய வைக்கவும் குடும்பத் தேவைக்கும் மாடி பயன்படும்படி உயர்த்திய ஸ்டாண்ட்."]],
+      [["Subsidy and net metering help", "மானியம் மற்றும் நெட் மீட்டரிங் உதவி", ], ["We guide you through the EB net metering application and the PM Surya Ghar subsidy portal.", "EB நெட் மீட்டரிங் விண்ணப்பம் மற்றும் பிஎம் சூர்யா கர் மானிய போர்ட்டலில் வழிகாட்டுவோம்."]]
+    ],
+    suitsTitle: ["Who it suits", "யாருக்கு பொருந்தும்"],
+    suits: [["Independent houses with a concrete or sheet roof", "காங்கிரீட் அல்லது தகடு மேற்கூரை உள்ள தனி வீடுகள்"], ["Families who want to reduce a high monthly bill", "அதிக மாத பில்லைக் குறைக்க விரும்பும் குடும்பங்கள்"], ["Homes with frequent power cuts (hybrid)", "அடிக்கடி மின்வெட்டு உள்ள வீடுகள் (ஹைப்ரிட்)"], ["Villas and farmhouses with open terraces", "திறந்த மாடி உள்ள வில்லாக்கள் மற்றும் பண்ணை வீடுகள்"]],
+    faqs: [
+      [["What size solar system does my house need?", "என் வீட்டிற்கு எந்த அளவு சோலார் சிஸ்டம் தேவை?"], ["As a rough guide, 1 kW makes about 120 units a month. Check the monthly units on your EB bill and divide by 120. We confirm the final size after the site visit.", "தோராயமாக 1 kW மாதம் சுமார் 120 யூனிட் தயாரிக்கும். EB பில்லில் மாத யூனிட்டை 120-ஆல் வகுத்துப் பாருங்கள். இறுதி அளவை தள ஆய்வுக்குப் பிறகு உறுதி செய்வோம்."]],
+      [["Is there a subsidy for home solar?", "வீட்டு சோலாருக்கு மானியம் உண்டா?"], ["Eligible homes can apply under the central government's PM Surya Ghar scheme. Amounts and rules change, so we confirm the current details in your quotation.", "தகுதியுள்ள வீடுகள் மத்திய அரசின் பிஎம் சூர்யா கர் திட்டத்தில் விண்ணப்பிக்கலாம். தொகையும் விதிகளும் மாறும்; தற்போதைய விவரங்களை விலைப்பட்டியலில் உறுதி செய்வோம்."]]
+    ]
+  },
+  {
+    slug: "commercial-solar", name: ["Commercial Solar", "வணிக சோலார்"], photo: "images/solar-sunset.webp", photoAlt: "Solar panels at sunset", pos: "60% 55%",
+    title: "Commercial Solar Installation in Tirunelveli | Jesaron Energy",
+    desc: "Solar power for shops, offices, schools, hospitals and hotels in Tirunelveli. Lower your daytime electricity cost with a rooftop system designed around your load.",
+    titleTa: "வணிக சோலார் நிறுவல் | ஜெசரோன் எனர்ஜி",
+    h1: ["Commercial solar that lowers your running cost", "இயக்கச் செலவைக் குறைக்கும் வணிக சோலார்"],
+    lead: ["Businesses use most of their power in the daytime, exactly when solar produces. We study your load and roof, design the system and install it with minimal disruption.", "வணிகங்கள் பெரும்பாலான மின்சாரத்தை பகலில் பயன்படுத்துகின்றன; சோலார் உற்பத்தி செய்வதும் அப்போதுதான். உங்கள் மின் தேவையையும் மேற்கூரையையும் ஆய்வு செய்து, குறைந்த இடையூறுடன் நிறுவுகிறோம்."],
+    feats: [
+      [["Load and bill study", "மின் தேவை மற்றும் பில் ஆய்வு"], ["We read your recent EB bills and connected load so the system is sized properly.", "சமீபத்திய EB பில்கள் மற்றும் இணைக்கப்பட்ட தேவையைப் படித்து, சிஸ்டத்தை சரியாக அளவிடுகிறோம்."]],
+      [["Rooftop and shed systems", "மேற்கூரை மற்றும் ஷெட் சிஸ்டம்கள்"], ["Systems for concrete roofs, metal sheds and open terraces, with structures suited to each.", "காங்கிரீட் மேற்கூரை, உலோக ஷெட், திறந்த மாடிக்கு ஏற்ற ஸ்டாண்டுகளுடன் சிஸ்டம்கள்."]],
+      [["Generation monitoring", "உற்பத்தி கண்காணிப்பு"], ["Track daily generation so you can see the savings and spot problems early.", "தினசரி உற்பத்தியைக் கண்காணித்து சேமிப்பைப் பார்க்கவும், பிரச்சனைகளை முன்னதாகவே கண்டறியவும்."]],
+      [["Net metering and approvals", "நெட் மீட்டரிங் மற்றும் அனுமதிகள்"], ["We prepare the documents for the EB application and follow it up with you.", "EB விண்ணப்பத்திற்கான ஆவணங்களைத் தயாரித்து, உங்களுடன் சேர்ந்து பின்தொடர்வோம்."]]
+    ],
+    suitsTitle: ["Who it suits", "யாருக்கு பொருந்தும்"],
+    suits: [["Shops, showrooms and offices", "கடைகள், ஷோரூம்கள் மற்றும் அலுவலகங்கள்"], ["Schools, colleges and hospitals", "பள்ளிகள், கல்லூரிகள் மற்றும் மருத்துவமனைகள்"], ["Hotels, restaurants and function halls", "ஹோட்டல்கள், உணவகங்கள் மற்றும் திருமண மண்டபங்கள்"], ["Apartment common areas and clubs", "அபார்ட்மெண்ட் பொது இடங்கள் மற்றும் கிளப்புகள்"]],
+    faqs: [
+      [["Does solar suit my business?", "என் தொழிலுக்கு சோலார் பொருந்துமா?"], ["If you use power in the daytime and have a shadow-free roof or open space, usually yes. We confirm with a free site visit and a bill study.", "பகலில் மின்சாரம் பயன்படுத்தி, நிழலில்லா மேற்கூரை அல்லது திறந்த இடம் இருந்தால் பெரும்பாலும் பொருந்தும். இலவச தள ஆய்வு மற்றும் பில் ஆய்வுடன் உறுதி செய்வோம்."]],
+      [["How much roof space is needed?", "எவ்வளவு மேற்கூரை இடம் தேவை?"], ["Roughly 100 sq ft of shadow-free space per kW, so a 20 kW system needs about 2,000 sq ft.", "ஒரு kW-க்கு சுமார் 100 சதுர அடி நிழலில்லா இடம் தேவை; 20 kW சிஸ்டத்திற்கு சுமார் 2,000 சதுர அடி."]]
+    ]
+  },
+  {
+    slug: "industrial-solar", name: ["Industrial Solar", "தொழிற்சாலை சோலார்"], photo: "images/solar-pylons-sunset.png", photoAlt: "Solar panels, wind turbines and power lines at sunset", pos: "50% 50%",
+    title: "Industrial Rooftop Solar in Tirunelveli | Jesaron Energy",
+    desc: "Large rooftop and ground-mount solar for factories, warehouses and cold storage near Tirunelveli. Reduce power cost with a system designed around your plant load.",
+    titleTa: "தொழிற்சாலை சோலார் | ஜெசரோன் எனர்ஜி",
+    h1: ["Industrial solar for factories and warehouses", "தொழிற்சாலை மற்றும் கிடங்குகளுக்கான சோலார்"],
+    lead: ["Large roofs and steady daytime loads make industry a strong fit for solar. We design for your connected load, working schedule and safety needs.", "பெரிய மேற்கூரைகளும் நிலையான பகல் நேர மின் தேவையும் தொழிற்சாலைக்கு சோலாரை பொருத்தமாக்குகின்றன. உங்கள் இணைப்பு தேவை, வேலை நேரம், பாதுகாப்பு தேவைகளுக்கு ஏற்ப வடிவமைக்கிறோம்."],
+    feats: [
+      [["Large rooftop systems", "பெரிய மேற்கூரை சிஸ்டம்கள்"], ["Systems on factory sheds, warehouses and cold-storage roofs, with structures built for the roof type.", "தொழிற்சாலை ஷெட், கிடங்கு, குளிர்பதன கிடங்கு மேற்கூரைகளுக்கு ஏற்ற ஸ்டாண்டுகளுடன் சிஸ்டம்கள்."]],
+      [["Ground-mount systems", "தரையில் நிறுவும் சிஸ்டம்கள்"], ["Where roofs are limited, open land can host a ground-mounted array.", "மேற்கூரை குறைவாக இருந்தால், திறந்த நிலத்தில் தரை ஸ்டாண்டில் பேனல்களை அமைக்கலாம்."]],
+      [["Engineering and safety", "பொறியியல் மற்றும் பாதுகாப்பு"], ["String design, cable sizing, earthing and protection are planned and documented before work starts.", "வேலை தொடங்கும் முன் ஸ்ட்ரிங் வடிவமைப்பு, கேபிள் அளவு, எர்த்திங், பாதுகாப்பு ஆகியவை திட்டமிட்டு ஆவணப்படுத்தப்படும்."]],
+      [["Planned installation", "திட்டமிட்ட நிறுவல்"], ["We schedule the work to avoid stopping your production.", "உங்கள் உற்பத்தி நிற்காதபடி வேலையை திட்டமிடுகிறோம்."]]
+    ],
+    suitsTitle: ["Who it suits", "யாருக்கு பொருந்தும்"],
+    suits: [["Manufacturing units and mills", "உற்பத்தி நிறுவனங்கள் மற்றும் ஆலைகள்"], ["Warehouses and cold storage", "கிடங்குகள் மற்றும் குளிர்பதன கிடங்குகள்"], ["Engineering and food processing plants", "பொறியியல் மற்றும் உணவு பதப்படுத்தும் ஆலைகள்"], ["Companies with high daytime power use", "பகலில் அதிக மின்சாரம் பயன்படுத்தும் நிறுவனங்கள்"]],
+    faqs: [
+      [["Can solar run my entire factory?", "சோலார் என் தொழிற்சாலை முழுவதையும் இயக்குமா?"], ["Solar usually offsets a large part of daytime use. Night loads and backup still need the grid or other sources, so we size to your load pattern.", "சோலார் பொதுவாக பகல் பயன்பாட்டின் பெரும்பகுதியை ஈடுசெய்யும். இரவு தேவைக்கும் பேக்அப்புக்கும் கிரிட் அல்லது வேறு மூலம் தேவை; உங்கள் தேவை முறைக்கு ஏற்ப அளவிடுகிறோம்."]],
+      [["How long does an industrial installation take?", "தொழிற்சாலை நிறுவ எவ்வளவு நேரம் ஆகும்?"], ["It depends on size and approvals. We give a timeline in the quotation after studying your site.", "அளவு மற்றும் அனுமதிகளைப் பொறுத்தது. உங்கள் இடத்தை ஆய்வு செய்தபின் விலைப்பட்டியலில் கால அட்டவணை தருவோம்."]]
+    ]
+  },
+  {
+    slug: "agricultural-solar", name: ["Agricultural Solar", "விவசாய சோலார்"], photo: "images/solar-wind-hills.png", photoAlt: "Solar panels in green hills", pos: "50% 60%",
+    title: "Agricultural Solar & Solar Pumps | Jesaron Energy",
+    desc: "Solar power for farms around Tirunelveli: solar water pumping, farm power and cold rooms. Cut diesel and EB cost with a system built for your borewell and fields.",
+    titleTa: "விவசாய சோலார் மற்றும் சோலார் பம்ப் | ஜெசரோன் எனர்ஜி",
+    h1: ["Solar power for farms and borewells", "பண்ணைகள் மற்றும் ஆழ்துளை கிணறுகளுக்கான சோலார்"],
+    lead: ["Pumping water is a big power cost for farmers. Solar pumps and farm power systems run on daylight, when you need the water most.", "நீர் இறைப்பது விவசாயிகளுக்கு பெரிய மின் செலவு. சோலார் பம்ப் மற்றும் பண்ணை மின் சிஸ்டம்கள் பகல் வெளிச்சத்தில் இயங்கும்; தண்ணீர் அதிகம் தேவைப்படும் நேரமும் அதுவே."],
+    feats: [
+      [["Solar water pumping", "சோலார் நீர் இறைப்பு"], ["Pump sets driven by solar panels for borewells, wells and farm ponds, sized to your water need.", "ஆழ்துளை கிணறு, கிணறு, பண்ணைக் குட்டைக்கு சோலார் பேனல்களால் இயங்கும் பம்ப், உங்கள் நீர் தேவைக்கு ஏற்ற அளவில்."]],
+      [["Farm power", "பண்ணை மின்சாரம்"], ["Power for lighting, fencing, cold rooms and small processing units.", "விளக்கு, வேலி, குளிர் அறை, சிறு பதப்படுத்தும் அலகுகளுக்கு மின்சாரம்."]],
+      [["Diesel replacement", "டீசலுக்கு மாற்று"], ["Replace diesel pump sets and reduce fuel cost and noise.", "டீசல் பம்ப் செட்களை மாற்றி எரிபொருள் செலவையும் சத்தத்தையும் குறையுங்கள்."]],
+      [["Scheme guidance", "திட்ட வழிகாட்டுதல்"], ["Government schemes such as PM-KUSUM may support farmers. We guide you on eligibility and paperwork.", "பிஎம்-குசும் போன்ற அரசு திட்டங்கள் விவசாயிகளுக்கு உதவலாம். தகுதி மற்றும் ஆவணங்களில் வழிகாட்டுவோம்."]]
+    ],
+    suitsTitle: ["Who it suits", "யாருக்கு பொருந்தும்"],
+    suits: [["Farmers with borewells or open wells", "ஆழ்துளை அல்லது திறந்த கிணறு உள்ள விவசாயிகள்"], ["Orchards, plantations and nurseries", "தோட்டங்கள், தோப்புகள் மற்றும் நாற்றங்கால்கள்"], ["Poultry and dairy farms", "கோழி மற்றும் பால் பண்ணைகள்"], ["Small agro-processing units", "சிறு வேளாண் பதப்படுத்தும் அலகுகள்"]],
+    faqs: [
+      [["Can a solar pump work without an EB connection?", "EB இணைப்பு இல்லாமல் சோலார் பம்ப் வேலை செய்யுமா?"], ["Yes. A solar pump runs directly on solar power, so it works where grid supply is poor or unavailable.", "ஆம். சோலார் பம்ப் நேரடியாக சோலார் மின்சாரத்தில் இயங்கும்; கிரிட் மின்சாரம் மோசமாக அல்லது இல்லாத இடங்களிலும் வேலை செய்யும்."]],
+      [["Is there a subsidy for solar pumps?", "சோலார் பம்புகளுக்கு மானியம் உண்டா?"], ["Schemes like PM-KUSUM exist, but availability and rules vary by state and time. We check what applies to you.", "பிஎம்-குசும் போன்ற திட்டங்கள் உள்ளன; ஆனால் கிடைப்பதும் விதிகளும் மாநிலம் மற்றும் காலத்திற்கு ஏற்ப மாறும். உங்களுக்கு எது பொருந்தும் என்று பார்ப்போம்."]]
+    ]
+  },
+  {
+    slug: "solar-consultation", name: ["Solar Consultation", "சோலார் ஆலோசனை"], photo: "images/solar-pylons-sunset.png", photoAlt: "Solar field and power lines at sunset", pos: "50% 45%",
+    title: "Solar & Energy Consultation, System Design | Jesaron Energy",
+    desc: "Honest solar and energy consultation: bill analysis, feasibility, savings estimate and detailed system design for homes, businesses and farms.",
+    titleTa: "சோலார் மற்றும் ஆற்றல் ஆலோசனை, சிஸ்டம் வடிவமைப்பு | ஜெசரோன் எனர்ஜி",
+    h1: ["Solar consultation and system design", "சோலார் ஆலோசனை மற்றும் சிஸ்டம் வடிவமைப்பு"],
+    lead: ["Before you buy, know what size you need, what it costs and what you will save. We study your usage and design the system on paper first.", "வாங்குவதற்கு முன் உங்களுக்கு என்ன அளவு தேவை, செலவு எவ்வளவு, எவ்வளவு சேமிப்பு என்று தெரிந்துகொள்ளுங்கள். உங்கள் பயன்பாட்டை ஆய்வு செய்து, முதலில் காகிதத்தில் சிஸ்டத்தை வடிவமைக்கிறோம்."],
+    feats: [
+      [["Solar consultation", "சோலார் ஆலோசனை"], ["Is solar right for you? We check your roof, shade, budget and goals and give an honest answer.", "சோலார் உங்களுக்கு சரியா? மேற்கூரை, நிழல், பட்ஜெட், இலக்குகளைப் பார்த்து நேர்மையான பதில் தருவோம்."]],
+      [["Energy consultation", "மின் ஆற்றல் ஆலோசனை"], ["We read your bills and usage pattern and suggest ways to cut consumption along with solar.", "பில்களையும் பயன்பாட்டு முறையையும் படித்து, சோலாருடன் மின் பயன்பாட்டைக் குறைக்கும் வழிகளைச் சொல்வோம்."]],
+      [["Solar system design", "சோலார் சிஸ்டம் வடிவமைப்பு"], ["Panel layout, string and inverter sizing, structure design, cable and earthing plan, and a single-line diagram.", "பேனல் அமைப்பு, ஸ்ட்ரிங் மற்றும் இன்வெர்ட்டர் அளவு, ஸ்டாண்ட் வடிவமைப்பு, கேபிள் மற்றும் எர்த்திங் திட்டம், சிங்கிள்-லைன் வரைபடம்."]],
+      [["Savings estimate", "சேமிப்பு மதிப்பீடு"], ["A clear estimate of generation and bill reduction in your written quotation.", "உற்பத்தி மற்றும் பில் குறைப்பின் தெளிவான மதிப்பீடு உங்கள் எழுத்துப்பூர்வ விலைப்பட்டியலில்."]]
+    ],
+    suitsTitle: ["Who it helps", "யாருக்கு உதவும்"],
+    suits: [["Owners comparing several quotations", "பல விலைப்பட்டியல்களை ஒப்பிடும் உரிமையாளர்கள்"], ["Businesses planning a large rooftop", "பெரிய மேற்கூரை திட்டமிடும் வணிகங்கள்"], ["Builders and architects planning new buildings", "புதிய கட்டிடம் திட்டமிடும் கட்டுநர்கள் மற்றும் கட்டிடக் கலைஞர்கள்"], ["Anyone unsure whether solar will work for them", "சோலார் தனக்கு பொருந்துமா என்று தெரியாதவர்கள்"]],
+    faqs: [
+      [["Is the consultation free?", "ஆலோசனை இலவசமா?"], ["The first site visit and quotation are free. Detailed design for large projects is discussed with you upfront.", "முதல் தள ஆய்வும் விலைப்பட்டியலும் இலவசம். பெரிய திட்டங்களுக்கான விரிவான வடிவமைப்பு பற்றி முன்கூட்டியே பேசுவோம்."]],
+      [["What do I need to share?", "நான் என்ன பகிர வேண்டும்?"], ["Your last 12 EB bills if you have them, photos or a plan of the roof, and your contact details.", "உங்களிடம் இருந்தால் கடந்த 12 EB பில்கள், மேற்கூரையின் புகைப்படங்கள் அல்லது வரைபடம், உங்கள் தொடர்பு விவரங்கள்."]]
+    ]
+  },
+  {
+    slug: "battery-energy-storage", name: ["Battery Energy Storage Systems", "பேட்டரி ஆற்றல் சேமிப்பு சிஸ்டம்"], photo: "images/solar-sunset.webp", photoAlt: "Solar panels at sunset", pos: "40% 50%",
+    title: "Solar Battery Storage & Backup Systems | Jesaron Energy",
+    desc: "Battery energy storage for homes and businesses: backup during power cuts, hybrid solar and off-grid systems sized to your load.",
+    titleTa: "சோலார் பேட்டரி சேமிப்பு மற்றும் பேக்அப் | ஜெசரோன் எனர்ஜி",
+    h1: ["Battery energy storage for backup and independence", "பேக்அப் மற்றும் சுயசார்புக்கான பேட்டரி ஆற்றல் சேமிப்பு"],
+    lead: ["A battery stores your solar power for the evening and for power cuts. We size the battery to the loads you want to keep running.", "பேட்டரி உங்கள் சோலார் மின்சாரத்தை மாலைக்கும் மின்வெட்டுக்கும் சேமிக்கும். நீங்கள் இயங்க வைக்க விரும்பும் சாதனங்களுக்கு ஏற்ப பேட்டரியை அளவிடுகிறோம்."],
+    feats: [
+      [["Home backup", "வீட்டு பேக்அப்"], ["Run fans, lights, Wi-Fi, fridge and chosen loads during power cuts.", "மின்வெட்டில் மின்விசிறி, விளக்கு, வை-ஃபை, ஃபிரிட்ஜ் மற்றும் தேர்வு செய்த சாதனங்களை இயக்கலாம்."]],
+      [["Hybrid solar and battery", "சோலார் மற்றும் பேட்டரி ஹைப்ரிட்"], ["Solar charges the battery in the day and supports the home at night.", "பகலில் சோலார் பேட்டரியை சார்ஜ் செய்யும்; இரவில் வீட்டிற்கு உதவும்."]],
+      [["Business backup", "வணிக பேக்அப்"], ["Keep billing systems, lights, cold storage or key machines running.", "பில்லிங் சிஸ்டம், விளக்கு, குளிர்பதனம் அல்லது முக்கிய இயந்திரங்கள் நிற்காமல் இயங்கும்."]],
+      [["Off-grid storage", "ஆஃப்-கிரிட் சேமிப்பு"], ["Batteries sized for farms and remote sites without reliable grid power.", "நம்பகமான கிரிட் மின்சாரம் இல்லாத பண்ணைகள் மற்றும் தொலைதூர இடங்களுக்கு ஏற்ற பேட்டரிகள்."]]
+    ],
+    suitsTitle: ["Who it suits", "யாருக்கு பொருந்தும்"],
+    suits: [["Areas with frequent power cuts", "அடிக்கடி மின்வெட்டு உள்ள பகுதிகள்"], ["Families who work or study from home", "வீட்டிலிருந்து வேலை அல்லது படிப்பவர்கள்"], ["Shops and clinics that cannot stop", "நிற்க முடியாத கடைகள் மற்றும் கிளினிக்குகள்"], ["Off-grid and remote sites", "ஆஃப்-கிரிட் மற்றும் தொலைதூர இடங்கள்"]],
+    faqs: [
+      [["How long will a battery run my home?", "பேட்டரி என் வீட்டை எவ்வளவு நேரம் இயக்கும்?"], ["It depends on the battery size and what you connect. We size it to the backup hours you want.", "பேட்டரியின் அளவையும் இணைக்கும் சாதனங்களையும் பொறுத்தது. நீங்கள் விரும்பும் பேக்அப் நேரத்திற்கு ஏற்ப அளவிடுகிறோம்."]],
+      [["Which battery type is used?", "எந்த வகை பேட்டரி பயன்படுத்தப்படுகிறது?"], ["Lithium batteries are common today, and lead-acid is also available. We recommend by your budget and use, and list the make in your quotation.", "இன்று லித்தியம் பேட்டரிகள் பொதுவானவை; லெட்-ஆசிட் பேட்டரிகளும் கிடைக்கும். பட்ஜெட் மற்றும் பயன்பாட்டிற்கு ஏற்ப பரிந்துரைத்து, பிராண்டை விலைப்பட்டியலில் தருவோம்."]]
+    ]
+  },
+  {
+    slug: "solar-products", name: ["Solar Products", "சோலார் பொருட்கள்"], photo: "images/terrace-structure.webp", photoAlt: "Elevated mounting structure with solar modules on a terrace", pos: "50% 25%",
+    title: "Solar Panels, Inverters & Mounting Structures | Jesaron Energy",
+    desc: "Solar modules, inverters, mounting structures, batteries and accessories supplied with installation for homes, businesses and farms.",
+    titleTa: "சோலார் பேனல், இன்வெர்ட்டர், ஸ்டாண்ட் | ஜெசரோன் எனர்ஜி",
+    h1: ["Solar products we supply and install", "நாங்கள் வழங்கி நிறுவும் சோலார் பொருட்கள்"],
+    lead: ["A solar system is only as good as its parts. We supply the full set and tell you what each item is and why we chose it.", "சோலார் சிஸ்டம் அதன் பாகங்களின் தரத்தைப் பொறுத்தது. முழு தொகுப்பையும் வழங்கி, ஒவ்வொன்றும் என்ன, ஏன் தேர்வு செய்தோம் என்று சொல்வோம்."],
+    feats: [
+      [["Solar Modules", "சோலார் மாட்யூல்கள்"], ["Mono-crystalline panels in the wattage that fits your roof. Bifacial and high-efficiency options where they make sense.", "உங்கள் மேற்கூரைக்கு ஏற்ற வாட்டேஜில் மோனோ-கிரிஸ்டலைன் பேனல்கள். பொருத்தமான இடங்களில் பைஃபேசியல் மற்றும் உயர்-திறன் தேர்வுகள்."]],
+      [["Solar Inverters", "சோலார் இன்வெர்ட்டர்கள்"], ["On-grid, hybrid and off-grid inverters with monitoring so you can see your generation.", "உற்பத்தியைப் பார்க்க கண்காணிப்புடன் ஆன்-கிரிட், ஹைப்ரிட், ஆஃப்-கிரிட் இன்வெர்ட்டர்கள்."]],
+      [["Mounting Structures", "பொருத்தும் ஸ்டாண்ட்கள்"], ["Hot-dip galvanised and powder-coated structures, from flat-roof frames to raised terrace structures.", "ஹாட்-டிப் கால்வனைஸ்டு மற்றும் பவுடர் கோட் ஸ்டாண்ட்கள்; தட்டை மேற்கூரை ஃப்ரேம் முதல் உயர்த்திய மாடி ஸ்டாண்ட் வரை."]],
+      [["Batteries & Storage", "பேட்டரிகள் & சேமிப்பு"], ["Lithium and lead-acid batteries for backup and hybrid systems.", "பேக்அப் மற்றும் ஹைப்ரிட் சிஸ்டம்களுக்கு லித்தியம் மற்றும் லெட்-ஆசிட் பேட்டரிகள்."]],
+      [["Solar Accessories", "சோலார் துணைப்பொருட்கள்"], ["Cables, connectors, DC and AC protection, earthing kits and monitoring devices.", "கேபிள், கனெக்டர், DC மற்றும் AC பாதுகாப்பு, எர்த்திங் கிட், கண்காணிப்பு கருவிகள்."]]
+    ],
+    suitsTitle: ["Why the parts matter", "பாகங்கள் ஏன் முக்கியம்"],
+    suits: [["Right size for your load", "உங்கள் தேவைக்கு ஏற்ற அளவு"], ["Safe protection and earthing", "பாதுகாப்பான பாதுகாப்பு மற்றும் எர்த்திங்"], ["A clear list of every item in your quotation", "விலைப்பட்டியலில் ஒவ்வொரு பொருளின் தெளிவான பட்டியல்"], ["Brand and warranty terms written down", "பிராண்ட் மற்றும் வாரண்டி நிபந்தனைகள் எழுத்தில்"]],
+    faqs: [
+      [["Which brands do you use?", "எந்த பிராண்டுகளைப் பயன்படுத்துகிறீர்கள்?"], ["We list the exact brand, model and warranty of every item in your quotation. Ask us for options at different budgets.", "ஒவ்வொரு பொருளின் பிராண்ட், மாடல், வாரண்டியை உங்கள் விலைப்பட்டியலில் தருவோம். வெவ்வேறு பட்ஜெட்டுக்கான தேர்வுகளைக் கேளுங்கள்."]],
+      [["What is a raised terrace structure?", "உயர்த்திய மாடி ஸ்டாண்ட் என்றால் என்ன?"], ["A tall structure that holds panels above your terrace. It keeps the floor usable and also gives shade.", "மாடிக்கு மேலே பேனல்களைத் தாங்கும் உயரமான ஸ்டாண்ட். தரைப்பகுதியை பயன்படுத்தவும், நிழல் கிடைக்கவும் உதவும்."]]
+    ]
+  }
+];
+const byslug = Object.fromEntries(PAGES.map(p => [p.slug, p]));
+
+/* ---------------- icons ---------------- */
+const ICON = [
+  '<rect x="3" y="5" width="18" height="12" rx="1.5"/><path d="M9 5v12M15 5v12M3 11h18M8 21h8M12 17v4"/>',
+  '<rect x="4" y="4" width="16" height="16" rx="2"/><path d="M8 15l3-6 2 4 3-5"/>',
+  '<path d="M3 20h18M6 20V10l6-5 6 5v10M9 20v-6h6v6"/>',
+  '<circle cx="12" cy="12" r="8"/><path d="M12 12l4-3M8 16h8"/>',
+  '<path d="M12 3l7 3v5c0 5-3 8-7 10-4-2-7-5-7-10V6z"/><path d="M9 12l2 2 4-4"/>'
+];
+const icon = i => `<div class="ico"><svg viewBox="0 0 24 24">${ICON[i % 5]}</svg></div>`;
+
+/* ---------------- shared chunks taken from the homepage ---------------- */
+let idx = fs.readFileSync("index.html", "utf8");
+const grab = (a, b) => { const i = idx.indexOf(a); const j = idx.indexOf(b, i) + b.length; return idx.slice(i, j); };
+
+/* ---------------- patch the homepage once ---------------- */
+function patchHome() {
+  const rep = (from, to) => { if (!idx.includes(from)) { console.warn("home: text not found:", from.slice(0, 50)); return; } idx = idx.replace(from, () => to); };
+  const SEO_TITLE = "Jesaron Energy | Solar Installation in Tirunelveli";
+  const SEO_DESC = "Jesaron Energy designs and installs solar for homes, businesses, industries and farms in Tirunelveli, Tamil Nadu. Free site visit, net metering and subsidy support.";
+  idx = idx.replace(/<title>[\s\S]*?<\/title>/, () => `<title>${SEO_TITLE}</title>`);
+  idx = idx.replace(/<meta name="description" content="[^"]*">/, () => `<meta name="description" content="${SEO_DESC}">`);
+  idx = idx.replace(/<meta property="og:title" content="[^"]*">/, () => `<meta property="og:title" content="${SEO_TITLE}">`);
+  idx = idx.replace(/<meta property="og:description" content="[^"]*">/, () => `<meta property="og:description" content="${SEO_DESC}">`);
+  if (!/<html[^>]*data-title-ta/.test(idx)) idx = idx.replace('<html lang="en">', '<html lang="en" data-title-ta="ஜெசரோன் எனர்ஜி | வீடுகள் மற்றும் வணிகங்களுக்கான ரூஃப்டாப் சோலார்">');
+  if (!idx.includes('rel="canonical"')) idx = idx.replace("<link rel=\"icon\"", () => `<link rel="canonical" href="${BASE}/">\n<link rel="icon"`);
+
+  // hero + about wording now covers every segment
+  rep("Jesaron Energy plans, supplies and installs rooftop solar for homes. We visit your house, size the system for your real usage, and give you a clear written quotation.",
+      "Jesaron Energy designs, supplies and installs solar for homes, businesses, industries and farms. We visit your site, size the system for your real usage, and give you a clear written quotation.");
+  rep("Jesaron Energy helps homeowners switch to rooftop solar. We start with your EB bill and your roof, not with a sales pitch.",
+      "Jesaron Energy designs and installs solar for homes, businesses, industries and farms. We start with your bill and your site, not with a sales pitch.");
+  rep("Every home gets a site visit, a system sized for its real usage, and a written quotation that lists every item. After installation we stay in touch for service and questions.",
+      "Every project gets a site visit, a system sized for its real usage, and a written quotation that lists every item. After installation we stay in touch for service and questions.");
+  idx = idx.replace(/<figure class="about-photo">[\s\S]*?<\/figure>/, () => `<figure class="about-photo">
+      <img src="images/terrace-structure.webp" alt="Elevated solar structure being installed on a house terrace" width="602" height="802" loading="lazy">
+      <figcaption>Elevated terrace structure during installation</figcaption>
+    </figure>`);
+
+  // menu
+  idx = idx.replace(/<nav class="links" id="links">[\s\S]*?<\/nav>/, () => `<nav class="links" id="links">
+      <a href="#top">Home</a>
+      <a href="#about">About</a>
+      <a href="#solutions">Solutions</a>
+      <a href="#products">Products</a>
+      <a href="#sizes">Sizes</a>
+      <a href="#calc">Savings</a>
+      <a href="#subsidy">Subsidy</a>
+      <a href="#faq">FAQ</a>
+      <button class="lang" id="lang" type="button" aria-label="தமிழுக்கு மாற்று">தமிழ்</button>
+      <a class="btn btn-sm" href="#contact">Free site visit</a>
+    </nav>`);
+
+  // scrolling tags
+  idx = idx.replace(/<div class="mq-track" id="mq">[\s\S]*?<\/div>/, () => `<div class="mq-track" id="mq">
+    <span>Residential Solar</span><span>Commercial Solar</span><span>Industrial Solar</span><span>Agricultural Solar</span><span>Solar Consultation</span><span>System Design</span><span>Battery Storage</span><span>Net Metering</span><span>Subsidy Support</span><span>After-sales Service</span>
+  </div>`);
+
+  if (idx.includes('id="solutions"')) return;
+  const card = (p, blurb, i) => `<a class="card sol-card" href="/${p.slug}">${icon(i)}<h3>${t(p.name)}</h3><p>${t(blurb)}</p><span class="more">${t(C.more)}</span></a>`;
+  const blurbs = {
+    "residential-solar": ["Rooftop systems for houses and villas, with net metering and subsidy help.", "வீடுகள் மற்றும் வில்லாக்களுக்கு ரூஃப்டாப் சிஸ்டம்; நெட் மீட்டரிங் மற்றும் மானிய உதவியுடன்."],
+    "commercial-solar": ["Shops, offices, schools and hospitals saving on daytime power.", "கடைகள், அலுவலகங்கள், பள்ளிகள், மருத்துவமனைகள் பகல் மின்சாரத்தில் சேமிக்கலாம்."],
+    "industrial-solar": ["Large rooftop and ground-mount systems for factories and warehouses.", "தொழிற்சாலை மற்றும் கிடங்குகளுக்கு பெரிய மேற்கூரை மற்றும் தரை சிஸ்டம்கள்."],
+    "agricultural-solar": ["Solar pumps and farm power for borewells and fields.", "ஆழ்துளை கிணறு மற்றும் வயல்களுக்கு சோலார் பம்ப் மற்றும் பண்ணை மின்சாரம்."]
+  };
+  const exp = [
+    ["solar-consultation", ["Solar Consultation", "சோலார் ஆலோசனை"], ["An honest answer on whether solar suits you, before you spend.", "செலவு செய்யும் முன், சோலார் உங்களுக்கு பொருந்துமா என்ற நேர்மையான பதில்."]],
+    ["solar-consultation", ["Energy Consultation", "மின் ஆற்றல் ஆலோசனை"], ["Read your bills and find ways to use less power.", "பில்களைப் படித்து, குறைந்த மின்சாரம் பயன்படுத்தும் வழிகளைக் கண்டறிதல்."]],
+    ["solar-consultation", ["Solar System Design", "சோலார் சிஸ்டம் வடிவமைப்பு"], ["Layout, sizing, structure and protection planned on paper first.", "அமைப்பு, அளவு, ஸ்டாண்ட், பாதுகாப்பு ஆகியவை முதலில் காகிதத்தில் திட்டமிடப்படும்."]],
+    ["battery-energy-storage", ["Battery Energy Storage Systems", "பேட்டரி ஆற்றல் சேமிப்பு சிஸ்டம்"], ["Backup for power cuts and storage for hybrid and off-grid systems.", "மின்வெட்டுக்கு பேக்அப்; ஹைப்ரிட் மற்றும் ஆஃப்-கிரிட் சிஸ்டம்களுக்கு சேமிப்பு."]]
+  ];
+  const prods = [["Solar Modules", "சோலார் மாட்யூல்கள்"], ["Solar Inverters", "சோலார் இன்வெர்ட்டர்கள்"], ["Mounting Structures", "பொருத்தும் ஸ்டாண்ட்கள்"], ["Batteries & Storage", "பேட்டரிகள் & சேமிப்பு"], ["Solar Accessories", "சோலார் துணைப்பொருட்கள்"]];
+  const block = `<!-- SOLUTIONS -->
+<section class="sec alt" id="solutions">
+  <div class="wrap">
+    <div class="head"><span class="pillhead">${t(["Solar for everyone", "அனைவருக்கும் சோலார்"])}</span><h2>${t(["Solar for homes, businesses, industries and farms", "வீடுகள், வணிகங்கள், தொழிற்சாலைகள், பண்ணைகளுக்கான சோலார்"])}</h2>
+      <p>${t(["Pick the segment that matches you. Each page explains what we do, who it suits and the common questions.", "உங்களுக்கு பொருந்தும் பிரிவைத் தேர்வு செய்யுங்கள். ஒவ்வொரு பக்கமும் நாங்கள் என்ன செய்கிறோம், யாருக்கு பொருந்தும், பொதுவான கேள்விகளை விளக்கும்."])}</p></div>
+    <div class="sol">
+      ${["residential-solar", "commercial-solar", "industrial-solar", "agricultural-solar"].map((s, i) => card(byslug[s], blurbs[s], [2, 0, 3, 4][i])).join("\n      ")}
+    </div>
+  </div>
+</section>
+
+<!-- EXPERT SERVICES -->
+<section class="sec" id="expert-services">
+  <div class="wrap">
+    <div class="head"><span class="eyebrow">${t(["Expert services", "நிபுணர் சேவைகள்"])}</span><h2>${t(["Plan it right, store it well", "சரியாக திட்டமிடுங்கள், நன்றாக சேமியுங்கள்"])}</h2></div>
+    <div class="sol">
+      ${exp.map(([s, n, b], i) => `<a class="card sol-card" href="/${s}">${icon([1, 3, 1, 4][i])}<h3>${t(n)}</h3><p>${t(b)}</p><span class="more">${t(C.more)}</span></a>`).join("\n      ")}
+    </div>
+  </div>
+</section>
+
+<!-- PRODUCTS -->
+<section class="sec alt" id="products">
+  <div class="wrap about">
+    <div class="about-copy">
+      <span class="eyebrow">${t(["Solar products", "சோலார் பொருட்கள்"])}</span>
+      <h2>${t(["Parts we supply and install", "நாங்கள் வழங்கி நிறுவும் பாகங்கள்"])}</h2>
+      <p class="muted">${t(["A solar system is only as good as its parts. Every item, brand and warranty is written in your quotation.", "சோலார் சிஸ்டம் அதன் பாகங்களின் தரத்தைப் பொறுத்தது. ஒவ்வொரு பொருள், பிராண்ட், வாரண்டியும் உங்கள் விலைப்பட்டியலில் எழுதப்படும்."])}</p>
+      <ul class="prodlist">
+        ${prods.map(p => `<li><a href="/solar-products">${t(p)}</a></li>`).join("\n        ")}
+      </ul>
+      <a class="btn" href="/solar-products">${t(["See all products", "அனைத்து பொருட்களையும் பார்க்க"])}</a>
+    </div>
+    <figure class="about-photo wide">
+      <img src="images/solar-sunset.webp" alt="Solar panels and wind turbines at sunset" width="1200" height="898" loading="lazy">
+      <figcaption>${t(["Clean power, every day", "தினமும் தூய்மையான மின்சாரம்"])}</figcaption>
+    </figure>
+  </div>
+</section>
+
+`;
+  idx = idx.replace("<!-- SYSTEMS -->", () => block + "<!-- SYSTEMS -->");
+}
+patchHome();
+
+/* footer columns on the homepage: Services replaces Systems */
+if (idx.includes("<h4>Systems</h4>")) {
+  const a = idx.indexOf("<h4>Systems</h4>"), b = idx.indexOf("</ul>", a) + 5;
+  idx = idx.slice(0, a) + `<h4>Services</h4>
+      <ul>${PAGES.map(p => `<li><a href="/${p.slug}">${t(p.name)}</a></li>`).join("")}</ul>` + idx.slice(b);
+}
+idx = idx.replace('<li><a href="#popular">', '<li><a href="#sizes">');
+
+/* JSON-LD for the homepage */
+const org = {
+  "@context": "https://schema.org", "@type": "LocalBusiness", name: "Jesaron Energy", slogan: "Your Power Our Promise", url: BASE + "/", telephone: PHONE,
+  description: "Solar for homes, businesses, industries and farms: design, supply, installation, net metering and subsidy support.",
+  areaServed: "Tirunelveli, Tamil Nadu, India", address: ADDRESS, image: BASE + "/logo.png",
+  hasOfferCatalog: { "@type": "OfferCatalog", name: "Solar services", itemListElement: PAGES.map(p => ({ "@type": "Offer", itemOffered: { "@type": "Service", name: p.name[0], url: BASE + "/" + p.slug } })) }
+};
+idx = idx.replace(/<script type="application\/ld\+json">[\s\S]*?<\/script>/, () => `<script type="application/ld+json">${JSON.stringify(org)}</script>`);
+fs.writeFileSync("index.html", idx);
+idx = fs.readFileSync("index.html", "utf8");
+
+/* ---------------- header / footer for inner pages ---------------- */
+const fixLinks = h => h.replace(/href="#(?!top")/g, 'href="/#');
+const header = fixLinks(grab('<div class="progress"', "</header>")).replace('<a href="#top">Home</a>', '<a href="/">Home</a>');
+const footer = fixLinks(grab('<footer class="foot', "</footer>"));
+const waFloat = grab('<a class="wa" id="waFloat"', "</a>");
+
+/* ---------------- build each page ---------------- */
+const FONTS = idx.match(/<link href="https:\/\/fonts\.googleapis\.com[^>]*>/)[0];
+PAGES.forEach(p => {
+  const url = `${BASE}/${p.slug}`;
+  TA[p.name[0]] = p.name[1];
+  const other = PAGES.filter(x => x.slug !== p.slug);
+  const ld = [
+    { "@context": "https://schema.org", "@type": "Service", name: p.name[0], description: p.desc, areaServed: "Tirunelveli, Tamil Nadu, India", url, provider: { "@type": "LocalBusiness", name: "Jesaron Energy", telephone: PHONE, url: BASE + "/", address: ADDRESS } },
+    { "@context": "https://schema.org", "@type": "FAQPage", mainEntity: p.faqs.map(([q, a]) => ({ "@type": "Question", name: q[0], acceptedAnswer: { "@type": "Answer", text: a[0] } })) },
+    { "@context": "https://schema.org", "@type": "BreadcrumbList", itemListElement: [{ "@type": "ListItem", position: 1, name: "Home", item: BASE + "/" }, { "@type": "ListItem", position: 2, name: p.name[0], item: url }] }
+  ];
+  const html = `<!doctype html>
+<html lang="en" data-title-ta="${esc(p.titleTa)}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>${esc(p.title)}</title>
+<meta name="description" content="${esc(p.desc)}">
+<meta name="theme-color" content="#1a2118">
+<link rel="canonical" href="${url}">
+<link rel="icon" href="/favicon.png" type="image/png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+${FONTS}
+<script>try{var t=localStorage.getItem("theme");if(t&&t!=="gold")document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
+<link rel="stylesheet" href="/style.css">
+<meta property="og:type" content="website">
+<meta property="og:title" content="${esc(p.title)}">
+<meta property="og:description" content="${esc(p.desc)}">
+<meta property="og:url" content="${url}">
+<meta name="twitter:card" content="summary_large_image">
+${ld.map(o => `<script type="application/ld+json">${JSON.stringify(o)}</script>`).join("\n")}
+</head>
+<body class="inner">
+${header}
+
+<main>
+<section class="phero">
+  <img class="phero-bg" src="/${p.photo}" alt="${esc(p.photoAlt)}" style="object-position:${p.pos}" fetchpriority="high">
+  <div class="phero-shade"></div>
+  <div class="wrap phero-in">
+    <nav class="crumbs" aria-label="Breadcrumb"><a href="/">${t(C.home)}</a><span>/</span><span>${t(p.name)}</span></nav>
+    <h1>${t(p.h1)}</h1>
+    <p class="lead">${t(p.lead)}</p>
+    <div class="cta">
+      <a class="btn" href="/#contact">${t(["Get a free site visit", "இலவச தள ஆய்வு பெறுங்கள்"])}</a>
+      <a class="btn btn-ghost" href="#" data-wa>${t(["Chat on WhatsApp", "வாட்ஸ்அப்பில் பேசுங்கள்"])}</a>
+    </div>
+  </div>
+</section>
+
+<section class="sec">
+  <div class="wrap">
+    <div class="head"><span class="eyebrow">${t(C.what)}</span><h2>${t(p.name)}</h2></div>
+    <div class="cards feats">
+      ${p.feats.map(([n, d], i) => `<article class="card part">${icon(i)}<h3>${t(n)}</h3><p>${t(d)}</p></article>`).join("\n      ")}
+    </div>
+  </div>
+</section>
+
+<section class="sec alt">
+  <div class="wrap about">
+    <div class="about-copy">
+      <span class="eyebrow">${t(p.suitsTitle)}</span>
+      <h2>${t(p.h1)}</h2>
+      <ul class="ticks dark">
+        ${p.suits.map(s => `<li>${t(s)}</li>`).join("\n        ")}
+      </ul>
+      <a class="btn" href="/#contact">${t(["Book your free site visit", "உங்கள் இலவச தள ஆய்வை பதிவு செய்யுங்கள்"])}</a>
+    </div>
+    <figure class="about-photo">
+      <img src="/${p.photo}" alt="${esc(p.photoAlt)}" width="800" height="600" loading="lazy" style="object-position:${p.pos}">
+    </figure>
+  </div>
+</section>
+
+<section class="sec">
+  <div class="wrap">
+    <div class="head"><span class="eyebrow">${t(C.how)}</span><h2>${t(["From first call to working system", "முதல் அழைப்பிலிருந்து இயங்கும் சிஸ்டம் வரை"])}</h2></div>
+    <ol class="steps s4" id="steps">
+      ${C.steps.map(([n, d], i) => `<li><span>${i + 1}</span><h3>${t(n)}</h3><p>${t(d)}</p></li>`).join("\n      ")}
+    </ol>
+  </div>
+</section>
+
+<section class="sec alt">
+  <div class="wrap">
+    <div class="head"><span class="eyebrow">${t(["Questions", "கேள்விகள்"])}</span><h2>${t(C.faq)}</h2></div>
+    <div class="faq">
+      ${p.faqs.map(([q, a]) => `<details><summary>${t(q)}</summary><p>${t(a)}</p></details>`).join("\n      ")}
+    </div>
+  </div>
+</section>
+
+<section class="sec">
+  <div class="wrap">
+    <div class="head"><h2>${t(C.other)}</h2></div>
+    <div class="chips">
+      ${other.map(o => `<a href="/${o.slug}">${t(o.name)}</a>`).join("\n      ")}
+    </div>
+  </div>
+</section>
+
+<section class="banner">
+  <img src="/images/solar-pylons-sunset.png" alt="" loading="lazy">
+  <div class="banner-in wrap">
+    <h2>${t(C.cta)}</h2>
+    <a class="btn" href="/#contact">${t(["Book your free site visit", "உங்கள் இலவச தள ஆய்வை பதிவு செய்யுங்கள்"])}</a>
+  </div>
+</section>
+</main>
+
+${footer}
+
+${waFloat}
+
+<script src="/main.js"></script>
+<script src="/theme.js"></script>
+<script src="/i18n.js"></script>
+</body>
+</html>
+`;
+  fs.writeFileSync(p.slug + ".html", html);
+});
+
+/* ---------------- sitemap, robots, vercel config ---------------- */
+const today = new Date().toISOString().slice(0, 10);
+fs.writeFileSync("sitemap.xml", `<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+${["", ...PAGES.map(p => p.slug)].map(s => `  <url><loc>${BASE}/${s}</loc><lastmod>${today}</lastmod></url>`).join("\n")}
+</urlset>
+`);
+fs.writeFileSync("robots.txt", `User-agent: *\nAllow: /\n\nSitemap: ${BASE}/sitemap.xml\n`);
+fs.writeFileSync("vercel.json", JSON.stringify({ cleanUrls: true, trailingSlash: false }, null, 2) + "\n");
+
+/* ---------------- Tamil dictionary ---------------- */
+Object.assign(TA, {
+  "Solutions": "தீர்வுகள்", "Products": "பொருட்கள்", "Services": "சேவைகள்", "Home": "முகப்பு",
+  "Residential Solar": "வீட்டு சோலார்", "Commercial Solar": "வணிக சோலார்", "Industrial Solar": "தொழிற்சாலை சோலார்", "Agricultural Solar": "விவசாய சோலார்",
+  "Solar Consultation": "சோலார் ஆலோசனை", "System Design": "சிஸ்டம் வடிவமைப்பு", "Battery Storage": "பேட்டரி சேமிப்பு",
+  "Jesaron Energy designs, supplies and installs solar for homes, businesses, industries and farms. We visit your site, size the system for your real usage, and give you a clear written quotation.": "ஜெசரோன் எனர்ஜி வீடுகள், வணிகங்கள், தொழிற்சாலைகள், பண்ணைகளுக்கான சோலாரை வடிவமைத்து, வழங்கி, நிறுவுகிறது. உங்கள் இடத்திற்கு வந்து, உண்மையான பயன்பாட்டிற்கு ஏற்ற அளவை முடிவு செய்து, தெளிவான எழுத்துப்பூர்வ விலைப்பட்டியல் தருகிறோம்.",
+  "Jesaron Energy designs and installs solar for homes, businesses, industries and farms. We start with your bill and your site, not with a sales pitch.": "ஜெசரோன் எனர்ஜி வீடுகள், வணிகங்கள், தொழிற்சாலைகள், பண்ணைகளுக்கு சோலாரை வடிவமைத்து நிறுவுகிறது. விற்பனைப் பேச்சில் அல்ல, உங்கள் பில்லிலும் இடத்திலும் தொடங்குகிறோம்.",
+  "Every project gets a site visit, a system sized for its real usage, and a written quotation that lists every item. After installation we stay in touch for service and questions.": "ஒவ்வொரு திட்டத்திற்கும் தள ஆய்வு, உண்மையான பயன்பாட்டிற்கு ஏற்ற அளவு, ஒவ்வொரு பொருளும் பட்டியலிடப்பட்ட எழுத்துப்பூர்வ விலைப்பட்டியல் கிடைக்கும். நிறுவலுக்குப் பிறகும் சேவைக்கும் கேள்விகளுக்கும் தொடர்பில் இருப்போம்.",
+  "Elevated terrace structure during installation": "நிறுவலின் போது உயர்த்திய மாடி ஸ்டாண்ட்",
+  "Book your free site visit": "உங்கள் இலவச தள ஆய்வை பதிவு செய்யுங்கள்",
+  "Address": "முகவரி", "Call us": "அழைக்க",
+  "4/783-H, Suresh Complex, VOC Nagar, Suthamalli Vilakku, Tirunelveli - 627604": "4/783-H, சுரேஷ் காம்ப்ளக்ஸ், வி.ஓ.சி நகர், சுத்தமல்லி விலக்கு, திருநெல்வேலி - 627604",
+  "Tirunelveli, Tamil Nadu": "திருநெல்வேலி, தமிழ்நாடு"
+});
+let j = fs.readFileSync("i18n.js", "utf8");
+j = j.replace('document.title = tamil ? TA_TITLE : EN_TITLE;', 'document.title = tamil ? (document.documentElement.dataset.titleTa || TA_TITLE) : EN_TITLE;');
+const present = k => j.includes(JSON.stringify(k) + ":");
+const add = Object.entries(TA).filter(([k, v]) => v && !present(k)).map(([k, v]) => "  " + JSON.stringify(k) + ": " + JSON.stringify(v)).join(",\n");
+if (add) j = j.replace('  "Back to top": "மேலே செல்ல"', () => add + ',\n  "Back to top": "மேலே செல்ல"');
+fs.writeFileSync("i18n.js", j);
+
+/* ---------------- main.js guards so the scripts also run on the inner pages ---------------- */
+let m = fs.readFileSync("main.js", "utf8");
+const g = (from, to) => { if (!m.includes(to) && m.includes(from)) m = m.replace(from, () => to); };
+g('$("#yr").textContent', '$("#yr") && ($("#yr").textContent');
+g('= new Date().getFullYear();', '= new Date().getFullYear());');
+g('$("[data-area]").textContent = SITE.area;', '$$("[data-area]").forEach(el => el.textContent = SITE.area);');
+g('const prog = $("#progress");\naddEventListener("scroll", () => {', 'const prog = $("#progress");\nif (prog) addEventListener("scroll", () => {');
+g('setInterval(() => {\n  const kw = 3', 'if (kwEl) setInterval(() => {\n  const kw = 3');
+g('unitsIn.addEventListener("input", calc);', 'if (unitsIn) unitsIn.addEventListener("input", calc);');
+g('\ncalc();\n$("#calcCta").addEventListener(', '\nif (unitsIn) calc();\n$("#calcCta")?.addEventListener(');
+g('$("#enq").addEventListener("submit"', '$("#enq")?.addEventListener("submit"');
+g('  $$("#kw,#area,#gen").forEach(el => delete el.dataset.v);\n  calc();', '  $$("#kw,#area,#gen").forEach(el => delete el.dataset.v);\n  if (unitsIn) calc();');
+fs.writeFileSync("main.js", m);
+
+/* ---------------- local server: clean URLs ---------------- */
+let d = fs.readFileSync("dev-server.js", "utf8");
+if (!d.includes('+ ".html"')) {
+  d = d.replace("const f = path.join(root, p);", 'let f = path.join(root, p); if (!path.extname(f) && fs.existsSync(f + ".html")) f += ".html";');
+  fs.writeFileSync("dev-server.js", d);
+}
+
+/* ---------------- styles ---------------- */
+let c = fs.readFileSync("style.css", "utf8");
+if (!c.includes("/* ===== service pages ===== */")) {
+  c += `
+/* ===== service pages ===== */
+.phero{position:relative;min-height:420px;display:grid;align-items:center;color:#fff;overflow:hidden;isolation:isolate}
+.phero-bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2}
+.phero-shade{position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,rgba(8,14,10,.9),rgba(8,14,10,.62) 55%,rgba(8,14,10,.3))}
+.phero-in{padding-top:64px;padding-bottom:64px}
+.phero h1{font-family:"Manrope","Noto Sans Tamil",sans-serif;font-weight:800;letter-spacing:-.035em;font-size:clamp(30px,4.6vw,54px);line-height:1.08;max-width:720px;margin-bottom:14px;text-shadow:0 4px 30px rgba(0,0,0,.35)}
+.phero .lead{color:#e0e4d6;max-width:620px;margin:0 0 24px;font-size:16px}
+.crumbs{display:flex;gap:8px;font-size:12.5px;font-weight:600;color:#cfd4c3;margin-bottom:18px}
+.crumbs a{color:#f3d58e}
+.phero .btn-ghost{border-color:rgba(255,255,255,.6);color:#fff}
+.phero .btn-ghost:hover{background:#fff;color:var(--ink)}
+.feats{grid-template-columns:repeat(4,1fr)}
+.feats .card{padding:24px 20px}
+.steps.s4{grid-template-columns:repeat(4,1fr)}
+.chips{display:flex;flex-wrap:wrap;gap:10px}
+.chips a{background:#fff;border:1px solid var(--line);border-radius:99px;padding:10px 18px;font-weight:700;font-size:13.5px;transition:background .25s,color .25s,border-color .25s,transform .25s}
+.chips a:hover{background:var(--ink);color:#fff;border-color:var(--ink);transform:translateY(-2px)}
+.sol{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+.sol-card{display:block;padding:26px 22px}
+.sol-card p{min-height:66px}
+.sol-card .more{display:inline-block;font-weight:700;font-size:13.5px;color:var(--gold-d)}
+.sol-card .more::after{content:" \\2192";transition:margin .2s}
+.sol-card:hover .more::after{margin-left:6px}
+.prodlist{margin:6px 0 22px;display:grid;gap:8px}
+.prodlist a{display:flex;align-items:center;justify-content:space-between;background:#fff;border:1px solid var(--line);border-radius:14px;padding:13px 16px;font-weight:700;font-size:14px;transition:border-color .25s,transform .25s}
+.prodlist a::after{content:"\\2192";color:var(--gold-d)}
+.prodlist a:hover{border-color:var(--gold);transform:translateX(4px)}
+.about-photo.wide{aspect-ratio:4/3}
+.body.inner .hero{display:none}
+@media (max-width:1000px){.feats,.sol{grid-template-columns:1fr 1fr}.steps.s4{grid-template-columns:1fr 1fr}}
+@media (max-width:640px){.feats,.sol,.steps.s4{grid-template-columns:1fr}.phero{min-height:360px}.sol-card p{min-height:0}}
+`;
+  fs.writeFileSync("style.css", c);
+}
+console.log("built:", PAGES.map(p => p.slug).join(", "), "| base:", BASE, "| tamil strings:", Object.keys(TA).length);

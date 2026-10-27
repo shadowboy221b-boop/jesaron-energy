@@ -1,17 +1,23 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-title-ta="ஜெசரோன் எனர்ஜி | வீடுகள் மற்றும் வணிகங்களுக்கான ரூஃப்டாப் சோலார்">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Jesaron Energy | Rooftop Solar for Your Home</title>
-<meta name="description" content="Jesaron Energy designs and installs rooftop solar systems for homes. Cut your EB bill with a free site visit and a clear written quotation.">
+<title>Jesaron Energy | Solar Installation in Tirunelveli</title>
+<meta name="description" content="Jesaron Energy designs and installs solar for homes, businesses, industries and farms in Tirunelveli, Tamil Nadu. Free site visit, net metering and subsidy support.">
 <meta name="theme-color" content="#1a2118">
+<link rel="canonical" href="https://jeasaron-solar.vercel.app/">
 <link rel="icon" href="favicon.png" type="image/png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Noto+Sans+Tamil:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<script>try{var t=localStorage.getItem("theme");if(t&&t!=="gold")document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
 <link rel="stylesheet" href="style.css">
-<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.1/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.1/examples/jsm/"}}</script>
+<meta property="og:type" content="website">
+<meta property="og:title" content="Jesaron Energy | Solar Installation in Tirunelveli">
+<meta property="og:description" content="Jesaron Energy designs and installs solar for homes, businesses, industries and farms in Tirunelveli, Tamil Nadu. Free site visit, net metering and subsidy support.">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"LocalBusiness","name":"Jesaron Energy","slogan":"Your Power Our Promise","url":"https://jeasaron-solar.vercel.app/","telephone":["+919360721393","+917904724241"],"description":"Solar for homes, businesses, industries and farms: design, supply, installation, net metering and subsidy support.","areaServed":"Tirunelveli, Tamil Nadu, India","address":{"@type":"PostalAddress","streetAddress":"4/783-H, Suresh Complex, VOC Nagar, Suthamalli Vilakku","addressLocality":"Tirunelveli","addressRegion":"Tamil Nadu","postalCode":"627604","addressCountry":"IN"},"image":"https://jeasaron-solar.vercel.app/logo.png","hasOfferCatalog":{"@type":"OfferCatalog","name":"Solar services","itemListElement":[{"@type":"Offer","itemOffered":{"@type":"Service","name":"Residential Solar","url":"https://jeasaron-solar.vercel.app/residential-solar"}},{"@type":"Offer","itemOffered":{"@type":"Service","name":"Commercial Solar","url":"https://jeasaron-solar.vercel.app/commercial-solar"}},{"@type":"Offer","itemOffered":{"@type":"Service","name":"Industrial Solar","url":"https://jeasaron-solar.vercel.app/industrial-solar"}},{"@type":"Offer","itemOffered":{"@type":"Service","name":"Agricultural Solar","url":"https://jeasaron-solar.vercel.app/agricultural-solar"}},{"@type":"Offer","itemOffered":{"@type":"Service","name":"Solar Consultation","url":"https://jeasaron-solar.vercel.app/solar-consultation"}},{"@type":"Offer","itemOffered":{"@type":"Service","name":"Battery Energy Storage Systems","url":"https://jeasaron-solar.vercel.app/battery-energy-storage"}},{"@type":"Offer","itemOffered":{"@type":"Service","name":"Solar Products","url":"https://jeasaron-solar.vercel.app/solar-products"}}]}}</script>
 </head>
 <body>
 <div class="progress" id="progress"></div>
@@ -23,11 +29,12 @@
       <span>Jesaron <b>Energy</b></span>
     </a>
     <nav class="links" id="links">
-      <a href="#services">Systems</a>
+      <a href="#top">Home</a>
+      <a href="#about">About</a>
+      <a href="#solutions">Solutions</a>
+      <a href="#products">Products</a>
       <a href="#sizes">Sizes</a>
-      <a href="#day">Solar day</a>
       <a href="#calc">Savings</a>
-      <a href="#process">Process</a>
       <a href="#subsidy">Subsidy</a>
       <a href="#faq">FAQ</a>
       <button class="lang" id="lang" type="button" aria-label="தமிழுக்கு மாற்று">தமிழ்</button>
@@ -39,14 +46,21 @@
 
 <main>
 <!-- HERO -->
-<section class="hero" id="hero">
+<section class="hero v2" id="hero">
+  <div class="hero-bg" id="heroBg">
+    <div class="photos" id="photos">
+      <img class="on" src="images/solar-sunset.webp" alt="Solar panels and wind turbines at sunset" width="1200" height="898" fetchpriority="high">
+    </div>
+  </div>
+  <div class="hero-shade"></div>
+  <div class="sunglow"></div>
+  <div class="sweep"></div>
   <canvas id="motes" aria-hidden="true"></canvas>
-  <div class="glow g1"></div><div class="glow g2"></div>
   <div class="wrap hero-in">
     <div class="hero-copy">
       <span class="chip"><i></i> Your Power Our Promise</span>
       <h1><span class="ln"><span>Let your roof</span></span> <span class="ln"><span><em>pay your EB bill.</em></span></span></h1>
-      <p class="lead">Jesaron Energy plans, supplies and installs rooftop solar for homes. We visit your house, size the system for your real usage, and give you a clear written quotation.</p>
+      <p class="lead">Jesaron Energy designs, supplies and installs solar for homes, businesses, industries and farms. We visit your site, size the system for your real usage, and give you a clear written quotation.</p>
       <div class="cta">
         <a class="btn" href="#contact">Get a free site visit</a>
         <a class="btn btn-ghost" href="#calc">Calculate my savings</a>
@@ -58,74 +72,22 @@
       </ul>
     </div>
 
-    <div class="scene" id="scene" aria-hidden="true">
-      <svg viewBox="0 0 960 540" role="img">
-        <defs>
-          <radialGradient id="sunG" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#fff1c9"/><stop offset=".45" stop-color="#d9a43f"/><stop offset="1" stop-color="#b17d2e" stop-opacity="0"/></radialGradient>
-          <linearGradient id="pnl" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2b3a2a"/><stop offset="1" stop-color="#121a12"/></linearGradient>
-          <linearGradient id="wall" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#efe6d2"/></linearGradient>
-          <linearGradient id="shine" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".5" stop-color="#f0d9a3" stop-opacity=".85"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
-          <filter id="blur"><feGaussianBlur stdDeviation="6"/></filter>
-          <path id="pA" d="M490 222 L490 322"/>
-          <path id="pB" d="M545 352 L788 352"/>
-          <path id="pC" d="M800 352 Q880 345 905 262"/>
-        </defs>
-
-        <!-- sun -->
-        <g id="sun">
-          <circle cx="170" cy="120" r="120" fill="url(#sunG)" class="halo"/>
-          <g class="rays" stroke="#d9a43f" stroke-width="3" stroke-linecap="round">
-            <path d="M170 38v22M170 180v22M88 120h22M230 120h22M112 62l15 15M213 163l15 15M228 62l-15 15M127 163l-15 15"/>
-          </g>
-          <circle cx="170" cy="120" r="34" fill="#f0bd4f"/>
-        </g>
-
-        <!-- ground & wires -->
-        <path d="M30 452H930" stroke="#b17d2e" stroke-opacity=".35" stroke-width="2"/>
-        <g stroke="#b17d2e" stroke-opacity=".55" stroke-width="2.4" fill="none" stroke-linecap="round">
-          <path d="M905 262V452M880 290h50M888 316h34"/>
-          <path d="M800 352 Q880 345 905 262"/>
-        </g>
-
-        <!-- house -->
-        <g class="house">
-          <rect x="230" y="262" width="520" height="190" fill="url(#wall)" stroke="#b17d2e" stroke-opacity=".7" stroke-width="2"/>
-          <path d="M200 262 L300 168 H680 L780 262 Z" fill="#e4d8bb" stroke="#b17d2e" stroke-width="2.4" stroke-linejoin="round"/>
-          <g id="panels"></g>
-          <rect x="270" y="298" width="86" height="76" fill="#2b3a2a" stroke="#b17d2e" stroke-opacity=".6" stroke-width="2"/>
-          <path d="M313 298v76M270 336h86" stroke="#b17d2e" stroke-opacity=".5" stroke-width="1.6"/>
-          <rect x="624" y="312" width="70" height="140" fill="#2b3a2a" stroke="#b17d2e" stroke-opacity=".6" stroke-width="2"/>
-          <circle cx="680" cy="386" r="3.5" fill="#d9a43f"/>
-          <!-- inverter + meter -->
-          <rect x="440" y="322" width="105" height="60" rx="6" fill="#151b13" stroke="#d9a43f" stroke-width="2"/>
-          <text x="492" y="350" text-anchor="middle" font-size="11" font-weight="700" fill="#d9a43f" font-family="Manrope,sans-serif" letter-spacing="1.5">INVERTER</text>
-          <circle cx="470" cy="368" r="3" fill="#7bd88f" class="led"/>
-          <rect x="755" y="322" width="48" height="60" rx="5" fill="#151b13" stroke="#d9a43f" stroke-width="2"/>
-          <text x="779" y="350" text-anchor="middle" font-size="9" font-weight="700" fill="#d9a43f" font-family="Manrope,sans-serif" letter-spacing="1">METER</text>
-        </g>
-
-        <!-- energy flow -->
-        <g fill="none" stroke="#d9a43f" stroke-width="2.4" stroke-linecap="round" class="flow">
-          <use href="#pA"/><use href="#pB"/><use href="#pC"/>
-        </g>
-        <g fill="#b9770f">
-          <circle r="4.5"><animateMotion dur="1.6s" repeatCount="indefinite"><mpath href="#pA"/></animateMotion></circle>
-          <circle r="4.5"><animateMotion dur="1.6s" begin=".8s" repeatCount="indefinite"><mpath href="#pA"/></animateMotion></circle>
-          <circle r="4.5"><animateMotion dur="2.2s" repeatCount="indefinite"><mpath href="#pB"/></animateMotion></circle>
-          <circle r="4.5"><animateMotion dur="2.2s" begin="1.1s" repeatCount="indefinite"><mpath href="#pB"/></animateMotion></circle>
-          <circle r="4.5"><animateMotion dur="1.8s" repeatCount="indefinite"><mpath href="#pC"/></animateMotion></circle>
-        </g>
-
-        <!-- ray beams to panels -->
-        <g stroke="#b17d2e" stroke-opacity=".35" stroke-width="1.6" stroke-dasharray="3 9" class="beam"><path d="M200 140L380 190M210 150L470 195M215 160L560 200"/></g>
-      </svg>
-
-      <div class="float f1"><small>Solar generating now</small><b><span id="liveKw">3.2</span> kW</b><em>Illustration</em></div>
-      <div class="float f2"><small>Units sent to home</small><b><span id="liveU">0</span></b></div>
-      <span class="hint3d">Drag to rotate</span>
-      <div class="pill p1"><i></i>Free site visit</div>
-      <div class="pill p2"><i></i>Subsidy support</div>
-      <div class="pill p3"><i></i>Net metering help</div>
+    <div class="hero-cards" aria-hidden="true">
+      <div class="gcard gauge" style="--d:1">
+        <svg viewBox="0 0 140 140">
+          <defs><linearGradient id="gg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff0c4"/><stop offset="1" stop-color="#d9a43f"/></linearGradient></defs>
+          <circle class="gtrack" cx="70" cy="70" r="58"/>
+          <circle class="gfill" cx="70" cy="70" r="58" pathLength="100"/>
+        </svg>
+        <div class="gtext"><small>Solar generating now</small><b><span id="liveKw">3.2</span> kW</b><em>Illustration</em></div>
+      </div>
+      <div class="gcard units" style="--d:2">
+        <small>Units sent to home</small><b><span id="liveU">0</span></b>
+        <svg class="spark" viewBox="0 0 200 46" preserveAspectRatio="none"><path pathLength="1" d="M2 40 C25 38 35 30 55 28 S90 34 110 20 S150 6 198 4"/></svg>
+      </div>
+      <div class="pill p1" style="--d:1.6"><i></i>Free site visit</div>
+      <div class="pill p2" style="--d:2.4"><i></i>Subsidy support</div>
+      <div class="pill p3" style="--d:1.2"><i></i>Net metering help</div>
     </div>
   </div>
   <div class="scroll-cue" aria-hidden="true"><span></span></div>
@@ -144,7 +106,90 @@
 <!-- MARQUEE -->
 <section class="marquee" aria-hidden="true">
   <div class="mq-track" id="mq">
-    <span>Rooftop Solar</span><span>Net Metering</span><span>Subsidy Support</span><span>On-grid</span><span>Hybrid with Battery</span><span>Off-grid</span><span>Free Site Visit</span><span>Clear Quotation</span><span>After-sales Service</span>
+    <span>Residential Solar</span><span>Commercial Solar</span><span>Industrial Solar</span><span>Agricultural Solar</span><span>Solar Consultation</span><span>System Design</span><span>Battery Storage</span><span>Net Metering</span><span>Subsidy Support</span><span>After-sales Service</span>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section class="sec" id="about">
+  <div class="wrap about">
+    <div class="about-copy">
+      <span class="eyebrow">About us</span>
+      <h2>Rooftop solar, explained simply</h2>
+      <p class="muted">Jesaron Energy designs and installs solar for homes, businesses, industries and farms. We start with your bill and your site, not with a sales pitch.</p>
+      <p class="muted">Every project gets a site visit, a system sized for its real usage, and a written quotation that lists every item. After installation we stay in touch for service and questions.</p>
+      <ul class="ticks dark">
+        <li>Free site visit and written quotation</li>
+        <li>Net metering and subsidy paperwork support</li>
+        <li>Installation by our own team</li>
+        <li>Service and support after installation</li>
+      </ul>
+      <a class="btn" href="#contact">Talk to us</a>
+    </div>
+    <figure class="about-photo">
+      <img src="images/terrace-structure.webp" alt="Elevated solar structure being installed on a house terrace" width="602" height="802" loading="lazy">
+      <figcaption>Elevated terrace structure during installation</figcaption>
+    </figure>
+  </div>
+</section>
+
+<!-- SOLUTIONS -->
+<section class="sec alt" id="solutions">
+  <div class="wrap">
+    <div class="head"><span class="pillhead">Solar for everyone</span><h2>Solar for homes, businesses, industries and farms</h2>
+      <p>Pick the segment that matches you. Each page explains what we do, who it suits and the common questions.</p></div>
+    <div class="sol">
+      <a class="card sol-card photo" href="/residential-solar"><span class="bg" style="--bg:url('/images/terrace-structure.webp')"></span><div class="ico"><svg viewBox="0 0 24 24"><path d="M3 20h18M6 20V10l6-5 6 5v10M9 20v-6h6v6"/></svg></div><h3>Residential Solar</h3><p>Rooftop systems for houses and villas, with net metering and subsidy help.</p><span class="more">Learn more</span></a>
+      <a class="card sol-card photo" href="/commercial-solar"><span class="bg" style="--bg:url('/images/solar-sunset.webp')"></span><div class="ico"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="12" rx="1.5"/><path d="M9 5v12M15 5v12M3 11h18M8 21h8M12 17v4"/></svg></div><h3>Commercial Solar</h3><p>Shops, offices, schools and hospitals saving on daytime power.</p><span class="more">Learn more</span></a>
+      <a class="card sol-card photo" href="/industrial-solar"><span class="bg" style="--bg:url('/images/solar-pylons-sunset.png')"></span><div class="ico"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><path d="M12 12l4-3M8 16h8"/></svg></div><h3>Industrial Solar</h3><p>Large rooftop and ground-mount systems for factories and warehouses.</p><span class="more">Learn more</span></a>
+      <a class="card sol-card photo" href="/agricultural-solar"><span class="bg" style="--bg:url('/images/solar-wind-hills.png')"></span><div class="ico"><svg viewBox="0 0 24 24"><path d="M12 3l7 3v5c0 5-3 8-7 10-4-2-7-5-7-10V6z"/><path d="M9 12l2 2 4-4"/></svg></div><h3>Agricultural Solar</h3><p>Solar pumps and farm power for borewells and fields.</p><span class="more">Learn more</span></a>
+    </div>
+  </div>
+</section>
+
+<!-- EXPERT SERVICES -->
+<section class="sec" id="expert-services">
+  <div class="wrap">
+    <div class="head"><span class="eyebrow">Expert services</span><h2>Plan it right, store it well</h2></div>
+    <div class="sol">
+      <a class="card sol-card" href="/solar-consultation"><div class="ico"><svg viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="2"/><path d="M8 15l3-6 2 4 3-5"/></svg></div><h3>Solar Consultation</h3><p>An honest answer on whether solar suits you, before you spend.</p><span class="more">Learn more</span></a>
+      <a class="card sol-card" href="/solar-consultation"><div class="ico"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><path d="M12 12l4-3M8 16h8"/></svg></div><h3>Energy Consultation</h3><p>Read your bills and find ways to use less power.</p><span class="more">Learn more</span></a>
+      <a class="card sol-card" href="/solar-consultation"><div class="ico"><svg viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="2"/><path d="M8 15l3-6 2 4 3-5"/></svg></div><h3>Solar System Design</h3><p>Layout, sizing, structure and protection planned on paper first.</p><span class="more">Learn more</span></a>
+      <a class="card sol-card" href="/battery-energy-storage"><div class="ico"><svg viewBox="0 0 24 24"><path d="M12 3l7 3v5c0 5-3 8-7 10-4-2-7-5-7-10V6z"/><path d="M9 12l2 2 4-4"/></svg></div><h3>Battery Energy Storage Systems</h3><p>Backup for power cuts and storage for hybrid and off-grid systems.</p><span class="more">Learn more</span></a>
+    </div>
+  </div>
+</section>
+
+<!-- PRODUCTS -->
+<section class="sec alt" id="products">
+  <div class="wrap about">
+    <div class="about-copy">
+      <span class="eyebrow">Solar products</span>
+      <h2>Parts we supply and install</h2>
+      <p class="muted">A solar system is only as good as its parts. Every item, brand and warranty is written in your quotation.</p>
+      <ul class="prodlist">
+        <li><a href="/solar-products">Solar Modules</a></li>
+        <li><a href="/solar-products">Solar Inverters</a></li>
+        <li><a href="/solar-products">Mounting Structures</a></li>
+        <li><a href="/solar-products">Batteries &amp; Storage</a></li>
+        <li><a href="/solar-products">Solar Accessories</a></li>
+      </ul>
+      <a class="btn" href="/solar-products">See all products</a>
+    </div>
+    <figure class="about-photo wide">
+      <img src="images/solar-sunset.webp" alt="Solar panels and wind turbines at sunset" width="1200" height="898" loading="lazy">
+      <figcaption>Clean power, every day</figcaption>
+    </figure>
+  </div>
+</section>
+
+<!-- QUOTE BAND -->
+<section class="quote">
+  <img data-par src="images/terrace-structure.webp" alt="" loading="lazy">
+  <div class="wrap quote-in">
+    <span class="eyebrow light">Our promise</span>
+    <p class="q">Your Power.<br><em>Our Promise.</em></p>
+    <p class="qs">Honest sizing. Clear quotation. Support after installation.</p>
   </div>
 </section>
 
@@ -200,6 +245,39 @@
       <article class="card pk" data-g="l"><h3>10 kW</h3><p class="who">Large houses and villas</p>
         <dl><div><dt>Makes</dt><dd>~1,200 units / month</dd></div><div><dt>Roof</dt><dd>~1,000 sq ft</dd></div></dl>
         <a href="#contact" class="link">Ask for this size</a></article>
+    </div>
+  </div>
+</section>
+
+<!-- COMPONENTS -->
+<section class="sec" id="parts">
+  <div class="wrap">
+    <div class="head"><span class="pillhead">What goes on your roof</span><h2>Five parts, one working system</h2>
+      <p>Knowing what you are buying makes it easy to compare quotations.</p></div>
+    <div class="parts">
+      <article class="card part"><div class="ico"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="12" rx="1.5"/><path d="M9 5v12M15 5v12M3 11h18M8 21h8M12 17v4"/></svg></div>
+        <h3>Solar panels</h3><p>Turn sunlight into electricity. We pick the panel type and wattage to suit your roof space and budget.</p></article>
+      <article class="card part"><div class="ico"><svg viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="2"/><path d="M8 15l3-6 2 4 3-5"/></svg></div>
+        <h3>Inverter</h3><p>Converts the panel power into the power your home uses. It is the brain of the system and shows what you generate.</p></article>
+      <article class="card part"><div class="ico"><svg viewBox="0 0 24 24"><path d="M3 20h18M6 20V10l6-5 6 5v10M9 20v-6h6v6"/></svg></div>
+        <h3>Mounting structure</h3><p>Rust-resistant frames hold the panels at the right tilt and stay firm in strong wind.</p></article>
+      <article class="card part"><div class="ico"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><path d="M12 12l4-3M8 16h8"/></svg></div>
+        <h3>Net meter</h3><p>Counts the units you use and the units you send back, so you pay only for the difference.</p></article>
+      <article class="card part"><div class="ico"><svg viewBox="0 0 24 24"><path d="M12 3l7 3v5c0 5-3 8-7 10-4-2-7-5-7-10V6z"/><path d="M9 12l2 2 4-4"/></svg></div>
+        <h3>Wiring and protection</h3><p>Proper cables, earthing, MCBs and surge protection keep the system safe for your family.</p></article>
+    </div>
+  </div>
+</section>
+
+<!-- BENEFITS -->
+<section class="sec alt" id="benefits">
+  <div class="wrap">
+    <div class="head"><span class="eyebrow">Why go solar</span><h2>What your family gains</h2></div>
+    <div class="benefits">
+      <div><b>01</b><h3>Lower EB bills</h3><p>Power you make on your roof is power you do not buy from the grid.</p></div>
+      <div><b>02</b><h3>Clean energy</h3><p>Make electricity from the sun, with no fuel and no smoke.</p></div>
+      <div><b>03</b><h3>Long life, low upkeep</h3><p>Panels have no moving parts and typically last 25+ years.</p></div>
+      <div><b>04</b><h3>Steadier costs</h3><p>Your own generation means less worry about future tariff changes.</p></div>
     </div>
   </div>
 </section>
@@ -323,7 +401,21 @@
       <details><summary>How long does installation take?</summary><p>The physical installation of a home system is usually a few days. Net metering approval from EB depends on their process, and we help you follow it up.</p></details>
       <details><summary>Do the panels need maintenance?</summary><p>Very little. Cleaning the panels now and then keeps output good. We can guide you on this.</p></details>
       <details><summary>Is my roof suitable?</summary><p>Most concrete and sheet roofs work if there is open sky and little shade. We check this free during the site visit.</p></details>
+      <details><summary>What is net metering?</summary><p>Your meter counts the units you take from the grid and the units you send back. You pay only for the difference.</p></details>
+      <details><summary>Do I need batteries?</summary><p>Not for an on-grid system. Batteries are only needed for backup during power cuts, or for off-grid homes.</p></details>
+      <details><summary>Who handles the paperwork?</summary><p>We guide you through the EB net metering application and the subsidy portal, and tell you which documents to keep ready.</p></details>
+      <details><summary>What about warranty?</summary><p>Warranty depends on the panel and inverter brand. We list the exact terms in your quotation.</p></details>
+      <details><summary>Can flats and apartments use solar?</summary><p>If you have access to your own roof or terrace, ask us. Rules differ from building to building.</p></details>
     </div>
+  </div>
+</section>
+
+<!-- PHOTO BANNER -->
+<section class="banner">
+  <img src="images/solar-pylons-sunset.png" alt="" loading="lazy">
+  <div class="banner-in wrap">
+    <h2>Ready to power your home with the sun?</h2>
+    <a class="btn" href="#contact">Book your free site visit</a>
   </div>
 </section>
 
@@ -336,7 +428,9 @@
       <p>Send us your details and we will contact you on WhatsApp or phone to fix a visit.</p>
       <ul class="cinfo">
         <li><b>Phone / WhatsApp</b><a href="#" data-phone>Add number</a></li>
+        <li><b>Call us</b><a href="#" data-phone2>Add number</a></li>
         <li><b>Email</b><a href="#" data-mail>Add email</a></li>
+        <li><b>Address</b><span class="addr">4/783-H, Suresh Complex, VOC Nagar, Suthamalli Vilakku, Tirunelveli - 627604</span></li>
         <li><b>Area</b><span data-area>Tamil Nadu</span></li>
       </ul>
     </div>
@@ -355,7 +449,7 @@
 </section>
 </main>
 
-<footer class="foot">
+<footer class="foot simple">
   <div class="wrap foot-in">
     <img src="logo.png" alt="Jesaron Energy, Your Power Our Promise" width="120" height="105">
     <div class="foot-r">
@@ -370,7 +464,7 @@
 </a>
 
 <script src="main.js"></script>
+<script src="theme.js"></script>
 <script src="i18n.js"></script>
-<script type="module" src="scene3d.js"></script>
 </body>
 </html>

@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://jeasaron-solar.vercel.app/sitemap.xml
