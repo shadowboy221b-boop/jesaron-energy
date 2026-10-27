@@ -406,6 +406,21 @@ const TA = {
   "Our Promise.": "எங்கள் உறுதி.",
   "Honest sizing. Clear quotation. Support after installation.": "நேர்மையான அளவீடு. தெளிவான விலைப்பட்டியல். நிறுவலுக்குப் பிறகும் ஆதரவு.",
   "Theme colour": "தீம் நிறம்",
+  "Roof, shade and budget check": "மேற்கூரை, நிழல், பட்ஜெட் ஆய்வு",
+  "A clear yes or no on solar": "சோலார் பொருந்துமா என்ற தெளிவான பதில்",
+  "A written savings estimate": "எழுத்துப்பூர்வ சேமிப்பு மதிப்பீடு",
+  "Read 12 months of bills": "12 மாத பில்களைப் படித்தல்",
+  "Find where power is wasted": "மின்சாரம் வீணாகும் இடங்களைக் கண்டறிதல்",
+  "Cut use before you size solar": "சோலார் அளவிடும் முன் பயன்பாட்டைக் குறைத்தல்",
+  "Panel layout and string design": "பேனல் அமைப்பு மற்றும் ஸ்ட்ரிங் வடிவமைப்பு",
+  "Structure, cable and earthing plan": "ஸ்டாண்ட், கேபிள், எர்த்திங் திட்டம்",
+  "Single-line diagram for approvals": "அனுமதிக்கான சிங்கிள்-லைன் வரைபடம்",
+  "Backup sized to your loads": "உங்கள் சாதனங்களுக்கு ஏற்ற பேக்அப்",
+  "Lithium or lead-acid options": "லித்தியம் அல்லது லெட்-ஆசிட் தேர்வுகள்",
+  "Hybrid and off-grid ready": "ஹைப்ரிட் மற்றும் ஆஃப்-கிரிட்டுக்கு தயார்",
+  "Before solar": "சோலாருக்கு முன்",
+  "After solar": "சோலாருக்கு பின்",
+  "Cannot find your answer? Ask us on WhatsApp or book a free site visit.": "பதில் கிடைக்கவில்லையா? வாட்ஸ்அப்பில் கேளுங்கள் அல்லது இலவச தள ஆய்வை பதிவு செய்யுங்கள்.",
   "Back to top": "மேலே செல்ல"
 };
 

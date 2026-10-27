@@ -197,3 +197,13 @@ $$("#tabs button").forEach(b => b.addEventListener("click", () => {
   const upd = () => els.forEach(el => { const r = el.parentElement.getBoundingClientRect(); if (r.bottom < -100 || r.top > innerHeight + 100) return; el.style.transform = "translate3d(0," + ((r.top + r.height / 2 - innerHeight / 2) * -0.14).toFixed(1) + "px,0) scale(1.18)"; });
   addEventListener("scroll", upd, { passive: true }); addEventListener("resize", upd); upd();
 })();
+
+/* ---------- expert services showcase ---------- */
+(function () {
+  const root = $("#expert-services"); if (!root) return;
+  const btns = $$(".xs-list button", root), panes = $$(".xs-pane", root); let i = 0;
+  const show = n => { i = n; btns.forEach((b, k) => b.classList.toggle("on", k === n)); panes.forEach((p, k) => p.classList.toggle("on", k === n)); };
+  btns.forEach((b, k) => { b.addEventListener("click", () => show(k)); b.addEventListener("mouseenter", () => { if (matchMedia("(hover:hover)").matches) show(k); }); });
+  // the progress bar of the open item drives the slideshow; hovering pauses it (CSS)
+  root.addEventListener("animationend", e => { if (e.animationName === "xsbar") show((i + 1) % panes.length); });
+})();
