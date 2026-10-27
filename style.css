@@ -367,3 +367,9 @@ html[lang=ta] .links{gap:16px;font-size:13px}
   .links .btn{text-align:center;margin-top:10px;border:0}
   .links .lang{align-self:flex-start;margin:10px 0 2px}
 }
+
+/* ===== real 3D hero ===== */
+#gl{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:pan-y;z-index:0}
+.scene.gl-on>svg{visibility:hidden}
+.hint3d{display:none}
+@media (hover:hover){.scene.gl-on .hint3d{display:block;position:absolute;left:50%;bottom:-2px;transform:translateX(-50%);font-size:11.5px;font-weight:700;color:var(--muted);background:rgba(255,255,255,.8);border:1px solid var(--line);border-radius:99px;padding:5px 12px;pointer-events:none}}

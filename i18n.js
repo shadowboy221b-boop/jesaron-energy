@@ -19,7 +19,7 @@ const TA = {
   "Solar generating now": "இப்போது சோலார் உற்பத்தி",
   "Illustration": "விளக்கப்படம்",
   "Units sent to home": "வீட்டிற்கு வந்த யூனிட்",
-  "Subsidy support": "மானிய உதவி",
+  "Subsidy support": "மானிய உதவி", "Drag to rotate": "சுழற்ற இழுக்கவும்",
   "Net metering help": "நெட் மீட்டரிங் உதவி",
 
   /* stats strip */
