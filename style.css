@@ -373,3 +373,13 @@ html[lang=ta] .links{gap:16px;font-size:13px}
 .scene.gl-on>svg{visibility:hidden}
 .hint3d{display:none}
 @media (hover:hover){.scene.gl-on .hint3d{display:block;position:absolute;left:50%;bottom:-2px;transform:translateX(-50%);font-size:11.5px;font-weight:700;color:var(--muted);background:rgba(255,255,255,.8);border:1px solid var(--line);border-radius:99px;padding:5px 12px;pointer-events:none}}
+
+/* ===== sunset landscape card ===== */
+.scene.gl-on{border-radius:26px;overflow:hidden;box-shadow:0 30px 60px rgba(29,33,26,.28)}
+.scene.gl-on .f1{left:4%;top:6%}
+.scene.gl-on .f2{right:3%;bottom:8%}
+.scene.gl-on .p1{left:3%;top:46%}
+.scene.gl-on .p2{left:4%;bottom:9%}
+.scene.gl-on .p3{right:3%;top:9%}
+.scene.gl-on .float{background:rgba(255,255,255,.9)}
+@media (max-width:640px){.scene.gl-on .pill,.scene.gl-on .f2{display:none}.scene.gl-on .f1{left:3%;top:5%}}
