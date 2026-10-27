@@ -4,15 +4,16 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Jesaron Energy | Rooftop Solar for Your Home</title>
-<meta name="description" content="Jesaron Energy designs and installs rooftop solar systems for homes. Cut your EB bill, get a free site visit and a clear quotation.">
-<meta name="theme-color" content="#252525">
+<meta name="description" content="Jesaron Energy designs and installs rooftop solar systems for homes. Cut your EB bill with a free site visit and a clear written quotation.">
+<meta name="theme-color" content="#1a2118">
 <link rel="icon" href="favicon.png" type="image/png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
+<div class="progress" id="progress"></div>
 
 <header class="nav" id="top">
   <div class="wrap nav-in">
@@ -22,6 +23,7 @@
     </a>
     <nav class="links" id="links">
       <a href="#services">Systems</a>
+      <a href="#day">Solar day</a>
       <a href="#calc">Savings</a>
       <a href="#process">Process</a>
       <a href="#subsidy">Subsidy</a>
@@ -33,12 +35,15 @@
 </header>
 
 <main>
-<section class="hero">
+<!-- HERO -->
+<section class="hero" id="hero">
+  <canvas id="motes" aria-hidden="true"></canvas>
+  <div class="glow g1"></div><div class="glow g2"></div>
   <div class="wrap hero-in">
     <div class="hero-copy">
       <span class="chip"><i></i> Your Power Our Promise</span>
-      <h1>Let your roof <em>pay your EB bill.</em></h1>
-      <p class="lead">Jesaron Energy plans, supplies and installs home solar systems. We visit your house, size the system for your actual usage and give you a clear written quotation, no confusing jargon.</p>
+      <h1><span class="ln"><span>Let your roof</span></span> <span class="ln"><span><em>pay your EB bill.</em></span></span></h1>
+      <p class="lead">Jesaron Energy plans, supplies and installs rooftop solar for homes. We visit your house, size the system for your real usage, and give you a clear written quotation.</p>
       <div class="cta">
         <a class="btn" href="#contact">Get a free site visit</a>
         <a class="btn btn-ghost" href="#calc">Calculate my savings</a>
@@ -46,60 +51,101 @@
       <ul class="ticks">
         <li>Free site visit and quotation</li>
         <li>Subsidy paperwork support</li>
-        <li>Installation by our own team</li>
+        <li>Net metering follow-up with EB</li>
       </ul>
     </div>
-    <div class="hero-art" aria-hidden="true">
-      <svg viewBox="0 0 520 420" role="img">
+
+    <div class="scene" id="scene" aria-hidden="true">
+      <svg viewBox="0 0 960 540" role="img">
         <defs>
-          <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f6ecd6"/><stop offset="1" stop-color="#fbf7ef"/></linearGradient>
-          <linearGradient id="panel" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#4a5a3c"/><stop offset="1" stop-color="#252525"/></linearGradient>
+          <radialGradient id="sunG" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#fff1c9"/><stop offset=".45" stop-color="#e8c277"/><stop offset="1" stop-color="#c99a4b" stop-opacity="0"/></radialGradient>
+          <linearGradient id="pnl" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2b3a2a"/><stop offset="1" stop-color="#121a12"/></linearGradient>
+          <linearGradient id="wall" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2a3226"/><stop offset="1" stop-color="#1b221a"/></linearGradient>
+          <linearGradient id="shine" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".5" stop-color="#f0d9a3" stop-opacity=".85"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
+          <filter id="blur"><feGaussianBlur stdDeviation="6"/></filter>
+          <path id="pA" d="M490 222 L490 322"/>
+          <path id="pB" d="M545 352 L788 352"/>
+          <path id="pC" d="M800 352 Q880 345 905 262"/>
         </defs>
-        <rect width="520" height="420" rx="28" fill="url(#sky)"/>
-        <g class="sun"><circle cx="410" cy="95" r="44" fill="#c99a4b"/>
-          <g stroke="#c99a4b" stroke-width="5" stroke-linecap="round" class="rays"><path d="M410 28v18M410 144v18M343 95h18M459 95h18M363 48l13 13M444 129l13 13M457 48l-13 13M376 129l-13 13"/></g></g>
-        <ellipse cx="260" cy="372" rx="210" ry="18" fill="#e4d9c0" opacity=".6"/>
-        <rect x="120" y="215" width="280" height="150" fill="#fff" stroke="#252525" stroke-width="3"/>
-        <path d="M95 220 L260 120 L425 220 Z" fill="#c9553a" stroke="#252525" stroke-width="3" stroke-linejoin="round"/>
-        <g class="pv" transform="translate(0,0)">
-          <path d="M175 196 L233 160 L260 176 L202 212 Z" fill="url(#panel)" stroke="#c99a4b" stroke-width="2"/>
-          <path d="M262 176 L289 160 L347 196 L289 212 Z" fill="url(#panel)" stroke="#c99a4b" stroke-width="2" opacity=".0"/>
-          <path d="M268 172 L296 155 L354 191 L326 208 Z" fill="url(#panel)" stroke="#c99a4b" stroke-width="2"/>
-          <path d="M210 207 L238 190 L264 206 L236 223 Z" fill="url(#panel)" stroke="#c99a4b" stroke-width="2" opacity=".0"/>
+
+        <!-- sun -->
+        <g id="sun">
+          <circle cx="170" cy="120" r="120" fill="url(#sunG)" class="halo"/>
+          <g class="rays" stroke="#e8c277" stroke-width="3" stroke-linecap="round">
+            <path d="M170 38v22M170 180v22M88 120h22M230 120h22M112 62l15 15M213 163l15 15M228 62l-15 15M127 163l-15 15"/>
+          </g>
+          <circle cx="170" cy="120" r="34" fill="#f3d58e"/>
         </g>
-        <rect x="150" y="250" width="56" height="62" fill="#e8f1fb" stroke="#252525" stroke-width="3"/>
-        <path d="M178 250v62M150 281h56" stroke="#252525" stroke-width="2"/>
-        <rect x="300" y="262" width="62" height="103" fill="#252525"/>
-        <circle cx="350" cy="316" r="3.5" fill="#c99a4b"/>
-        <g class="flow" stroke="#c99a4b" stroke-width="3" stroke-linecap="round" fill="none"><path d="M230 190 Q232 235 260 262" stroke-dasharray="2 9"/></g>
-        <rect x="22" y="330" width="130" height="62" rx="12" fill="#fff" stroke="#e9dfca"/>
-        <text x="36" y="353" font-size="11" fill="#6b7280" font-family="Plus Jakarta Sans,sans-serif">Typical home system</text>
-        <text x="36" y="379" font-size="20" font-weight="800" fill="#252525" font-family="Plus Jakarta Sans,sans-serif">3 kW <tspan fill="#9a6a22" font-size="12" font-weight="700">· ~360 units/mo</tspan></text>
+
+        <!-- ground & wires -->
+        <path d="M30 452H930" stroke="#c99a4b" stroke-opacity=".35" stroke-width="2"/>
+        <g stroke="#c99a4b" stroke-opacity=".55" stroke-width="2.4" fill="none" stroke-linecap="round">
+          <path d="M905 262V452M880 290h50M888 316h34"/>
+          <path d="M800 352 Q880 345 905 262"/>
+        </g>
+
+        <!-- house -->
+        <g class="house">
+          <rect x="230" y="262" width="520" height="190" fill="url(#wall)" stroke="#c99a4b" stroke-opacity=".7" stroke-width="2"/>
+          <path d="M200 262 L300 168 H680 L780 262 Z" fill="#202a1d" stroke="#c99a4b" stroke-width="2.4" stroke-linejoin="round"/>
+          <g id="panels"></g>
+          <rect x="270" y="298" width="86" height="76" fill="#101610" stroke="#c99a4b" stroke-opacity=".6" stroke-width="2"/>
+          <path d="M313 298v76M270 336h86" stroke="#c99a4b" stroke-opacity=".5" stroke-width="1.6"/>
+          <rect x="624" y="312" width="70" height="140" fill="#101610" stroke="#c99a4b" stroke-opacity=".6" stroke-width="2"/>
+          <circle cx="680" cy="386" r="3.5" fill="#e8c277"/>
+          <!-- inverter + meter -->
+          <rect x="440" y="322" width="105" height="60" rx="6" fill="#151b13" stroke="#e8c277" stroke-width="2"/>
+          <text x="492" y="350" text-anchor="middle" font-size="11" font-weight="700" fill="#e8c277" font-family="Plus Jakarta Sans,sans-serif" letter-spacing="1.5">INVERTER</text>
+          <circle cx="470" cy="368" r="3" fill="#7bd88f" class="led"/>
+          <rect x="755" y="322" width="48" height="60" rx="5" fill="#151b13" stroke="#e8c277" stroke-width="2"/>
+          <text x="779" y="350" text-anchor="middle" font-size="9" font-weight="700" fill="#e8c277" font-family="Plus Jakarta Sans,sans-serif" letter-spacing="1">METER</text>
+        </g>
+
+        <!-- energy flow -->
+        <g fill="none" stroke="#e8c277" stroke-width="2.4" stroke-linecap="round" class="flow">
+          <use href="#pA"/><use href="#pB"/><use href="#pC"/>
+        </g>
+        <g fill="#fff1c9">
+          <circle r="4.5"><animateMotion dur="1.6s" repeatCount="indefinite"><mpath href="#pA"/></animateMotion></circle>
+          <circle r="4.5"><animateMotion dur="1.6s" begin=".8s" repeatCount="indefinite"><mpath href="#pA"/></animateMotion></circle>
+          <circle r="4.5"><animateMotion dur="2.2s" repeatCount="indefinite"><mpath href="#pB"/></animateMotion></circle>
+          <circle r="4.5"><animateMotion dur="2.2s" begin="1.1s" repeatCount="indefinite"><mpath href="#pB"/></animateMotion></circle>
+          <circle r="4.5"><animateMotion dur="1.8s" repeatCount="indefinite"><mpath href="#pC"/></animateMotion></circle>
+        </g>
+
+        <!-- ray beams to panels -->
+        <g stroke="#f3d58e" stroke-opacity=".35" stroke-width="1.6" stroke-dasharray="3 9" class="beam"><path d="M200 140L380 190M210 150L470 195M215 160L560 200"/></g>
       </svg>
+
+      <div class="float f1"><small>Solar generating now</small><b><span id="liveKw">3.2</span> kW</b><em>Illustration</em></div>
+      <div class="float f2"><small>Units sent to home</small><b><span id="liveU">0</span></b></div>
     </div>
   </div>
+  <div class="scroll-cue" aria-hidden="true"><span></span></div>
 </section>
 
+<!-- FACT STRIP -->
 <section class="strip">
   <div class="wrap strip-in">
-    <div><b>Free</b><span>site visit &amp; quotation</span></div>
-    <div><b>Net metering</b><span>help with EB application</span></div>
-    <div><b>Subsidy</b><span>paperwork support</span></div>
-    <div><b>Service</b><span>after-installation support</span></div>
+    <div><b data-count="120" data-suffix=" units">0</b><span>made per month by 1 kW of solar</span></div>
+    <div><b data-count="100" data-suffix=" sq ft">0</b><span>shadow-free roof needed per kW</span></div>
+    <div><b data-count="25" data-suffix="+ yrs">0</b><span>typical life of a solar panel</span></div>
+    <div><b>₹0</b><span>for the site visit and quotation</span></div>
   </div>
 </section>
 
+<!-- SYSTEMS -->
 <section class="sec" id="services">
   <div class="wrap">
     <div class="head"><span class="eyebrow">Home solar systems</span><h2>The right system for how you live</h2>
       <p>Most homes pick one of these three. We help you choose after seeing your roof and your EB bill.</p></div>
     <div class="cards">
       <article class="card feat">
+        <span class="tag">Most popular</span>
         <div class="ico"><svg viewBox="0 0 24 24"><path d="M3 12l9-8 9 8M5 10v10h14V10"/><path d="M9 20v-6h6v6"/></svg></div>
         <h3>On-grid (net metering)</h3>
         <p>Connected to the EB line. Solar runs your home in the daytime and extra units go back to the grid. Lowest cost, best savings for most homes.</p>
         <ul><li>No batteries to maintain</li><li>Lowest upfront cost</li><li>Subsidy eligible</li></ul>
-        <span class="tag">Most popular</span>
       </article>
       <article class="card">
         <div class="ico"><svg viewBox="0 0 24 24"><rect x="3" y="7" width="15" height="10" rx="2"/><path d="M21 10v4M7 12h5"/></svg></div>
@@ -117,6 +163,39 @@
   </div>
 </section>
 
+<!-- SOLAR DAY -->
+<section class="sec dark" id="day">
+  <div class="wrap day-grid">
+    <div>
+      <span class="eyebrow light">A day with solar</span>
+      <h2>Your roof works while you are away</h2>
+      <p class="mute">Panels start making power after sunrise and peak around noon. What your home does not use goes back to the grid, and net metering counts those units for you.</p>
+      <ul class="legend">
+        <li><i class="l-gen"></i> Solar generation</li>
+        <li><i class="l-use"></i> Typical home usage</li>
+      </ul>
+    </div>
+    <div class="chart" id="chart">
+      <svg viewBox="0 0 800 300">
+        <defs>
+          <linearGradient id="genFill" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e8c277" stop-opacity=".55"/><stop offset="1" stop-color="#e8c277" stop-opacity="0"/></linearGradient>
+        </defs>
+        <g stroke="#ffffff" stroke-opacity=".08"><path d="M40 60H760M40 120H760M40 180H760M40 240H760"/></g>
+        <path class="area" d="M40 240 C200 240 260 40 400 40 C540 40 600 240 760 240 Z" fill="url(#genFill)"/>
+        <path id="gen" class="draw" pathLength="1" d="M40 240 C200 240 260 40 400 40 C540 40 600 240 760 240" fill="none" stroke="#e8c277" stroke-width="3.5" stroke-linecap="round"/>
+        <path class="draw d2" pathLength="1" d="M40 175 C95 125 130 118 170 150 S260 195 400 190 S600 185 650 118 S725 125 760 155" fill="none" stroke="#9fb893" stroke-width="2.4" stroke-dasharray="6 7"/>
+        <circle r="9" fill="#fff1c9" class="sunDot"><animateMotion dur="9s" repeatCount="indefinite"><mpath href="#gen"/></animateMotion></circle>
+        <circle r="18" fill="#e8c277" opacity=".25" class="sunDot"><animateMotion dur="9s" repeatCount="indefinite"><mpath href="#gen"/></animateMotion></circle>
+        <g fill="#c9c4b8" font-size="12" font-family="Plus Jakarta Sans,sans-serif" text-anchor="middle">
+          <text x="40" y="272">6 AM</text><text x="220" y="272">9 AM</text><text x="400" y="272">12 PM</text><text x="580" y="272">3 PM</text><text x="760" y="272">6 PM</text>
+        </g>
+      </svg>
+      <p class="fine">Illustration of a typical clear day. Real output depends on weather and your roof.</p>
+    </div>
+  </div>
+</section>
+
+<!-- CALC -->
 <section class="sec alt" id="calc">
   <div class="wrap calc-grid">
     <div>
@@ -136,16 +215,18 @@
         <div><small>Roof space needed</small><strong id="area">250 sq ft</strong></div>
         <div><small>Solar units / month</small><strong id="gen">300</strong></div>
       </div>
+      <div class="bar"><i id="bar"></i></div>
       <p class="note">Estimate only. Real output depends on roof direction, shade and weather. Cost and savings are given in your written quotation.</p>
       <a class="btn" href="#contact" id="calcCta">Get exact quotation</a>
     </div>
   </div>
 </section>
 
+<!-- PROCESS -->
 <section class="sec" id="process">
   <div class="wrap">
     <div class="head"><span class="eyebrow">How it works</span><h2>From first call to free electricity</h2></div>
-    <ol class="steps">
+    <ol class="steps" id="steps">
       <li><span>1</span><h3>Call or WhatsApp</h3><p>Tell us your area and monthly bill.</p></li>
       <li><span>2</span><h3>Site visit</h3><p>We check roof space, direction and shade. Free.</p></li>
       <li><span>3</span><h3>Quotation</h3><p>System size, items and price in writing.</p></li>
@@ -155,6 +236,7 @@
   </div>
 </section>
 
+<!-- SUBSIDY -->
 <section class="sec alt" id="subsidy">
   <div class="wrap sub">
     <div>
@@ -176,6 +258,7 @@
   </div>
 </section>
 
+<!-- WHY -->
 <section class="sec" id="why">
   <div class="wrap">
     <div class="head"><span class="eyebrow">Why Jesaron Energy</span><h2>Simple, honest, local</h2></div>
@@ -188,8 +271,9 @@
   </div>
 </section>
 
+<!-- FAQ -->
 <section class="sec alt" id="faq">
-  <div class="wrap faq-wrap">
+  <div class="wrap">
     <div class="head"><span class="eyebrow">Questions</span><h2>Things people ask us</h2></div>
     <div class="faq">
       <details><summary>How much can I save on my EB bill?</summary><p>It depends on your usage and system size. A system sized for your monthly units can bring a large part of your bill down. We show the estimate in your quotation after the site visit.</p></details>
@@ -202,6 +286,7 @@
   </div>
 </section>
 
+<!-- CONTACT -->
 <section class="sec contact" id="contact">
   <div class="wrap contact-grid">
     <div>
@@ -231,8 +316,11 @@
 
 <footer class="foot">
   <div class="wrap foot-in">
-    <span>&copy; <span id="yr"></span> Jesaron Energy. Your Power Our Promise.</span>
-    <a href="#top">Back to top</a>
+    <img src="logo.png" alt="Jesaron Energy, Your Power Our Promise" width="120" height="105">
+    <div class="foot-r">
+      <span>&copy; <span id="yr"></span> Jesaron Energy. Your Power Our Promise.</span>
+      <a href="#top">Back to top</a>
+    </div>
   </div>
 </footer>
 
