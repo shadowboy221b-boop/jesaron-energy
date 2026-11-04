@@ -27,7 +27,7 @@ const C = {
 /* ---------------- the 7 pages ---------------- */
 const PAGES = [
   {
-    slug: "residential-solar", name: ["Residential Solar", "வீட்டு சோலார்"], photo: "images/terrace-structure.webp", photoAlt: "Elevated solar structure being installed on a house terrace", pos: "50% 30%",
+    slug: "residential-solar", tag: ["Rooftop Energy Designed Around Your Home", "உங்கள் வீட்டிற்கு ஏற்ப வடிவமைக்கப்பட்ட ரூஃப்டாப் ஆற்றல்"], photo2: "images/solar-sunset.webp", name: ["Residential Solar", "வீட்டு சோலார்"], photo: "images/rooftop-home.webp", photoAlt: "Rooftop solar panels on a house terrace", pos: "50% 30%",
     title: "Residential Solar Installation in Tirunelveli | Jesaron Energy",
     desc: "Rooftop solar for homes in Tirunelveli and nearby. On-grid, hybrid and off-grid systems, free site visit, net metering and PM Surya Ghar subsidy support.",
     titleTa: "வீட்டு சோலார் நிறுவல் | ஜெசரோன் எனர்ஜி",
@@ -47,7 +47,7 @@ const PAGES = [
     ]
   },
   {
-    slug: "commercial-solar", name: ["Commercial Solar", "வணிக சோலார்"], photo: "images/solar-sunset.webp", photoAlt: "Solar panels at sunset", pos: "60% 55%",
+    slug: "commercial-solar", tag: ["Scalable Rooftop Energy for Business Efficiency", "வணிகத் திறனுக்கான விரிவாக்கக்கூடிய ரூஃப்டாப் ஆற்றல்"], photo2: "images/terrace-structure.webp", name: ["Commercial Solar", "வணிக சோலார்"], photo: "images/rooftop-industrial.webp", photoAlt: "Workers installing solar panels on a large factory roof", pos: "50% 50%",
     title: "Commercial Solar Installation in Tirunelveli | Jesaron Energy",
     desc: "Solar power for shops, offices, schools, hospitals and hotels in Tirunelveli. Lower your daytime electricity cost with a rooftop system designed around your load.",
     titleTa: "வணிக சோலார் நிறுவல் | ஜெசரோன் எனர்ஜி",
@@ -67,7 +67,7 @@ const PAGES = [
     ]
   },
   {
-    slug: "industrial-solar", name: ["Industrial Solar", "தொழிற்சாலை சோலார்"], photo: "images/solar-pylons-sunset.png", photoAlt: "Solar panels, wind turbines and power lines at sunset", pos: "50% 50%",
+    slug: "industrial-solar", tag: ["Large-Scale Solar Built Around Your Plant Load", "உங்கள் ஆலை தேவைக்கேற்ப அமையும் பெரிய சோலார்"], photo2: "images/rooftop-home.webp", name: ["Industrial Solar", "தொழிற்சாலை சோலார்"], photo: "images/rooftop-industrial.webp", photoAlt: "Workers installing solar panels on a large factory roof", pos: "50% 50%",
     title: "Industrial Rooftop Solar in Tirunelveli | Jesaron Energy",
     desc: "Large rooftop and ground-mount solar for factories, warehouses and cold storage near Tirunelveli. Reduce power cost with a system designed around your plant load.",
     titleTa: "தொழிற்சாலை சோலார் | ஜெசரோன் எனர்ஜி",
@@ -87,7 +87,7 @@ const PAGES = [
     ]
   },
   {
-    slug: "agricultural-solar", name: ["Agricultural Solar", "விவசாய சோலார்"], photo: "images/solar-wind-hills.png", photoAlt: "Solar panels in green hills", pos: "50% 60%",
+    slug: "agricultural-solar", tag: ["Daylight Power for Fields and Borewells", "வயல்கள் மற்றும் ஆழ்துளை கிணறுகளுக்கான பகல் ஒளி மின்சாரம்"], photo2: "images/wind-sunset.webp", name: ["Agricultural Solar", "விவசாய சோலார்"], photo: "images/solar-wind-hills.png", photoAlt: "Solar panels in green hills", pos: "50% 60%",
     title: "Agricultural Solar & Solar Pumps | Jesaron Energy",
     desc: "Solar power for farms around Tirunelveli: solar water pumping, farm power and cold rooms. Cut diesel and EB cost with a system built for your borewell and fields.",
     titleTa: "விவசாய சோலார் மற்றும் சோலார் பம்ப் | ஜெசரோன் எனர்ஜி",
@@ -107,7 +107,7 @@ const PAGES = [
     ]
   },
   {
-    slug: "solar-consultation", name: ["Solar Consultation", "சோலார் ஆலோசனை"], photo: "images/solar-pylons-sunset.png", photoAlt: "Solar field and power lines at sunset", pos: "50% 45%",
+    slug: "solar-consultation", tag: ["Know Before You Invest", "முதலீடு செய்யும் முன் தெரிந்துகொள்ளுங்கள்"], photo2: "images/terrace-structure.webp", name: ["Solar Consultation", "சோலார் ஆலோசனை"], photo: "images/solar-pylons-sunset.png", photoAlt: "Solar field and power lines at sunset", pos: "50% 45%",
     title: "Solar & Energy Consultation, System Design | Jesaron Energy",
     desc: "Honest solar and energy consultation: bill analysis, feasibility, savings estimate and detailed system design for homes, businesses and farms.",
     titleTa: "சோலார் மற்றும் ஆற்றல் ஆலோசனை, சிஸ்டம் வடிவமைப்பு | ஜெசரோன் எனர்ஜி",
@@ -127,7 +127,7 @@ const PAGES = [
     ]
   },
   {
-    slug: "battery-energy-storage", name: ["Battery Energy Storage Systems", "பேட்டரி ஆற்றல் சேமிப்பு சிஸ்டம்"], photo: "images/solar-sunset.webp", photoAlt: "Solar panels at sunset", pos: "40% 50%",
+    slug: "battery-energy-storage", tag: ["Store Your Sun, Keep Your Power On", "சூரிய ஆற்றலைச் சேமியுங்கள், மின்சாரத்தைத் தொடருங்கள்"], photo2: "images/terrace-structure.webp", name: ["Battery Energy Storage Systems", "பேட்டரி ஆற்றல் சேமிப்பு சிஸ்டம்"], photo: "images/solar-sunset.webp", photoAlt: "Solar panels at sunset", pos: "40% 50%",
     title: "Solar Battery Storage & Backup Systems | Jesaron Energy",
     desc: "Battery energy storage for homes and businesses: backup during power cuts, hybrid solar and off-grid systems sized to your load.",
     titleTa: "சோலார் பேட்டரி சேமிப்பு மற்றும் பேக்அப் | ஜெசரோன் எனர்ஜி",
@@ -147,7 +147,7 @@ const PAGES = [
     ]
   },
   {
-    slug: "solar-products", name: ["Solar Products", "சோலார் பொருட்கள்"], photo: "images/terrace-structure.webp", photoAlt: "Elevated mounting structure with solar modules on a terrace", pos: "50% 25%",
+    slug: "solar-products", tag: ["Quality Parts, Clearly Listed", "தரமான பாகங்கள், தெளிவான பட்டியல்"], photo2: "images/wind-sunset.webp", name: ["Solar Products", "சோலார் பொருட்கள்"], photo: "images/terrace-structure.webp", photoAlt: "Elevated mounting structure with solar modules on a terrace", pos: "50% 25%",
     title: "Solar Panels, Inverters & Mounting Structures | Jesaron Energy",
     desc: "Solar modules, inverters, mounting structures, batteries and accessories supplied with installation for homes, businesses and farms.",
     titleTa: "சோலார் பேனல், இன்வெர்ட்டர், ஸ்டாண்ட் | ஜெசரோன் எனர்ஜி",
@@ -187,13 +187,13 @@ const grab = (a, b) => { const i = idx.indexOf(a); const j = idx.indexOf(b, i) +
 /* ---------------- patch the homepage once ---------------- */
 function patchHome() {
   const rep = (from, to) => { if (!idx.includes(from)) { console.warn("home: text not found:", from.slice(0, 50)); return; } idx = idx.replace(from, () => to); };
-  const SEO_TITLE = "Jesaron Energy | Solar Installation in Tirunelveli";
-  const SEO_DESC = "Jesaron Energy designs and installs solar for homes, businesses, industries and farms in Tirunelveli, Tamil Nadu. Free site visit, net metering and subsidy support.";
+  const SEO_TITLE = "Solar Panel Installation in Tirunelveli | Jesaron Energy";
+  const SEO_DESC = "Jesaron Energy designs and installs rooftop solar for homes, businesses, industries and farms in Tirunelveli. Free site visit, written quote, subsidy support.";
   idx = idx.replace(/<title>[\s\S]*?<\/title>/, () => `<title>${SEO_TITLE}</title>`);
   idx = idx.replace(/<meta name="description" content="[^"]*">/, () => `<meta name="description" content="${SEO_DESC}">`);
   idx = idx.replace(/<meta property="og:title" content="[^"]*">/, () => `<meta property="og:title" content="${SEO_TITLE}">`);
   idx = idx.replace(/<meta property="og:description" content="[^"]*">/, () => `<meta property="og:description" content="${SEO_DESC}">`);
-  if (!/<html[^>]*data-title-ta/.test(idx)) idx = idx.replace('<html lang="en">', '<html lang="en" data-title-ta="ஜெசரோன் எனர்ஜி | வீடுகள் மற்றும் வணிகங்களுக்கான ரூஃப்டாப் சோலார்">');
+  if (!/<html[^>]*data-title-ta/.test(idx)) idx = idx.replace('<html lang="en">', '<html lang="en" data-title-ta="திருநெல்வேலியில் சோலார் பேனல் நிறுவல் | ஜெசரோன் எனர்ஜி">');
   if (!idx.includes('rel="canonical"')) idx = idx.replace("<link rel=\"icon\"", () => `<link rel="canonical" href="${BASE}/">\n<link rel="icon"`);
 
   // hero + about wording now covers every segment
@@ -204,8 +204,8 @@ function patchHome() {
   rep("Every home gets a site visit, a system sized for its real usage, and a written quotation that lists every item. After installation we stay in touch for service and questions.",
       "Every project gets a site visit, a system sized for its real usage, and a written quotation that lists every item. After installation we stay in touch for service and questions.");
   idx = idx.replace(/<figure class="about-photo">[\s\S]*?<\/figure>/, () => `<figure class="about-photo">
-      <img src="images/terrace-structure.webp" alt="Elevated solar structure being installed on a house terrace" width="602" height="802" loading="lazy">
-      <figcaption>Elevated terrace structure during installation</figcaption>
+      <img src="images/rooftop-panels.webp" alt="Solar panels installed on a flat rooftop terrace" width="1200" height="1202" loading="lazy" style="object-position:55% 60%">
+      <figcaption>Solar panels on a flat terrace roof</figcaption>
     </figure>`);
 
   // menu
@@ -302,6 +302,8 @@ const org = {
   areaServed: "Tirunelveli, Tamil Nadu, India", address: ADDRESS, image: BASE + "/logo.png",
   hasOfferCatalog: { "@type": "OfferCatalog", name: "Solar services", itemListElement: PAGES.map(p => ({ "@type": "Offer", itemOffered: { "@type": "Service", name: p.name[0], url: BASE + "/" + p.slug } })) }
 };
+idx = idx.replace(/<link rel="(canonical|alternate)"[^>]*>\n?/g, "");
+idx = idx.replace('<link rel="icon"', () => `<link rel="canonical" href="${BASE}/">\n<link rel="alternate" hreflang="en-IN" href="${BASE}/">\n<link rel="alternate" hreflang="ta-IN" href="${BASE}/?lang=ta">\n<link rel="alternate" hreflang="x-default" href="${BASE}/">\n<link rel="icon"`);
 idx = idx.replace(/<script type="application\/ld\+json">[\s\S]*?<\/script>/, () => `<script type="application/ld+json">${JSON.stringify(org)}</script>`);
 fs.writeFileSync("index.html", idx);
 idx = fs.readFileSync("index.html", "utf8");
@@ -309,7 +311,7 @@ idx = fs.readFileSync("index.html", "utf8");
 /* ---------------- header / footer for inner pages ---------------- */
 const fixLinks = h => h.replace(/href="#(?!top")/g, 'href="/#');
 const header = fixLinks(grab('<div class="progress"', "</header>")).replace('<a href="#top">Home</a>', '<a href="/">Home</a>');
-const footer = fixLinks(grab('<footer class="foot', "</footer>"));
+const footer = fixLinks(grab('<footer class="foot', "</footer>")).replace('<li><a href="#top">Home</a></li>', '<li><a href="/">Home</a></li>');
 const waFloat = grab('<a class="wa" id="waFloat"', "</a>");
 
 /* ---------------- build each page ---------------- */
@@ -330,13 +332,16 @@ PAGES.forEach(p => {
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>${esc(p.title)}</title>
 <meta name="description" content="${esc(p.desc)}">
-<meta name="theme-color" content="#1a2118">
+<meta name="theme-color" content="#07142a">
 <link rel="canonical" href="${url}">
+<link rel="alternate" hreflang="en-IN" href="${url}">
+<link rel="alternate" hreflang="ta-IN" href="${url}?lang=ta">
+<link rel="alternate" hreflang="x-default" href="${url}">
 <link rel="icon" href="/favicon.png" type="image/png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 ${FONTS}
-<script>try{var t=localStorage.getItem("theme");if(t&&t!=="gold")document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
+<script>var t="navy";try{t=localStorage.getItem("theme3")||"navy"}catch(e){}if(t!=="gold")document.documentElement.setAttribute("data-theme",t)</script>
 <link rel="stylesheet" href="/style.css">
 <meta property="og:type" content="website">
 <meta property="og:title" content="${esc(p.title)}">
@@ -349,57 +354,85 @@ ${ld.map(o => `<script type="application/ld+json">${JSON.stringify(o)}</script>`
 ${header}
 
 <main>
-<section class="phero">
+<section class="phero2">
   <img class="phero-bg" src="/${p.photo}" alt="${esc(p.photoAlt)}" style="object-position:${p.pos}" fetchpriority="high">
   <div class="phero-shade"></div>
   <div class="wrap phero-in">
-    <nav class="crumbs" aria-label="Breadcrumb"><a href="/">${t(C.home)}</a><span>/</span><span>${t(p.name)}</span></nav>
-    <h1>${t(p.h1)}</h1>
-    <p class="lead">${t(p.lead)}</p>
-    <div class="cta">
-      <a class="btn" href="/#contact">${t(["Get a free site visit", "இலவச தள ஆய்வு பெறுங்கள்"])}</a>
-      <a class="btn btn-ghost" href="#" data-wa>${t(["Chat on WhatsApp", "வாட்ஸ்அப்பில் பேசுங்கள்"])}</a>
+    <span class="kick">Your Power Our Promise</span>
+    <h1>${t(p.name)}</h1>
+    <nav class="crumbs" aria-label="Breadcrumb"><a href="/">${t(C.home)}</a><span>/</span><a href="/#solutions">${t(["Services", "சேவைகள்"])}</a><span>/</span><span>${t(p.name)}</span></nav>
+  </div>
+</section>
+
+<section class="sec intro">
+  <div class="wrap intro-grid">
+    <div class="collage">
+      <img class="c1" src="/${p.photo}" alt="${esc(p.photoAlt)}" width="800" height="600" loading="lazy" style="object-position:${p.pos}">
+      <img class="c2" src="/${p.photo2}" alt="" width="800" height="600" loading="lazy">
+      <div class="badge25"><b>25+</b><span>${t(["Years", "ஆண்டுகள்"])}</span><small>${t(["Typical panel life", "பேனலின் வழக்கமான ஆயுள்"])}</small></div>
+    </div>
+    <div class="intro-copy">
+      <span class="eyebrow">${t(p.tag)}</span>
+      <h2 class="fillhead">${t(p.h1)}</h2>
+      <p class="muted">${t(p.lead)}</p>
+      <div class="mini">
+        ${p.feats.slice(0, 2).map(([n, d], i) => `<div>${icon(i)}<h3>${t(n)}</h3><p>${t(d)}</p></div>`).join("\n        ")}
+      </div>
+      <div class="cta">
+        <a class="btn" href="/#contact">${t(["Get a free site visit", "இலவச தள ஆய்வு பெறுங்கள்"])}</a>
+        <a class="btn btn-ghost-dark" href="/#contact">${t(["Contact", "தொடர்புக்கு"])}</a>
+      </div>
     </div>
   </div>
 </section>
 
-<section class="sec">
+<section class="sec alt how">
+  <div class="wrap how-grid">
+    <div><span class="eyebrow">${t(C.how)}</span><h2>${t(["From first call to working system", "முதல் அழைப்பிலிருந்து இயங்கும் சிஸ்டம் வரை"])}</h2></div>
+    <div class="how-text">
+      <p>${t(["We take an engineering-led approach: site evaluation, shading review and data-backed planning come first, so the system is sized for your real usage.", "நாங்கள் பொறியியல் அடிப்படையில் செயல்படுகிறோம்: முதலில் தள மதிப்பீடு, நிழல் ஆய்வு, தரவு அடிப்படையிலான திட்டமிடல்; உங்கள் உண்மையான பயன்பாட்டிற்கு ஏற்ற அளவில் சிஸ்டம் அமையும்."])}</p>
+      <p>${t(["Installation follows clear safety and quality checks, and you can see your daily generation so results stay clear and dependable.", "நிறுவல் தெளிவான பாதுகாப்பு மற்றும் தரச் சோதனைகளுடன் நடக்கும்; தினசரி உற்பத்தியைப் பார்க்கலாம்; முடிவுகள் தெளிவாகவும் நம்பகமாகவும் இருக்கும்."])}</p>
+    </div>
+  </div>
   <div class="wrap">
-    <div class="head"><span class="eyebrow">${t(C.what)}</span><h2>${t(p.name)}</h2></div>
-    <div class="cards feats">
-      ${p.feats.map(([n, d], i) => `<article class="card part">${icon(i)}<h3>${t(n)}</h3><p>${t(d)}</p></article>`).join("\n      ")}
-    </div>
-  </div>
-</section>
-
-<section class="sec alt">
-  <div class="wrap about">
-    <div class="about-copy">
-      <span class="eyebrow">${t(p.suitsTitle)}</span>
-      <h2>${t(p.h1)}</h2>
-      <ul class="ticks dark">
-        ${p.suits.map(s => `<li>${t(s)}</li>`).join("\n        ")}
-      </ul>
-      <a class="btn" href="/#contact">${t(["Book your free site visit", "உங்கள் இலவச தள ஆய்வை பதிவு செய்யுங்கள்"])}</a>
-    </div>
-    <figure class="about-photo">
-      <img src="/${p.photo}" alt="${esc(p.photoAlt)}" width="800" height="600" loading="lazy" style="object-position:${p.pos}">
-    </figure>
-  </div>
-</section>
-
-<section class="sec">
-  <div class="wrap">
-    <div class="head"><span class="eyebrow">${t(C.how)}</span><h2>${t(["From first call to working system", "முதல் அழைப்பிலிருந்து இயங்கும் சிஸ்டம் வரை"])}</h2></div>
     <ol class="steps s4" id="steps">
       ${C.steps.map(([n, d], i) => `<li><span>${i + 1}</span><h3>${t(n)}</h3><p>${t(d)}</p></li>`).join("\n      ")}
     </ol>
   </div>
 </section>
 
-<section class="sec alt">
+<section class="sec adv">
+  <div class="wrap adv-grid">
+    <div class="adv-photo">
+      <img src="/${p.photo2}" alt="" width="800" height="600" loading="lazy">
+      <div class="floatcard"><h3>${t(p.name)}</h3><p>${t(["Designed around your site and your bill.", "உங்கள் இடம் மற்றும் பில்லுக்கு ஏற்ப வடிவமைக்கப்பட்டது."])}</p></div>
+    </div>
+    <div class="adv-copy">
+      <span class="eyebrow">${t(p.suitsTitle)}</span>
+      <h2 class="stack"><span>${t(["Why choose", "ஏன் தேர்வு செய்ய வேண்டும்"])}</span> ${t(p.name)}</h2>
+      <p class="muted">${t(["A well-designed system gives steady output, clear numbers and fewer surprises over its long life.", "நன்கு வடிவமைக்கப்பட்ட சிஸ்டம் நிலையான உற்பத்தி, தெளிவான கணக்கு, குறைந்த எதிர்பாராத சிக்கல்களை நீண்ட ஆயுளில் தரும்."])}</p>
+      <ul class="ticks dark">
+        ${p.suits.map(x => `<li>${t(x)}</li>`).join("\n        ")}
+      </ul>
+    </div>
+  </div>
   <div class="wrap">
-    <div class="head"><span class="eyebrow">${t(["Questions", "கேள்விகள்"])}</span><h2>${t(C.faq)}</h2></div>
+    <div class="adv-cards">
+      ${[...p.feats.slice(2), [["Written quotation", "எழுத்துப்பூர்வ விலைப்பட்டியல்"], ["Every item and price listed before you decide.", "முடிவு செய்யும் முன் ஒவ்வொரு பொருளும் விலையும் பட்டியலிடப்படும்."]], [["Support after installation", "நிறுவலுக்குப் பிறகு ஆதரவு"], ["We stay reachable for service and questions.", "சேவை மற்றும் கேள்விகளுக்கு தொடர்பில் இருப்போம்."]]].map(([n, d], i) => `<article class="card">${icon(i + 2)}<h3>${t(n)}</h3><p>${t(d)}</p></article>`).join("\n      ")}
+    </div>
+  </div>
+</section>
+
+<section class="sec alt" id="faq">
+  <div class="wrap faq-wrap">
+    <aside class="faq-side">
+      <div class="head"><span class="eyebrow">${t(["Questions", "கேள்விகள்"])}</span><h2>${t(C.faq)}</h2></div>
+      <p class="muted">${t(["Cannot find your answer? Ask us on WhatsApp or book a free site visit.", "பதில் கிடைக்கவில்லையா? வாட்ஸ்அப்பில் கேளுங்கள் அல்லது இலவச தள ஆய்வை பதிவு செய்யுங்கள்."])}</p>
+      <div class="faq-cta">
+        <a class="btn" href="#" data-wa>${t(["Chat on WhatsApp", "வாட்ஸ்அப்பில் பேசுங்கள்"])}</a>
+        <a class="btn btn-ghost-dark" href="/#contact">${t(["Book your free site visit", "உங்கள் இலவச தள ஆய்வை பதிவு செய்யுங்கள்"])}</a>
+      </div>
+    </aside>
     <div class="faq">
       ${p.faqs.map(([q, a]) => `<details><summary>${t(q)}</summary><p>${t(a)}</p></details>`).join("\n      ")}
     </div>
@@ -416,7 +449,7 @@ ${header}
 </section>
 
 <section class="banner">
-  <img src="/images/solar-pylons-sunset.png" alt="" loading="lazy">
+  <img data-par src="/images/solar-sunset.webp" alt="" loading="lazy">
   <div class="banner-in wrap">
     <h2>${t(C.cta)}</h2>
     <a class="btn" href="/#contact">${t(["Book your free site visit", "உங்கள் இலவச தள ஆய்வை பதிவு செய்யுங்கள்"])}</a>

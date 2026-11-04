@@ -1,3 +1,20 @@
+/* scroll throttle: every scroll handler runs at most once per frame */
+(function () {
+  const add = window.addEventListener.bind(window);
+  window.addEventListener = function (type, fn, opts) {
+    if (type !== "scroll" || typeof fn !== "function") return add(type, fn, opts);
+    let q = 0;
+    return add(type, function (e) { if (q) return; q = requestAnimationFrame(() => { q = 0; fn.call(this, e); }); }, opts);
+  };
+  /* while the page is scrolling, pause the endless decorative animations */
+  let to = 0, on = false;
+  add("scroll", () => {
+    if (!on) { on = true; document.documentElement.classList.add("scrolling"); }
+    clearTimeout(to); to = setTimeout(() => { on = false; document.documentElement.classList.remove("scrolling"); }, 160);
+    document.documentElement.classList.toggle("hero-off", scrollY > innerHeight * 0.85);
+  }, { passive: true });
+})();
+
 /* ====== CLIENT DETAILS: edit only this block ====== */
 const SITE = {
   phone: "919360721393",          // WhatsApp / call number with country code, digits only, e.g. "919876543210"
@@ -47,16 +64,22 @@ let units = 0;
 if (kwEl) setInterval(() => {
   const kw = 3 + Math.sin(Date.now() / 2300) * .35 + Math.random() * .08;
   kwEl.textContent = kw.toFixed(1);
-  units += kw / 3600 * 2;
-  uEl.textContent = units.toFixed(3) + " kWh";
 }, 2000);
+if (uEl) { const t0 = performance.now(); const run = t => { const k = Math.min(1, (t - t0 - (document.documentElement.classList.contains("intro-on") ? 2600 : 1400)) / 2200); uEl.textContent = (14.2 * (1 - Math.pow(1 - Math.max(0, k), 3))).toFixed(1); if (k < 1) requestAnimationFrame(run); }; requestAnimationFrame(run); }
 (function () {
   const hero = $("#hero"); if (!hero || still) return;
   let tx = 0, ty = 0, cx = 0, cy = 0;
   hero.addEventListener("pointermove", e => { const b = hero.getBoundingClientRect(); tx = (e.clientX - b.left) / b.width - .5; ty = (e.clientY - b.top) / b.height - .5; });
   hero.addEventListener("pointerleave", () => { tx = ty = 0; });
   addEventListener("scroll", () => hero.style.setProperty("--sy", Math.min(scrollY, 900)), { passive: true });
-  (function tick() { cx += (tx - cx) * .07; cy += (ty - cy) * .07; hero.style.setProperty("--px", cx.toFixed(3)); hero.style.setProperty("--py", cy.toFixed(3)); requestAnimationFrame(tick); })();
+  let busy = false;
+  const tick = () => {
+    cx += (tx - cx) * .08; cy += (ty - cy) * .08;
+    hero.style.setProperty("--px", cx.toFixed(3)); hero.style.setProperty("--py", cy.toFixed(3));
+    if (Math.abs(tx - cx) > .002 || Math.abs(ty - cy) > .002) requestAnimationFrame(tick); else busy = false;
+  };
+  const kick = () => { if (!busy) { busy = true; requestAnimationFrame(tick); } };
+  hero.addEventListener("pointermove", kick); hero.addEventListener("pointerleave", kick);
   if (matchMedia("(hover:hover)").matches) hero.querySelectorAll(".cta .btn").forEach(b => {
     b.addEventListener("pointermove", e => { const r = b.getBoundingClientRect(); b.style.translate = ((e.clientX - r.left - r.width / 2) * .18) + "px " + ((e.clientY - r.top - r.height / 2) * .28) + "px"; });
     b.addEventListener("pointerleave", () => b.style.translate = "");
@@ -102,7 +125,7 @@ addEventListener("langchange", () => {
 });
 
 /* ---------- reveal on scroll ---------- */
-$$(".card,.why div,.faq details,.calc,.docs,.form,.head,.day-grid>div:first-child").forEach(el => el.classList.add("rv"));
+$$(".foot-grid>div,.card,.why div,.faq details,.calc,.docs,.form,.head,.day-grid>div:first-child").forEach(el => el.classList.add("rv"));
 $$(".cards,.why,.faq").forEach(wrap => [...wrap.children].forEach((c, i) => c.style.setProperty("--i", i)));
 $$(".steps li").forEach((li, i) => li.style.setProperty("--i", i));
 $$(".steps span").forEach((s, i) => s.style.setProperty("--i", i));
@@ -112,16 +135,6 @@ const io = new IntersectionObserver(es => es.forEach(x => {
   if (el.dataset.count) countUp(el);
 }), { threshold: .18 });
 $$(".rv,.chart,.steps,[data-count]").forEach(el => io.observe(el));
-
-/* ---------- card spotlight + tilt ---------- */
-if (!still && matchMedia("(hover:hover)").matches) $$(".card").forEach(c => {
-  c.addEventListener("pointermove", e => {
-    const b = c.getBoundingClientRect(), x = e.clientX - b.left, y = e.clientY - b.top;
-    c.style.setProperty("--mx", x + "px"); c.style.setProperty("--my", y + "px");
-    c.style.transform = `rotateX(${((y / b.height) - .5) * -6}deg) rotateY(${((x / b.width) - .5) * 6}deg) translateY(-4px)`;
-  });
-  c.addEventListener("pointerleave", () => c.style.transform = "");
-});
 
 /* ---------- calculator ---------- */
 const unitsIn = $("#units");
@@ -206,4 +219,214 @@ $$("#tabs button").forEach(b => b.addEventListener("click", () => {
   btns.forEach((b, k) => { b.addEventListener("click", () => show(k)); b.addEventListener("mouseenter", () => { if (matchMedia("(hover:hover)").matches) show(k); }); });
   // the progress bar of the open item drives the slideshow; hovering pauses it (CSS)
   root.addEventListener("animationend", e => { if (e.animationName === "xsbar") show((i + 1) % panes.length); });
+})();
+
+/* ---------- fill headings follow scroll ---------- */
+(function () {
+  const els = $$(".fillhead"); if (!els.length) return;
+  if (still) return;
+  const upd = () => els.forEach(el => { const r = el.getBoundingClientRect(); const p = Math.min(1, Math.max(0, (innerHeight * 0.92 - r.top) / (innerHeight * 0.5))); el.style.setProperty("--p", p.toFixed(3)); });
+  addEventListener("scroll", upd, { passive: true }); addEventListener("resize", upd); upd();
+})();
+
+/* ---------- handshake replay ---------- */
+(function () {
+  const hs = $("#hshk"); if (!hs) return;
+  let timer, on = false;
+  const play = () => { hs.classList.remove("in"); void hs.offsetWidth; hs.classList.add("in"); };
+  const check = () => {
+    const r = hs.getBoundingClientRect(), vis = r.top < innerHeight * 0.75 && r.bottom > innerHeight * 0.25;
+    if (vis && !on) { on = true; play(); if (!still) timer = setInterval(play, 8000); }
+    else if (!vis && on) { on = false; clearInterval(timer); }
+  };
+  addEventListener("scroll", check, { passive: true }); addEventListener("resize", check); check();
+})();
+
+
+/* ---------- energy flow ---------- */
+(function () {
+  const rail = $("#flRail"); if (!rail) return;
+  const st = [...rail.querySelectorAll(".fl-st")], out = $("#flKwh");
+  let n = 0, timer, on = false;
+  const show = () => {
+    st.forEach((s, i) => s.classList.toggle("lit", i < n));
+    const f = n <= 1 ? 0 : Math.min(n - 1, st.length - 1) / (st.length - 1) * 100;
+    rail.style.setProperty("--fw", f * 0.8 + "%"); rail.style.setProperty("--fh", f * 0.9 + "%");
+    if (out) out.textContent = (n >= st.length ? 14.2 : n >= 4 ? 9.6 : n >= 3 ? 4.8 : 0).toFixed(1);
+  };
+  const tick = () => { n = n >= st.length + 2 ? 0 : n + 1; show(); };
+  const check = () => {
+    const r = rail.getBoundingClientRect(), vis = r.top < innerHeight * 0.8 && r.bottom > innerHeight * 0.2;
+    if (vis && !on) { on = true; if (still) { n = st.length; show(); } else { n = 0; show(); timer = setInterval(tick, 1100); } }
+    else if (!vis && on && !still) { on = false; clearInterval(timer); }
+  };
+  addEventListener("scroll", check, { passive: true }); addEventListener("resize", check); check();
+})();
+
+/* ---------- motion v3 ---------- */
+(function () {
+  if (still) return;
+  const cur = [...document.querySelectorAll(".about-photo,.hshk-photo,.collage img,.intro-photo,.fig")];
+  cur.forEach(e => e.classList.add("cur"));
+  const mh = [...document.querySelectorAll(".sec h2,.fl-head h2")];
+  mh.forEach(e => e.classList.add("mh"));
+  const io = new IntersectionObserver(es => es.forEach(x => { if (x.isIntersecting) { x.target.classList.add("in"); io.unobserve(x.target); } }), { threshold: 0.2 });
+  [...cur, ...mh].forEach(e => io.observe(e));
+  setTimeout(() => [...cur, ...mh].forEach(e => e.classList.add("in")), 6000);
+})();
+
+/* ---------- hero v5: sun-path dial ---------- */
+(function () {
+  const root = $("#sundial"); if (!root) return;
+  const prog = $("#sdProg"), sunC = $("#sdSunC"), halo = $("#sdHalo"), rays = $("#sdRays"), kwE = $("#sdKw"), uE = $("#sdU"), lab = $("#sdLab"), pan = $("#sdPanels");
+  const bars = [...root.querySelectorAll(".sd-bars i")];
+  let P = ""; for (let i = 0; i < 9; i++) P += `<rect class="sd-p" x="${112 + i * 20}" y="184" width="17" height="9" rx="1.5" transform="skewX(-12)"/>`;
+  pan.innerHTML = P; const pr = [...pan.children];
+  let R = ""; for (let i = 0; i < 12; i++) { const a = i * 30 * Math.PI / 180; R += `<line x1="${Math.cos(a) * 20}" y1="${Math.sin(a) * 20}" x2="${Math.cos(a) * 29}" y2="${Math.sin(a) * 29}"/>`; } rays.innerHTML = R;
+  const ta = document.documentElement.lang === "ta";
+  const NAMES = ta ? ["விடியல்", "காலை", "நண்பகல்", "மாலை", "சூரிய அஸ்தமனம்"] : ["Sunrise", "Morning", "Noon", "Afternoon", "Sunset"];
+  const skyAt = t => { const a = Math.sin(Math.PI * t); return `linear-gradient(180deg,rgba(${Math.round(255 - 150 * a)},${Math.round(130 + 40 * a)},${Math.round(70 + 150 * a)},.38),transparent 80%)`; };
+  let lastOn = -1, t = 0.08, manual = false, last = performance.now(), back = null;
+  const draw = () => {
+    const ang = Math.PI * (1 - t), x = 200 + 170 * Math.cos(ang), y = 180 - 170 * Math.sin(ang);
+    const e = Math.sin(Math.PI * t), kw = 3.4 * Math.pow(e, 1.15), units = 14.2 * (1 - Math.cos(Math.PI * t)) / 2;
+    prog.style.strokeDashoffset = 100 - t * 100;
+    sunC.setAttribute("cx", x); sunC.setAttribute("cy", y); halo.setAttribute("cx", x); halo.setAttribute("cy", y);
+    rays.setAttribute("transform", `translate(${x.toFixed(1)} ${y.toFixed(1)}) rotate(${(t * 720).toFixed(0)})`);
+    const k1 = kw.toFixed(1), u1 = units.toFixed(1), nm = NAMES[Math.min(4, Math.floor(t * 5))];
+    if (kwE.textContent !== k1) kwE.textContent = k1; if (uE.textContent !== u1) uE.textContent = u1; if (lab.textContent !== nm) lab.textContent = nm;
+    const on = Math.round(e * pr.length); if (on !== lastOn) { lastOn = on; pr.forEach((p, i) => p.classList.toggle("on", i < on)); }
+    if ((fr % 3) === 0) bars.forEach((b, i) => b.style.setProperty("--lv", Math.max(14, Math.min(100, e * 100 * (0.55 + i * 0.15))).toFixed(0) + "%"));
+    if ((fr++ % 6) === 0) { root.style.setProperty("--sx", (x / 4) + "%"); root.style.setProperty("--sy", (y / 2.16) + "%"); root.style.setProperty("--sky", skyAt(t)); }
+  };
+  let vis = true, fr = 0, sTxt = ""; if (root.closest("html").classList.contains("lite")) { t = 0.5; }
+  new IntersectionObserver(es => { vis = es[0].isIntersecting; }, { threshold: 0 }).observe(root);
+  draw(); if (still) { t = 0.5; draw(); return; }
+  root.addEventListener("pointermove", ev => { const r = root.getBoundingClientRect(); t = Math.max(0.02, Math.min(0.98, (ev.clientX - r.left) / r.width)); manual = true; clearTimeout(back); back = setTimeout(() => manual = false, 2500); draw(); });
+  const loop = now => { requestAnimationFrame(loop); if (!vis || document.hidden || document.documentElement.classList.contains("scrolling") || document.documentElement.classList.contains("hero-off") || document.documentElement.classList.contains("lite")) { last = now; return; } if (now - last < 33) return; const dt = (now - last) / 1000; last = now; if (!manual) { t += dt / 18; if (t > 0.98) t = 0.02; draw(); } };
+  requestAnimationFrame(loop);
+})();
+
+/* ---------- lite mode: manual only (?lite=1 on, ?lite=0 off) ---------- */
+(function () {
+  const root = document.documentElement, q = new URLSearchParams(location.search).get("lite");
+  const set = on => { root.classList.toggle("lite", on); if (on) document.querySelectorAll("svg").forEach(s => { try { s.pauseAnimations(); } catch (e) { } }); };
+  if (q === "1" || q === "0") { try { localStorage.setItem("lite2", q); } catch (e) { } set(q === "1"); return; }
+  let saved = null; try { saved = localStorage.getItem("lite2"); } catch (e) { }
+  if (saved === "1") set(true);
+})();
+
+
+/* ---------- pause off-screen SVG (SMIL) animations ---------- */
+(function () {
+  const svgs = [...document.querySelectorAll("svg")].filter(s => s.querySelector("animate,animateTransform,animateMotion,set"));
+  if (!svgs.length || !("IntersectionObserver" in window)) return;
+  const io = new IntersectionObserver(es => es.forEach(e => { try { e.isIntersecting ? e.target.unpauseAnimations() : e.target.pauseAnimations(); } catch (x) { } }), { rootMargin: "80px" });
+  svgs.forEach(s => io.observe(s));
+})();
+
+/* ---------- safety: anything already scrolled past is always shown ---------- */
+(function () {
+  let pend = [...document.querySelectorAll(".rv,.cur,.mh")];
+  const sweep = () => {
+    pend = pend.filter(e => {
+      if (e.classList.contains("in")) return false;
+      if (e.getBoundingClientRect().top < innerHeight * 0.92) { e.classList.add("in"); return false; }
+      return true;
+    });
+  };
+  addEventListener("scroll", sweep, { passive: true }); addEventListener("load", () => setTimeout(sweep, 400));
+})();
+
+/* ---------- animated solar background for dark sections ---------- */
+(function () {
+  const secs = [...document.querySelectorAll("#flow,#day")]; if (!secs.length) return;
+  const tb = (side, h, sp) => `<div class="fb-tb" style="${side}"><svg width="${h * .62}" height="${h}" viewBox="0 0 100 160"><path d="M47 40h6l4 120H43z" fill="currentColor"/><g class="bl" style="--sp:${sp}s"><path d="M50 40L46-8c0-4 8-4 8 0z" fill="currentColor"/><path d="M50 40l41 24c3 2 0 8-4 6z" fill="currentColor"/><path d="M50 40L9 64c-3 2 0 8 4 6z" fill="currentColor"/></g><circle cx="50" cy="40" r="4" fill="currentColor"/></svg></div>`;
+  let p = ""; for (let i = 0; i < 9; i++) p += `<i class="fb-p" style="left:${6 + i * 11}%;--d:${8 + (i % 4) * 2}s;--dl:${-i * 1.4}s;--dx:${(i % 2 ? 1 : -1) * (14 + i * 3)}px"></i>`;
+  const html = `<div class="fl-bg" aria-hidden="true"><i class="fb-sun"></i><i class="fb-rays"></i><div class="fb-floor"><i></i><b></b></div>${tb("left:4%", 190, 11)}${tb("left:15%", 120, 8)}${tb("right:5%", 160, 9)}${p}</div>`;
+  secs.forEach(s => { s.classList.add("has-bg"); s.insertAdjacentHTML("afterbegin", html); });
+  if (!("IntersectionObserver" in window)) { secs.forEach(s => s.classList.add("on")); return; }
+  const io = new IntersectionObserver(es => es.forEach(e => e.target.classList.toggle("on", e.isIntersecting)), { threshold: 0.05 });
+  secs.forEach(s => io.observe(s));
+})();
+
+
+/* ---------- hero energy flow: gentle live numbers ---------- */
+(function () {
+  const s = $("#efS"), w = $("#efW"), b = $("#efB"); if (!s || !w || !b || still) return;
+  let t = 0;
+  setInterval(() => {
+    if (document.hidden || document.documentElement.classList.contains("hero-off") || document.documentElement.classList.contains("scrolling")) return;
+    t += 0.5;
+    s.textContent = (2.9 + Math.sin(t) * 0.5).toFixed(1);
+    w.textContent = (1.1 + Math.sin(t * 1.7 + 1) * 0.4).toFixed(1);
+    b.textContent = Math.round(82 + Math.sin(t / 3) * 10);
+  }, 1200);
+})();
+
+
+/* ---------- hero scene canvas: sun rays, energy streams, wind turbines, panel rows, birds (ONE layer) ---------- */
+(function () {
+  const hero = document.querySelector("#hero"); if (!hero || still) return;
+  const cv = document.createElement("canvas"); cv.id = "scene"; cv.setAttribute("aria-hidden", "true");
+  hero.insertBefore(cv, hero.querySelector(".hero-in")); const ctx = cv.getContext("2d"); if (!ctx) return;
+  let W = 0, H = 0, vis = true, mx = -999, my = -999, rgb = "255,217,138", gold = "242,165,22", P = [], glow = null, t = 0, last = 0;
+  const rnd = (a, b) => a + Math.random() * (b - a);
+  const colours = () => { const s = getComputedStyle(document.documentElement); rgb = s.getPropertyValue("--glow-rgb").trim() || rgb; gold = s.getPropertyValue("--gold-rgb").trim() || gold; makeGlow(); };
+  const makeGlow = () => { const r = Math.max(160, H * 0.55); glow = document.createElement("canvas"); glow.width = glow.height = r * 2; const g = glow.getContext("2d"), gr = g.createRadialGradient(r, r, 0, r, r, r); gr.addColorStop(0, "rgba(" + rgb + ",.75)"); gr.addColorStop(.25, "rgba(" + gold + ",.28)"); gr.addColorStop(1, "rgba(" + gold + ",0)"); g.fillStyle = gr; g.fillRect(0, 0, r * 2, r * 2); };
+  const size = () => { const r = hero.getBoundingClientRect(); W = cv.width = Math.round(r.width); H = cv.height = Math.round(r.height); const n = W < 800 ? 50 : 110; P = Array.from({ length: n }, () => mk({})); makeGlow(); };
+  const mk = p => { p.x = rnd(0, W); p.y = rnd(0, H); p.s = rnd(.5, 1.5); p.l = rnd(80, 240); p.a = rnd(.25, .7); p.px = p.x; p.py = p.y; return p; };
+  size(); colours(); addEventListener("resize", size); addEventListener("themechange", colours);
+  hero.addEventListener("pointermove", e => { const r = hero.getBoundingClientRect(); mx = e.clientX - r.left; my = e.clientY - r.top; });
+  hero.addEventListener("pointerleave", () => { mx = my = -999; });
+  new IntersectionObserver(es => { vis = es[0].isIntersecting; }, { threshold: 0 }).observe(hero);
+  const turbine = (x, base, h, ang, a) => {
+    ctx.save(); ctx.translate(x, base); ctx.fillStyle = "rgba(6,12,26," + a + ")";
+    ctx.beginPath(); ctx.moveTo(-2.2, 0); ctx.lineTo(2.2, 0); ctx.lineTo(1, -h); ctx.lineTo(-1, -h); ctx.closePath(); ctx.fill();
+    ctx.translate(0, -h);
+    for (let i = 0; i < 3; i++) { ctx.save(); ctx.rotate(ang + i * 2.094); ctx.beginPath(); ctx.moveTo(-1.6, 0); ctx.lineTo(1.6, 0); ctx.lineTo(.5, -h * .52); ctx.lineTo(-.5, -h * .52); ctx.closePath(); ctx.fill(); ctx.restore(); }
+    ctx.beginPath(); ctx.arc(0, 0, 3, 0, 6.283); ctx.fill(); ctx.restore();
+  };
+  const bird = (x, y, s, f) => { ctx.beginPath(); const w = 9 * s, k = Math.sin(f) * 4 * s; ctx.moveTo(x - w, y + k); ctx.quadraticCurveTo(x - w / 2, y - 3 * s, x, y); ctx.quadraticCurveTo(x + w / 2, y - 3 * s, x + w, y + k); ctx.stroke(); };
+  const frame = now => {
+    requestAnimationFrame(frame);
+    if (!vis || document.hidden) return;
+    const root = document.documentElement;
+    if (root.classList.contains("scrolling") || root.classList.contains("noanim") || root.classList.contains("lite") || root.classList.contains("hero-off")) return;
+    if (now - last < 33) return; const dt = Math.min(0.06, (now - last) / 1000); last = now; t += dt;
+    ctx.globalCompositeOperation = "destination-out"; ctx.fillStyle = "rgba(0,0,0,.16)"; ctx.fillRect(0, 0, W, H);
+    ctx.globalCompositeOperation = "source-over";
+    const sx = W * 0.64, sy = H * 0.5, pul = 1 + Math.sin(t * 1.3) * .05;
+    if (glow) { const gs = glow.width * pul; ctx.globalAlpha = .55; ctx.drawImage(glow, sx - gs / 2, sy - gs / 2, gs, gs); ctx.globalAlpha = 1; }
+    // slow rotating sun rays
+    ctx.save(); ctx.translate(sx, sy); ctx.rotate(t * .06); ctx.fillStyle = "rgba(" + rgb + ",.07)";
+    for (let i = 0; i < 18; i++) { ctx.rotate(.349); ctx.beginPath(); ctx.moveTo(0, 0); ctx.lineTo(W, -26); ctx.lineTo(W, 26); ctx.closePath(); ctx.fill(); }
+    ctx.restore();
+    // energy streams swirling into the sun
+    ctx.lineWidth = 1.2; ctx.lineCap = "round"; ctx.globalCompositeOperation = "lighter";
+    for (const p of P) {
+      const dx = sx - p.x, dy = sy - p.y, d = Math.hypot(dx, dy) + 1, k = Math.min(1, 380 / d);
+      let vx = (dx / d) * .5 * k + (-dy / d) * 1.5 * k + Math.sin(p.y * .01 + t) * .4, vy = (dy / d) * .5 * k + (dx / d) * 1.5 * k + Math.cos(p.x * .01 + t) * .3;
+      const md = Math.hypot(p.x - mx, p.y - my); if (md < 140) { const f = (1 - md / 140) * 3; vx += (p.x - mx) / md * f; vy += (p.y - my) / md * f; }
+      p.px = p.x; p.py = p.y; p.x += vx * p.s * 1.4; p.y += vy * p.s * 1.4; p.l--;
+      ctx.strokeStyle = "rgba(" + rgb + "," + (p.a * (.35 + k * .65)).toFixed(2) + ")"; ctx.beginPath(); ctx.moveTo(p.px, p.py); ctx.lineTo(p.x, p.y); ctx.stroke();
+      if (p.l <= 0 || d < 14 || p.x < -10 || p.x > W + 10 || p.y < -10 || p.y > H + 10) mk(p);
+    }
+    ctx.globalCompositeOperation = "source-over";
+    // wind turbines on the horizon
+    const hz = H * 0.8; if (W > 760) { turbine(W * .86, hz, H * .26, t * 1.1, .62); turbine(W * .74, hz + 4, H * .18, t * 1.5 + 1, .5); turbine(W * .93, hz + 8, H * .13, t * 1.9 + 2, .4); }
+    // panel rows on the ground with a light wave
+    ctx.lineWidth = 1;
+    for (let r = 0; r < 6; r++) {
+      const y = H * (.84 + r * .034), spread = 1 + r * .5; ctx.strokeStyle = "rgba(" + rgb + "," + (.1 + r * .03) + ")";
+      ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(W, y); ctx.stroke();
+      const n = 16; for (let i = 0; i <= n; i++) { const x = W * i / n; ctx.beginPath(); ctx.moveTo(W / 2 + (x - W / 2) * (1 + r * .09), y); ctx.lineTo(W / 2 + (x - W / 2) * (1 + (r + 1) * .09), y + H * .034); ctx.stroke(); }
+    }
+    const wv = ((t * .35) % 1.6) - .3; const g = ctx.createLinearGradient(W * (wv - .18), 0, W * (wv + .18), 0); g.addColorStop(0, "rgba(" + gold + ",0)"); g.addColorStop(.5, "rgba(" + gold + ",.32)"); g.addColorStop(1, "rgba(" + gold + ",0)");
+    ctx.fillStyle = g; ctx.fillRect(0, H * .84, W, H * .2);
+    // birds
+    ctx.strokeStyle = "rgba(8,14,30,.7)"; ctx.lineWidth = 1.6;
+    for (let i = 0; i < 3; i++) { const bx = ((t * (22 + i * 7) + i * 330) % (W + 160)) - 80; bird(bx, H * (.16 + i * .06) + Math.sin(t * 1.4 + i) * 12, .8 + i * .15, t * 9 + i); }
+  };
+  requestAnimationFrame(frame);
 })();

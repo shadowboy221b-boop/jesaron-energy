@@ -1,0 +1,123 @@
+/* Extra written content for the standalone pages. Every string is [English, Tamil].
+   No prices, subsidy amounts or project counts are stated: those need client confirmation. */
+module.exports = function (T, esc) {
+  const t = p => esc(T(p));
+  const sec = (cls, inner) => `<section class="sec ${cls}"><div class="wrap">${inner}</div></section>`;
+  const head = (eb, h, lead) => `<div class="head cp-head"><span class="eyebrow">${t(eb)}</span><h2>${t(h)}</h2>${lead ? `<p class="muted">${t(lead)}</p>` : ""}</div>`;
+  const cards = list => `<div class="cp-grid">${list.map(([h, p, href]) => `<${href ? "a href=\"" + href + "\"" : "div"} class="card cp-card"><h3>${t(h)}</h3><p>${t(p)}</p>${href ? `<span class="link">${t(["Read more", "மேலும் அறிய"])}</span>` : ""}</${href ? "a" : "div"}>`).join("")}</div>`;
+  const steps = list => `<ol class="cp-steps">${list.map(([h, p], i) => `<li><b>${i + 1}</b><div><h3>${t(h)}</h3><p>${t(p)}</p></div></li>`).join("")}</ol>`;
+  const ticks = list => `<ul class="ticks dark cp-ticks">${list.map(x => `<li>${t(x)}</li>`).join("")}</ul>`;
+  const note = p => `<p class="cp-note">${t(p)}</p>`;
+  const cta = (h, b) => `<section class="sec cp-cta"><div class="wrap"><h2>${t(h)}</h2><div class="cp-btns"><a class="btn" href="/contact">${t(["Book your free site visit", "உங்கள் இலவச தள ஆய்வை பதிவு செய்யுங்கள்"])}</a><a class="btn btn-ghost-dark" href="#" data-wa>${t(["Chat on WhatsApp", "வாட்ஸ்அப்பில் பேசுங்கள்"])}</a></div></div></section>`;
+  const C = {};
+
+  C.about = [
+    sec("alt", head(["How we work", "நாங்கள் செயல்படும் விதம்"], ["Four promises we keep on every project", "ஒவ்வொரு திட்டத்திலும் நாங்கள் காக்கும் நான்கு உறுதிகள்"], ["Solar is a long purchase, so we keep things simple and written down.", "சோலார் நீண்டகால முதலீடு. அதனால் எல்லாவற்றையும் எளிமையாகவும் எழுத்தில் தெளிவாகவும் வைக்கிறோம்."]) +
+      cards([
+        [["Sized from your bill", "உங்கள் பில்லிலிருந்து அளவு"], ["We read your last twelve months of EB bills and check your roof before we suggest a size. We do not sell a bigger system than you need.", "கடந்த பன்னிரண்டு மாத EB பில்களைப் படித்து, உங்கள் கூரையைப் பார்த்த பிறகே அளவைச் சொல்கிறோம். தேவைக்கு அதிகமான சிஸ்டத்தை விற்க மாட்டோம்."]],
+        [["One written quotation", "ஒரே எழுத்துப்பூர்வ விலைப்பட்டியல்"], ["Every item and every price is listed before you decide. The written number is the final number.", "ஒவ்வொரு பொருளும் விலையும் நீங்கள் முடிவு செய்யும் முன் பட்டியலிடப்படும். எழுதிய தொகையே இறுதித் தொகை."]],
+        [["Our own installation team", "எங்கள் சொந்த நிறுவல் குழு"], ["The people who survey your roof are the people who install it, with clear safety and quality checks.", "உங்கள் கூரையை ஆய்வு செய்பவர்களே நிறுவவும் செய்கிறார்கள். பாதுகாப்பு மற்றும் தரச் சோதனைகள் தெளிவாக நடக்கும்."]],
+        [["Support after installation", "நிறுவலுக்குப் பிறகும் ஆதரவு"], ["Net metering follow-up, subsidy paperwork and service questions do not end on the day the panels go up.", "நெட் மீட்டரிங் பின்தொடர்வு, மானிய ஆவணங்கள், சேவை கேள்விகள் ஆகியவை பேனல் பொருத்திய நாளோடு முடிவதில்லை."]]
+      ])),
+    sec("", head(["What we do", "நாங்கள் என்ன செய்கிறோம்"], ["Solar for every kind of roof and load", "ஒவ்வொரு கூரைக்கும் தேவைக்கும் ஏற்ற சோலார்"], null) +
+      cards([
+        [["Residential solar", "வீட்டுக்கான சோலார்"], ["Rooftop systems for houses and apartments, sized to cut your monthly EB bill.", "வீடுகள் மற்றும் அடுக்குமாடிகளுக்கான ரூஃப்டாப் சிஸ்டம், மாத EB பில்லைக் குறைக்கும் அளவில்."], "/residential-solar"],
+        [["Commercial solar", "வணிக சோலார்"], ["Shops, offices, schools and hospitals that run through the day and want lower power costs.", "பகல் முழுவதும் இயங்கும் கடைகள், அலுவலகங்கள், பள்ளிகள், மருத்துவமனைகளுக்கு மின் செலவைக் குறைக்க."], "/commercial-solar"],
+        [["Industrial solar", "தொழிற்சாலை சோலார்"], ["Large roofs sized around your plant load and shift pattern.", "உங்கள் ஆலை மின் தேவை மற்றும் ஷிஃப்ட் அமைப்புக்கு ஏற்ற பெரிய கூரை சிஸ்டம்."], "/industrial-solar"],
+        [["Agricultural solar", "விவசாய சோலார்"], ["Daylight power for borewells and farm pumps.", "ஆழ்துளை கிணறு மற்றும் பம்புகளுக்கான பகல்நேர மின்சாரம்."], "/agricultural-solar"]
+      ])),
+    sec("alt", head(["Where we work", "நாங்கள் சேவை செய்யும் இடம்"], ["Tirunelveli and the nearby districts", "திருநெல்வேலி மற்றும் அருகிலுள்ள மாவட்டங்கள்"], ["We are based in Tirunelveli. For a site outside the city, call us and we will confirm if we can visit.", "எங்கள் அலுவலகம் திருநெல்வேலியில் உள்ளது. நகருக்கு வெளியே உள்ள இடமாக இருந்தால் அழையுங்கள், வர முடியுமா என்று உறுதி செய்வோம்."]) +
+      ticks([["Free site visit and written quotation", "இலவச தள ஆய்வு மற்றும் எழுத்துப்பூர்வ விலைப்பட்டியல்"], ["Net metering and subsidy paperwork support", "நெட் மீட்டரிங் மற்றும் மானிய ஆவண உதவி"], ["Tamil and English support on call and WhatsApp", "அழைப்பு மற்றும் வாட்ஸ்அப்பில் தமிழ் மற்றும் ஆங்கில ஆதரவு"]])),
+    cta(["Want to know what solar will mean for your bill?", "சோலார் உங்கள் பில்லில் என்ன மாற்றம் தரும் என்று அறிய வேண்டுமா?"])
+  ].join("\n\n");
+
+  C.solutions = [
+    sec("", head(["Choose your solution", "உங்கள் தீர்வைத் தேர்வு செய்யுங்கள்"], ["Which solar system fits you?", "உங்களுக்கு எந்த சோலார் சிஸ்டம் பொருந்தும்?"], ["Pick the row that sounds like you. Each page explains the design, the parts and the questions people usually ask.", "உங்களைப் போன்ற வரிசையைத் தேர்வு செய்யுங்கள். ஒவ்வொரு பக்கத்திலும் வடிவமைப்பு, பாகங்கள், பொதுவான கேள்விகள் உள்ளன."]) +
+      `<div class="cp-table"><div class="r h"><span>${t(["You are", "நீங்கள்"])}</span><span>${t(["Usual need", "வழக்கமான தேவை"])}</span><span>${t(["Start here", "இங்கே தொடங்குங்கள்"])}</span></div>` +
+      [
+        [["A homeowner", "வீட்டு உரிமையாளர்"], ["Lower monthly EB bill, subsidy support", "குறைந்த மாத EB பில், மானிய உதவி"], "/residential-solar", ["Residential solar", "வீட்டுக்கான சோலார்"]],
+        [["A shop, office or school", "கடை, அலுவலகம் அல்லது பள்ளி"], ["Daytime power cost cut", "பகல்நேர மின் செலவு குறைப்பு"], "/commercial-solar", ["Commercial solar", "வணிக சோலார்"]],
+        [["A factory or plant", "தொழிற்சாலை அல்லது ஆலை"], ["Large load, long running hours", "பெரிய மின் தேவை, நீண்ட இயக்க நேரம்"], "/industrial-solar", ["Industrial solar", "தொழிற்சாலை சோலார்"]],
+        [["A farmer", "விவசாயி"], ["Daylight pumping for borewells", "ஆழ்துளை கிணறு பகல்நேர பம்பிங்"], "/agricultural-solar", ["Agricultural solar", "விவசாய சோலார்"]],
+        [["Not sure yet", "இன்னும் உறுதியாக இல்லை"], ["An honest opinion before you spend", "செலவு செய்யும் முன் நேர்மையான கருத்து"], "/solar-consultation", ["Solar consultation", "சோலார் ஆலோசனை"]],
+        [["Planning backup power", "பேக்கப் மின்சாரம் திட்டமிடுபவர்"], ["Power during EB cuts", "மின்தடை நேரத்தில் மின்சாரம்"], "/battery-energy-storage", ["Battery storage", "பேட்டரி சேமிப்பு"]]
+      ].map(([a, b, h, n]) => `<a class="r" href="${h}"><span>${t(a)}</span><span>${t(b)}</span><span class="go">${t(n)}</span></a>`).join("") + `</div>`),
+    sec("alt", head(["Every project includes", "ஒவ்வொரு திட்டத்திலும் உள்ளவை"], ["The same careful process, whatever the size", "அளவு எதுவானாலும் அதே கவனமான செயல்முறை"], null) +
+      steps([
+        [["Site visit and study", "தள ஆய்வு"], ["We check your roof or land, your bills and your goals.", "உங்கள் கூரை அல்லது நிலம், பில்கள், இலக்குகளைப் பார்க்கிறோம்."]],
+        [["Design and quotation", "வடிவமைப்பு மற்றும் விலைப்பட்டியல்"], ["A system sized for your usage, with every item and price in writing.", "உங்கள் பயன்பாட்டுக்கு ஏற்ற சிஸ்டம், ஒவ்வொரு பொருளும் விலையும் எழுத்தில்."]],
+        [["Installation and approvals", "நிறுவல் மற்றும் அனுமதிகள்"], ["Our team installs, and we help with net metering and scheme paperwork.", "எங்கள் குழு நிறுவும். நெட் மீட்டரிங் மற்றும் திட்ட ஆவணங்களில் உதவுவோம்."]],
+        [["Support and service", "ஆதரவு மற்றும் சேவை"], ["We stay reachable for questions and service.", "கேள்விகள் மற்றும் சேவைக்கு தொடர்பில் இருப்போம்."]]
+      ])),
+    cta(["Tell us about your roof and your bill", "உங்கள் கூரை மற்றும் பில் பற்றி சொல்லுங்கள்"])
+  ].join("\n\n");
+
+  C["solar-sizes"] = [
+    sec("", head(["How we size it", "அளவு எப்படி தீர்மானிக்கிறோம்"], ["Your bill and your roof decide the size", "உங்கள் பில்லும் கூரையும் அளவைத் தீர்மானிக்கும்"], ["The packs above are a guide. The exact size comes after the site visit.", "மேலே உள்ள பேக்குகள் வழிகாட்டி மட்டுமே. சரியான அளவு தள ஆய்வுக்குப் பிறகு தெரியும்."]) +
+      steps([
+        [["Read your units", "யூனிட்களைப் பாருங்கள்"], ["We take the monthly units from your last twelve EB bills, not just one month.", "ஒரு மாதம் மட்டும் அல்லாமல், கடந்த பன்னிரண்டு மாத EB பில்களின் யூனிட்களை எடுக்கிறோம்."]],
+        [["Convert to kW", "kW ஆக மாற்றுதல்"], ["As a rule of thumb, 1 kW makes about 4 units a day in good sun, so units per day divided by 4 gives the kW.", "பொதுவாக 1 kW நல்ல வெயிலில் ஒரு நாளைக்கு சுமார் 4 யூனிட் தரும். நாள் யூனிட்டை 4 ஆல் வகுத்தால் kW கிடைக்கும்."]],
+        [["Check the roof", "கூரையைச் சரிபார்த்தல்"], ["Shadow-free area, direction, tilt and strength of the roof decide how many panels fit.", "நிழல் இல்லாத இடம், திசை, சாய்வு, கூரையின் வலிமை ஆகியவை எத்தனை பேனல் பொருந்தும் என்பதை முடிவு செய்யும்."]],
+        [["Confirm in writing", "எழுத்தில் உறுதி"], ["The final size and price go into your written quotation.", "இறுதி அளவும் விலையும் உங்கள் எழுத்துப்பூர்வ விலைப்பட்டியலில் இருக்கும்."]]
+      ])),
+    sec("alt", head(["System types", "சிஸ்டம் வகைகள்"], ["On-grid, hybrid and off-grid, in plain words", "ஆன்-கிரிட், ஹைப்ரிட், ஆஃப்-கிரிட் எளிய வார்த்தைகளில்"], null) +
+      cards([
+        [["On-grid", "ஆன்-கிரிட்"], ["Connected to the TNEB grid with net metering. No battery, lowest cost, and the most common choice for homes and businesses. It stops when the grid is down, for safety.", "நெட் மீட்டரிங்குடன் TNEB கிரிட்டில் இணைந்தது. பேட்டரி இல்லை, குறைந்த செலவு, வீடு மற்றும் வணிகத்துக்கு அதிகம் தேர்வு செய்யப்படுவது. பாதுகாப்புக்காக மின்தடை நேரத்தில் நிற்கும்."]],
+        [["Hybrid", "ஹைப்ரிட்"], ["Grid-connected with a battery, so selected loads keep running during power cuts. Costs more because of the battery.", "பேட்டரியுடன் கிரிட்டில் இணைந்தது. மின்தடை நேரத்தில் தேர்ந்த சாதனங்கள் தொடர்ந்து ஓடும். பேட்டரியால் செலவு அதிகம்."]],
+        [["Off-grid", "ஆஃப்-கிரிட்"], ["Not connected to the grid. Used where there is no reliable supply. Needs a larger battery bank.", "கிரிட்டுடன் இணைப்பு இல்லை. நம்பகமான மின்சாரம் இல்லாத இடங்களில் பயன்படும். பெரிய பேட்டரி தேவை."]]
+      ]) + note(["Prices depend on brand, size and site. We list every item and price in your written quotation.", "விலை பிராண்ட், அளவு, இடத்தைப் பொறுத்து மாறும். ஒவ்வொரு பொருளும் விலையும் உங்கள் எழுத்துப்பூர்வ விலைப்பட்டியலில் இருக்கும்."])),
+    cta(["Get the exact size for your home", "உங்கள் வீட்டுக்கான சரியான அளவை அறியுங்கள்"])
+  ].join("\n\n");
+
+  C.savings = [
+    sec("", head(["How the saving works", "சேமிப்பு எப்படி வருகிறது"], ["Your roof makes units, and your bill goes down", "உங்கள் கூரை யூனிட் தயாரிக்கும், பில் குறையும்"], null) +
+      steps([
+        [["Solar runs your day", "பகலில் சோலார் இயங்கும்"], ["Fans, fridge, pumps and AC use your own solar power first.", "மின்விசிறி, ஃப்ரிட்ஜ், பம்ப், AC முதலில் உங்கள் சொந்த சோலார் மின்சாரத்தைப் பயன்படுத்தும்."]],
+        [["Extra goes to the grid", "மிச்சம் கிரிட்டுக்கு"], ["Units you do not use flow to TNEB through the net meter and are credited.", "பயன்படுத்தாத யூனிட்கள் நெட் மீட்டர் வழியாக TNEB-க்குச் சென்று வரவு வைக்கப்படும்."]],
+        [["Credits cut your bill", "வரவு பில்லைக் குறைக்கும்"], ["At night you draw from the grid, and your credits offset those units.", "இரவில் கிரிட்டிலிருந்து எடுக்கும் யூனிட்களை உங்கள் வரவு ஈடுகட்டும்."]]
+      ])),
+    sec("alt", head(["What affects your saving", "சேமிப்பைப் பாதிப்பவை"], ["Honest numbers, not promises", "வாக்குறுதிகள் அல்ல, நேர்மையான கணக்கு"], null) +
+      ticks([["Your monthly units and the EB slab you are in", "உங்கள் மாத யூனிட்கள் மற்றும் EB ஸ்லாப்"], ["Shadow-free roof area and panel direction", "நிழல் இல்லாத கூரை இடம் மற்றும் பேனல் திசை"], ["How much you use during the day", "பகலில் நீங்கள் பயன்படுத்தும் அளவு"], ["Cleaning and basic upkeep of the panels", "பேனல்களின் சுத்தம் மற்றும் அடிப்படை பராமரிப்பு"], ["Government tariff and scheme rules, which can change", "மாறக்கூடிய அரசு கட்டணம் மற்றும் திட்ட விதிகள்"]]) +
+      note(["The calculator gives a quick idea only. Your quotation after the site visit carries the real figures.", "கணிப்பான் விரைவான யோசனை மட்டுமே. தள ஆய்வுக்குப் பிறகான விலைப்பட்டியலில் உண்மையான எண்கள் இருக்கும்."])),
+    cta(["Want your own numbers?", "உங்களுக்கான எண்களை அறிய வேண்டுமா?"])
+  ].join("\n\n");
+
+  C.subsidy = [
+    sec("alt", head(["The process", "செயல்முறை"], ["From application to subsidy in your bank", "விண்ணப்பம் முதல் வங்கியில் மானியம் வரை"], ["Steps follow the national rooftop solar portal. We help with each one.", "படிகள் தேசிய ரூஃப்டாப் சோலார் இணையதளத்தைப் பின்பற்றும். ஒவ்வொன்றிலும் உதவுவோம்."]) +
+      steps([
+        [["Register on the portal", "இணையதளத்தில் பதிவு"], ["Register with your state, electricity distribution company and consumer number.", "உங்கள் மாநிலம், மின் விநியோக நிறுவனம், நுகர்வோர் எண்ணுடன் பதிவு செய்யுங்கள்."]],
+        [["Apply for the rooftop system", "ரூஃப்டாப் சிஸ்டத்துக்கு விண்ணப்பம்"], ["Submit the application and wait for approval from the distribution company.", "விண்ணப்பத்தை சமர்ப்பித்து, மின் விநியோக நிறுவன ஒப்புதலுக்காகக் காத்திருங்கள்."]],
+        [["Installation", "நிறுவல்"], ["Our team installs the system after approval.", "ஒப்புதலுக்குப் பிறகு எங்கள் குழு சிஸ்டத்தை நிறுவும்."]],
+        [["Net meter and inspection", "நெட் மீட்டர் மற்றும் ஆய்வு"], ["The distribution company fits the net meter and inspects the plant.", "மின் விநியோக நிறுவனம் நெட் மீட்டர் பொருத்தி சிஸ்டத்தை ஆய்வு செய்யும்."]],
+        [["Subsidy to your bank", "வங்கியில் மானியம்"], ["After commissioning is confirmed on the portal, the subsidy is credited to your bank account.", "இயக்கம் இணையதளத்தில் உறுதியான பிறகு மானியம் உங்கள் வங்கிக் கணக்கில் வரவு வைக்கப்படும்."]]
+      ])),
+    sec("", head(["Net metering", "நெட் மீட்டரிங்"], ["What it means for your bill", "உங்கள் பில்லுக்கு இதன் பொருள்"], null) +
+      ticks([["A bidirectional meter counts units you send to the grid and units you take.", "இருவழி மீட்டர் நீங்கள் கிரிட்டுக்கு அனுப்பும் மற்றும் எடுக்கும் யூனிட்களை எண்ணும்."], ["Exported units are credited against the units you use later.", "அனுப்பிய யூனிட்கள் பின்னர் நீங்கள் பயன்படுத்தும் யூனிட்களுக்கு எதிராக வரவு வைக்கப்படும்."], ["We follow up with TNEB until your meter is live.", "உங்கள் மீட்டர் இயங்கும் வரை TNEB-யிடம் பின்தொடர்வோம்."]]) +
+      note(["Subsidy amounts, eligibility and net metering rules are set by the government and the distribution company, and they can change. We confirm the current position in your quotation.", "மானியத் தொகை, தகுதி, நெட் மீட்டரிங் விதிகள் அரசு மற்றும் மின் விநியோக நிறுவனத்தால் தீர்மானிக்கப்படுகின்றன, மாறக்கூடும். தற்போதைய நிலையை உங்கள் விலைப்பட்டியலில் உறுதி செய்வோம்."])),
+    cta(["Let us handle the subsidy paperwork", "மானிய ஆவணங்களை எங்களிடம் விடுங்கள்"])
+  ].join("\n\n");
+
+  C.faq = sec("", head(["More answers", "மேலும் பதில்கள்"], ["Cost, roof and upkeep", "செலவு, கூரை, பராமரிப்பு"], null) +
+    `<div class="faq cp-faq">` + [
+      [["How much does a rooftop solar system cost?", "ரூஃப்டாப் சோலார் சிஸ்டத்துக்கு எவ்வளவு செலவாகும்?"], ["It depends on size, brand and site. After a free site visit we give a written quotation that lists every item and price.", "அளவு, பிராண்ட், இடத்தைப் பொறுத்தது. இலவச தள ஆய்வுக்குப் பிறகு ஒவ்வொரு பொருளும் விலையும் உள்ள எழுத்துப்பூர்வ விலைப்பட்டியல் தருவோம்."]],
+      [["How much roof space do I need?", "எவ்வளவு கூரை இடம் தேவை?"], ["As a rough guide, 1 kW needs about 100 sq ft of shadow-free space. We check your roof at the site visit.", "பொதுவாக 1 kW-க்கு நிழல் இல்லாத சுமார் 100 சதுர அடி இடம் தேவை. தள ஆய்வில் உங்கள் கூரையைப் பார்ப்போம்."]],
+      [["Will it work on cloudy or rainy days?", "மேகமூட்டம் அல்லது மழை நாட்களில் வேலை செய்யுமா?"], ["Yes, with lower output. Over a year the system is sized to cover your usage on average.", "ஆம், ஆனால் உற்பத்தி குறையும். ஆண்டு சராசரியில் உங்கள் பயன்பாட்டை ஈடுகட்டும் வகையில் அளவு தீர்மானிக்கப்படும்."]],
+      [["Does solar work during a power cut?", "மின்தடையில் சோலார் வேலை செய்யுமா?"], ["A normal on-grid system switches off during a grid cut for safety. A hybrid system with a battery can keep selected loads running.", "சாதாரண ஆன்-கிரிட் சிஸ்டம் பாதுகாப்புக்காக மின்தடையில் நின்றுவிடும். பேட்டரி உள்ள ஹைப்ரிட் சிஸ்டம் தேர்ந்த சாதனங்களை இயக்கும்."]],
+      [["How do I maintain the panels?", "பேனல்களை எப்படி பராமரிப்பது?"], ["Keep them clean of dust and bird droppings and keep shadows away. We tell you how at handover and stay reachable for service.", "தூசி, பறவை எச்சம் இல்லாமல் சுத்தமாக வைத்து, நிழல் விழாமல் பாருங்கள். ஒப்படைக்கும் போது சொல்லித் தருவோம், சேவைக்கும் தொடர்பில் இருப்போம்."]],
+      [["How long do the panels last?", "பேனல்கள் எவ்வளவு காலம் நீடிக்கும்?"], ["Solar panels typically last 25 years or more, with slowly reducing output. Inverters usually need replacing sooner.", "சோலார் பேனல்கள் பொதுவாக 25 ஆண்டுகள் அல்லது அதற்கு மேல் நீடிக்கும், உற்பத்தி மெதுவாகக் குறையும். இன்வெர்ட்டர் விரைவில் மாற்ற வேண்டி வரலாம்."]]
+    ].map(([q, a]) => `<details><summary>${t(q)}</summary><p>${t(a)}</p></details>`).join("") + `</div>`);
+
+  C.contact = [
+    sec("alt", head(["What happens next", "அடுத்து என்ன நடக்கும்"], ["From your message to a written quotation", "உங்கள் செய்தி முதல் விலைப்பட்டியல் வரை"], null) +
+      steps([
+        [["You send your details", "உங்கள் விவரங்களை அனுப்புங்கள்"], ["Fill the form, call, or message us on WhatsApp.", "படிவத்தை நிரப்புங்கள், அழையுங்கள் அல்லது வாட்ஸ்அப்பில் தெரிவியுங்கள்."]],
+        [["We call to fix a time", "நேரம் முடிவு செய்ய அழைப்போம்"], ["We confirm a convenient time for the site visit.", "தள ஆய்வுக்கு வசதியான நேரத்தை உறுதி செய்வோம்."]],
+        [["Free site visit", "இலவச தள ஆய்வு"], ["We check your roof, shadows and bills. No charge and no obligation.", "கூரை, நிழல், பில்களைப் பார்ப்போம். கட்டணம் இல்லை, கட்டாயமும் இல்லை."]],
+        [["Written quotation", "எழுத்துப்பூர்வ விலைப்பட்டியல்"], ["You get the size, every item and the price in writing.", "அளவு, ஒவ்வொரு பொருள், விலை எல்லாம் எழுத்தில் கிடைக்கும்."]]
+      ])),
+    sec("", head(["Keep ready", "தயாராக வைத்திருங்கள்"], ["Things that help us give you a better answer", "சிறந்த பதில் தர உதவுபவை"], null) +
+      ticks([["Your last EB bill, or a photo of it", "கடைசி EB பில் அல்லது அதன் புகைப்படம்"], ["A photo or short video of your roof", "கூரையின் புகைப்படம் அல்லது சிறு வீடியோ"], ["Your location or Google Maps pin", "உங்கள் இடம் அல்லது கூகுள் மேப் பின்"], ["The best time to call you", "அழைக்க சிறந்த நேரம்"]]))
+  ].join("\n\n");
+
+  return C;
+};
