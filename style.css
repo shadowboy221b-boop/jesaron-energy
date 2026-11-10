@@ -1734,3 +1734,25 @@ html,body{overflow-x:clip;max-width:100%}
  .cine-item img{width:92px}
  .hshk{padding:14px 14px 10px}
 }
+/* phone top bar: language + colour always visible */
+.nav-quick{display:none}
+@media(max-width:900px){
+ .nav-quick{display:flex;align-items:center;gap:8px;margin-left:auto;margin-right:8px}
+ .nav-quick .lang{padding:6px 12px;font-size:12px;align-self:center;margin:0}
+ .qtheme{width:34px;height:34px;border-radius:50%;border:1.5px solid var(--gold);background:#fff;color:var(--gold-d);display:grid;place-items:center;cursor:pointer;padding:0}
+ .qtheme svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+ .nav .links>.lang{display:none}
+ .themer{top:70px!important;left:auto!important;right:10px!important;transform:none!important;opacity:1!important}
+ .themer .tbtn{display:none}
+ .burger{margin-left:0}
+}
+/* phone menu: scrollable, sub menus collapsed until tapped */
+@media(max-width:900px){
+ .nav .links.open{max-height:calc(100vh - 66px);max-height:calc(100dvh - 66px);overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain}
+ .nav .dd{display:block;width:100%}
+ .nav .dd-t{display:flex;width:100%;justify-content:space-between}
+ .nav .dd .dd-m{display:none!important}
+ .nav .dd.open .dd-m{display:block!important}
+ .nav .dd.open .dd-t::after{transform:rotate(225deg)}
+}
+@media(max-width:900px){.nav .links a.dd-t::after{display:inline-block!important;position:static;margin-left:auto}.nav .links.open{padding-bottom:84px}}
