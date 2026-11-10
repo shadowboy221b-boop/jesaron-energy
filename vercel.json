@@ -1,4 +1,11 @@
 {
   "cleanUrls": true,
-  "trailingSlash": false
+  "trailingSlash": false,
+  "redirects": [
+    {
+      "source": "/rooftop-solar-tirunelveli",
+      "destination": "/rooftop-solar-tamil-nadu",
+      "permanent": true
+    }
+  ]
 }

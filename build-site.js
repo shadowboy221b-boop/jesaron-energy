@@ -480,7 +480,7 @@ ${["", ...PAGES.map(p => p.slug)].map(s => `  <url><loc>${BASE}/${s}</loc><lastm
 </urlset>
 `);
 fs.writeFileSync("robots.txt", `User-agent: *\nAllow: /\n\nSitemap: ${BASE}/sitemap.xml\n`);
-fs.writeFileSync("vercel.json", JSON.stringify({ cleanUrls: true, trailingSlash: false }, null, 2) + "\n");
+fs.writeFileSync("vercel.json", JSON.stringify({ cleanUrls: true, trailingSlash: false, redirects: [{ source: "/rooftop-solar-tirunelveli", destination: "/rooftop-solar-tamil-nadu", permanent: true }] }, null, 2) + "\n");
 
 /* ---------------- Tamil dictionary ---------------- */
 Object.assign(TA, {
