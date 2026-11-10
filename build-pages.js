@@ -5,7 +5,7 @@ const fs = require("fs");
 process.chdir(__dirname);
 const BASE = (process.argv[2] || "https://jeasaron-solar.vercel.app").replace(/\/$/, "");
 const esc = s => s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
-const PHONE = "+91 93607 21393";
+const PHONE = "+91 79042 24241";
 
 let idx = fs.readFileSync("index.html", "utf8");
 
@@ -37,7 +37,8 @@ const PAGES = [
   { slug: "savings", h1: ["Savings Calculator", "சேமிப்பு கணிப்பான்"], title: "Solar Savings Calculator for Your EB Bill | Jesaron Energy", desc: "Enter your monthly EB units and see the solar size you need, roughly what you save, and how a solar day produces power.", titleTa: "உங்கள் EB பில்லுக்கான சோலார் சேமிப்பு கணிப்பான் | ஜெசரோன்", photo: "images/solar-sunset.webp", pos: "50% 30%", alt: "Solar panels at sunset", secs: ["calc", "benefits", "day"] },
   { slug: "subsidy", h1: ["Subsidy and Net Metering", "மானியம் மற்றும் நெட் மீட்டரிங்"], title: "PM Surya Ghar Subsidy and TNEB Net Metering Help | Jesaron Energy", desc: "How the PM Surya Ghar subsidy and TNEB net metering work for rooftop solar in Tamil Nadu, and how Jesaron Energy handles the paperwork.", titleTa: "PM சூர்யா கர் மானியம் மற்றும் TNEB நெட் மீட்டரிங் | ஜெசரோன்", photo: "images/wind-sunset.webp", pos: "50% 70%", alt: "Wind turbine against a sunset sky", secs: ["subsidy"] },
   { slug: "faq", h1: ["Solar Questions Answered", "சோலார் கேள்விகளுக்கு பதில்கள்"], title: "Rooftop Solar FAQ: Cost, Subsidy, Net Metering | Jesaron Energy", desc: "Straight answers on rooftop solar cost, subsidy, net metering, roof space, cloudy days and maintenance in Tirunelveli.", titleTa: "ரூஃப்டாப் சோலார் கேள்வி பதில்கள் | ஜெசரோன்", photo: "images/rooftop-home.webp", pos: "50% 40%", alt: "Rooftop solar panels on a house terrace", secs: ["faq"], faqLd: true },
-  { slug: "contact", h1: ["Book Your Free Site Visit", "உங்கள் இலவச தள ஆய்வை பதிவு செய்யுங்கள்"], title: "Contact Jesaron Energy | Free Solar Site Visit in Tirunelveli", desc: "Call, WhatsApp or send your details for a free site visit and written solar quotation in Tirunelveli and nearby districts.", titleTa: "தொடர்புக்கு | இலவச சோலார் தள ஆய்வு திருநெல்வேலி | ஜெசரோன்", photo: "images/solar-sunset.webp", pos: "50% 50%", alt: "Solar panels at sunset", secs: ["contact"] }
+  { slug: "contact", h1: ["Book Your Free Site Visit", "உங்கள் இலவச தள ஆய்வை பதிவு செய்யுங்கள்"], title: "Contact Jesaron Energy | Free Solar Site Visit in Tirunelveli", desc: "Call, WhatsApp or send your details for a free site visit and written solar quotation in Tirunelveli and nearby districts.", titleTa: "தொடர்புக்கு | இலவச சோலார் தள ஆய்வு திருநெல்வேலி | ஜெசரோன்", photo: "images/solar-sunset.webp", pos: "50% 50%", alt: "Solar panels at sunset", secs: ["contact"] },
+  { slug: "rooftop-solar-tirunelveli", h1: ["Rooftop Solar in Tirunelveli: Cost, Subsidy and Savings", "திருநெல்வேலியில் ரூஃப்டாப் சோலார்: செலவு, மானியம், சேமிப்பு"], title: "Rooftop Solar in Tirunelveli: Cost, Subsidy, Savings and How It Works | Jesaron Energy", desc: "A plain guide to rooftop solar in Tirunelveli: what decides the price, how the PM Surya Ghar subsidy works, how much you can save, and on-grid vs hybrid vs off-grid.", titleTa: "திருநெல்வேலியில் ரூஃப்டாப் சோலார்: செலவு, மானியம், சேமிப்பு | ஜெசரோன்", photo: "images/rooftop-home.webp", pos: "50% 45%", alt: "Rooftop solar panels on a house terrace", secs: [], faqLd: true }
 ];
 
 const NAMES = { about: ["About", "எங்களைப் பற்றி"], solutions: ["Solutions", "தீர்வுகள்"], "solar-sizes": ["Sizes", "அளவுகள்"], savings: ["Savings", "சேமிப்பு"], subsidy: ["Subsidy", "மானியம்"], faq: ["FAQ", "கேள்விகள்"], contact: ["Contact", "தொடர்பு"] };
@@ -108,6 +109,7 @@ ${waFloat}
 </html>
 `;
   html = relink(html);
+  if (p.slug === "about") html = html.split(" <a class=\"btn-line ap-more\" href=\"/about\">").join(" <a class=\"btn-line ap-more\" hidden href=\"/about\">").split("<span class=\"ap-go\">").join("<span class=\"ap-go\" hidden>");
   fs.writeFileSync(p.slug + ".html", html);
 });
 

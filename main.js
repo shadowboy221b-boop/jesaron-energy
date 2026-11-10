@@ -17,8 +17,8 @@
 
 /* ====== CLIENT DETAILS: edit only this block ====== */
 const SITE = {
-  phone: "919360721393",          // WhatsApp / call number with country code, digits only, e.g. "919876543210"
-  phone2: "917904724241",   // second call number
+  phone: "917904724241",          // WhatsApp / call number with country code, digits only, e.g. "919876543210"
+  phone2: "",   // second call number
   email: "",            // e.g. "info@jesaronenergy.com"
   area: "Tirunelveli, Tamil Nadu"    // service area shown in the contact box
 };
@@ -53,7 +53,7 @@ const wa = $("#waFloat");
 wa.href = SITE.phone ? `${waBase}?text=${encodeURIComponent("Hi Jesaron Energy, I want to know about home solar.")}` : "#contact";
 if (!SITE.phone) wa.removeAttribute("target");
 $$("[data-phone]").forEach(ph => { if (SITE.phone) { ph.textContent = "+" + SITE.phone.replace(/^(\d{2})(\d+)$/, "$1 $2"); ph.href = "tel:+" + SITE.phone; } });
-$$("[data-phone2]").forEach(p => { if (SITE.phone2) { p.textContent = "+" + SITE.phone2.replace(/^(\d{2})(\d+)$/, "$1 $2"); p.href = "tel:+" + SITE.phone2; } });
+$$("[data-phone2]").forEach(p => { if (SITE.phone2) { p.textContent = "+" + SITE.phone2.replace(/^(\d{2})(\d+)$/, "$1 $2"); p.href = "tel:+" + SITE.phone2; } else if (p.closest("li")) { p.closest("li").hidden = true; } else { p.textContent = "Call us"; p.href = "tel:+" + SITE.phone; } });
 $$("[data-mail]").forEach(ml => { if (SITE.email) { ml.textContent = SITE.email; ml.href = "mailto:" + SITE.email; } else ml.closest("li").hidden = true; });
 $$("[data-wa]").forEach(a => { if (SITE.phone) { a.href = "https://wa.me/" + SITE.phone; a.target = "_blank"; a.rel = "noopener"; } });
 $$("[data-area]").forEach(el => el.textContent = SITE.area);
@@ -126,6 +126,11 @@ addEventListener("langchange", () => {
 
 /* ---------- reveal on scroll ---------- */
 $$(".foot-grid>div,.card,.why div,.faq details,.calc,.docs,.form,.head,.day-grid>div:first-child").forEach(el => el.classList.add("rv"));
+/* extra motion: sides, zoom and stagger */
+$$(".about-copy,.lv-grid>div:first-child,.gl-box>div:first-child,.sub>div:first-child,.pr-grid>div:first-child").forEach(el => el.classList.add("rv","rv-l"));
+$$(".about-photo,.lv-grid>div:last-child,.sub>div:last-child,.cine-list,.trail-key").forEach(el => el.classList.add("rv","rv-r"));
+$$(".cine-stage,.hshk,.vid,.gl-box,.quote .qtext").forEach(el => el.classList.add("rv","rv-z"));
+$$(".pr-list li,.trail-list li,.sol .card,.parts .card,.cine-item,.prodlist li,.ticks li,.fl-card").forEach((el, i) => { el.classList.add("rv"); el.style.setProperty("--i", (i % 6)); });
 $$(".cards,.why,.faq").forEach(wrap => [...wrap.children].forEach((c, i) => c.style.setProperty("--i", i)));
 $$(".steps li").forEach((li, i) => li.style.setProperty("--i", i));
 $$(".steps span").forEach((s, i) => s.style.setProperty("--i", i));
@@ -358,8 +363,8 @@ $$("#tabs button").forEach(b => b.addEventListener("click", () => {
   setInterval(() => {
     if (document.hidden || document.documentElement.classList.contains("hero-off") || document.documentElement.classList.contains("scrolling")) return;
     t += 0.5;
-    s.textContent = (2.9 + Math.sin(t) * 0.5).toFixed(1);
-    w.textContent = (1.1 + Math.sin(t * 1.7 + 1) * 0.4).toFixed(1);
+    s.textContent = (2.15 + Math.sin(t) * 0.35).toFixed(1);
+    w.textContent = (0.35 + Math.sin(t * 1.7 + 1) * 0.15).toFixed(1);
     b.textContent = Math.round(82 + Math.sin(t / 3) * 10);
   }, 1200);
 })();
@@ -397,9 +402,9 @@ $$("#tabs button").forEach(b => b.addEventListener("click", () => {
     ctx.globalCompositeOperation = "destination-out"; ctx.fillStyle = "rgba(0,0,0,.16)"; ctx.fillRect(0, 0, W, H);
     ctx.globalCompositeOperation = "source-over";
     const sx = W * 0.64, sy = H * 0.5, pul = 1 + Math.sin(t * 1.3) * .05;
-    if (glow) { const gs = glow.width * pul; ctx.globalAlpha = .55; ctx.drawImage(glow, sx - gs / 2, sy - gs / 2, gs, gs); ctx.globalAlpha = 1; }
+    if (glow) { const gs = glow.width * pul; ctx.globalAlpha = .26; ctx.drawImage(glow, sx - gs / 2, sy - gs / 2, gs, gs); ctx.globalAlpha = 1; }
     // slow rotating sun rays
-    ctx.save(); ctx.translate(sx, sy); ctx.rotate(t * .06); ctx.fillStyle = "rgba(" + rgb + ",.07)";
+    ctx.save(); ctx.translate(sx, sy); ctx.rotate(t * .06); ctx.fillStyle = "rgba(" + rgb + ",.03)";
     for (let i = 0; i < 18; i++) { ctx.rotate(.349); ctx.beginPath(); ctx.moveTo(0, 0); ctx.lineTo(W, -26); ctx.lineTo(W, 26); ctx.closePath(); ctx.fill(); }
     ctx.restore();
     // energy streams swirling into the sun
@@ -422,7 +427,7 @@ $$("#tabs button").forEach(b => b.addEventListener("click", () => {
       ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(W, y); ctx.stroke();
       const n = 16; for (let i = 0; i <= n; i++) { const x = W * i / n; ctx.beginPath(); ctx.moveTo(W / 2 + (x - W / 2) * (1 + r * .09), y); ctx.lineTo(W / 2 + (x - W / 2) * (1 + (r + 1) * .09), y + H * .034); ctx.stroke(); }
     }
-    const wv = ((t * .35) % 1.6) - .3; const g = ctx.createLinearGradient(W * (wv - .18), 0, W * (wv + .18), 0); g.addColorStop(0, "rgba(" + gold + ",0)"); g.addColorStop(.5, "rgba(" + gold + ",.32)"); g.addColorStop(1, "rgba(" + gold + ",0)");
+    const wv = ((t * .35) % 1.6) - .3; const g = ctx.createLinearGradient(W * (wv - .18), 0, W * (wv + .18), 0); g.addColorStop(0, "rgba(" + gold + ",0)"); g.addColorStop(.5, "rgba(" + gold + ",.16)"); g.addColorStop(1, "rgba(" + gold + ",0)");
     ctx.fillStyle = g; ctx.fillRect(0, H * .84, W, H * .2);
     // birds
     ctx.strokeStyle = "rgba(8,14,30,.7)"; ctx.lineWidth = 1.6;
@@ -430,3 +435,45 @@ $$("#tabs button").forEach(b => b.addEventListener("click", () => {
   };
   requestAnimationFrame(frame);
 })();
+
+
+/* ---------- hero lead form -> WhatsApp ---------- */
+$("#lead")?.addEventListener("submit", e => {
+  e.preventDefault();
+  const f = e.target; let ok = true;
+  ["name", "phone", "area"].forEach(n => { const el = f.elements[n], bad = !el.value.trim(); el.classList.toggle("bad", bad); if (bad) ok = false; });
+  if (!ok) return;
+  if (!SITE.phone) { alert("WhatsApp number is not set yet. Please call us directly."); return; }
+  const bill = f.querySelector('input[name="bill"]:checked');
+  const msg = ["Hi Jesaron Energy, I want a free site visit.", "Name: " + f.name.value.trim(), "Phone: " + f.phone.value.trim(), bill ? "Monthly EB bill: " + bill.value : "", "Town / PIN: " + f.area.value.trim()].filter(Boolean).join("\n");
+  window.open(waBase + "?text=" + encodeURIComponent(msg), "_blank", "noopener");
+});
+
+/* ---------- Home / logo / "back to top" links always scroll to the very top ---------- */
+document.addEventListener("click", e => {
+  const a = e.target.closest && e.target.closest('a[href="#top"]'); if (!a) return;
+  e.preventDefault();
+  document.documentElement.classList.remove("menu-open");
+  const m = document.getElementById("links"); if (m) m.classList.remove("open");
+  window.scrollTo({ top: 0, behavior: "smooth" });
+  setTimeout(() => { if (window.scrollY > 2) window.scrollTo({ top: 0, behavior: "instant" }); }, 1500);
+  try { history.replaceState(null, "", location.pathname + location.search); } catch (x) { }
+});
+
+/* click-to-play videos: nothing downloads until the visitor taps play */
+document.querySelectorAll(".vid-box").forEach(function(b){var v=b.querySelector("video"),p=b.querySelector(".vid-play");if(!v||!p)return;
+p.addEventListener("click",function(){b.classList.add("on");v.play();});
+v.addEventListener("play",function(){b.classList.add("on");document.querySelectorAll(".vid-box video").forEach(function(o){if(o!==v)o.pause()})});});
+
+/* cinematic video: tap thumbnail to switch clip, nothing loads until play */
+(function(){var v=document.getElementById("cineVid");if(!v)return;var f=v.parentNode,p=document.getElementById("cinePlay"),tag=document.getElementById("cineTag"),items=document.querySelectorAll(".cine-item");
+function go(){f.classList.add("playing");v.play();}
+p.addEventListener("click",go);
+v.addEventListener("play",function(){f.classList.add("playing");});
+items.forEach(function(it){it.addEventListener("click",function(){items.forEach(function(o){o.classList.remove("on")});it.classList.add("on");var n=it.getAttribute("data-v");v.poster="/video/"+n+".jpg";v.src="/video/"+n+".mp4";tag.textContent=it.getAttribute("data-t");f.classList.remove("playing");v.load();go();});});
+})();
+
+/* official WhatsApp glyph on every WhatsApp button */
+(function(){var D="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z";
+var f=document.querySelector("#waFloat svg path");if(f){f.setAttribute("d",D);f.parentNode.setAttribute("width","30");f.parentNode.setAttribute("height","30");}
+document.querySelectorAll("[data-wa]").forEach(function(a){if(a.querySelector(".wa-ic"))return;a.insertAdjacentHTML("afterbegin",'<svg class="wa-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="'+D+'"/></svg>');a.classList.add("has-wa");});})();

@@ -5,7 +5,7 @@
 const fs = require("fs");
 process.chdir(__dirname);
 const BASE = (process.argv[2] || "https://jeasaron-solar.vercel.app").replace(/\/$/, "");
-const PHONE = ["+919360721393", "+917904724241"];
+const PHONE = ["+917904724241"];
 const ADDRESS = { "@type": "PostalAddress", streetAddress: "4/783-H, Suresh Complex, VOC Nagar, Suthamalli Vilakku", addressLocality: "Tirunelveli", addressRegion: "Tamil Nadu", postalCode: "627604", addressCountry: "IN" };
 const esc = s => s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
 const TA = {};                                   // every Tamil string collected here goes into i18n.js
@@ -27,7 +27,7 @@ const C = {
 /* ---------------- the 7 pages ---------------- */
 const PAGES = [
   {
-    slug: "residential-solar", tag: ["Rooftop Energy Designed Around Your Home", "உங்கள் வீட்டிற்கு ஏற்ப வடிவமைக்கப்பட்ட ரூஃப்டாப் ஆற்றல்"], photo2: "images/solar-sunset.webp", name: ["Residential Solar", "வீட்டு சோலார்"], photo: "images/rooftop-home.webp", photoAlt: "Rooftop solar panels on a house terrace", pos: "50% 30%",
+    slug: "residential-solar", tag: ["Rooftop Energy Designed Around Your Home", "உங்கள் வீட்டிற்கு ஏற்ப வடிவமைக்கப்பட்ட ரூஃப்டாப் ஆற்றல்"], photo2: "images/smart-home-flow.webp", name: ["Residential Solar", "வீட்டு சோலார்"], photo: "images/structure-evening.webp", photoAlt: "Elevated rooftop solar structure with a family sit-out underneath (illustration)", pos: "50% 55%",
     title: "Residential Solar Installation in Tirunelveli | Jesaron Energy",
     desc: "Rooftop solar for homes in Tirunelveli and nearby. On-grid, hybrid and off-grid systems, free site visit, net metering and PM Surya Ghar subsidy support.",
     titleTa: "வீட்டு சோலார் நிறுவல் | ஜெசரோன் எனர்ஜி",
@@ -67,7 +67,7 @@ const PAGES = [
     ]
   },
   {
-    slug: "industrial-solar", tag: ["Large-Scale Solar Built Around Your Plant Load", "உங்கள் ஆலை தேவைக்கேற்ப அமையும் பெரிய சோலார்"], photo2: "images/rooftop-home.webp", name: ["Industrial Solar", "தொழிற்சாலை சோலார்"], photo: "images/rooftop-industrial.webp", photoAlt: "Workers installing solar panels on a large factory roof", pos: "50% 50%",
+    slug: "industrial-solar", tag: ["Large-Scale Solar Built Around Your Plant Load", "உங்கள் ஆலை தேவைக்கேற்ப அமையும் பெரிய சோலார்"], photo2: "images/rooftop-home.webp", name: ["Industrial Solar", "தொழிற்சாலை சோலார்"], photo: "images/industrial-campus.webp", photoAlt: "Industrial building with rooftop and ground-mount solar (illustration)", pos: "50% 55%",
     title: "Industrial Rooftop Solar in Tirunelveli | Jesaron Energy",
     desc: "Large rooftop and ground-mount solar for factories, warehouses and cold storage near Tirunelveli. Reduce power cost with a system designed around your plant load.",
     titleTa: "தொழிற்சாலை சோலார் | ஜெசரோன் எனர்ஜி",
@@ -127,7 +127,7 @@ const PAGES = [
     ]
   },
   {
-    slug: "battery-energy-storage", tag: ["Store Your Sun, Keep Your Power On", "சூரிய ஆற்றலைச் சேமியுங்கள், மின்சாரத்தைத் தொடருங்கள்"], photo2: "images/terrace-structure.webp", name: ["Battery Energy Storage Systems", "பேட்டரி ஆற்றல் சேமிப்பு சிஸ்டம்"], photo: "images/solar-sunset.webp", photoAlt: "Solar panels at sunset", pos: "40% 50%",
+    slug: "battery-energy-storage", tag: ["Store Your Sun, Keep Your Power On", "சூரிய ஆற்றலைச் சேமியுங்கள், மின்சாரத்தைத் தொடருங்கள்"], photo2: "images/night-storm-house.webp", name: ["Battery Energy Storage Systems", "பேட்டரி ஆற்றல் சேமிப்பு சிஸ்டம்"], photo: "images/night-battery-house.webp", photoAlt: "Home running on solar and a wall battery at night (illustration)", pos: "50% 50%",
     title: "Solar Battery Storage & Backup Systems | Jesaron Energy",
     desc: "Battery energy storage for homes and businesses: backup during power cuts, hybrid solar and off-grid systems sized to your load.",
     titleTa: "சோலார் பேட்டரி சேமிப்பு மற்றும் பேக்அப் | ஜெசரோன் எனர்ஜி",
@@ -147,7 +147,7 @@ const PAGES = [
     ]
   },
   {
-    slug: "solar-products", tag: ["Quality Parts, Clearly Listed", "தரமான பாகங்கள், தெளிவான பட்டியல்"], photo2: "images/wind-sunset.webp", name: ["Solar Products", "சோலார் பொருட்கள்"], photo: "images/terrace-structure.webp", photoAlt: "Elevated mounting structure with solar modules on a terrace", pos: "50% 25%",
+    slug: "solar-products", tag: ["Quality Parts, Clearly Listed", "தரமான பாகங்கள், தெளிவான பட்டியல்"], photo2: "images/wind-sunset.webp", name: ["Solar Products", "சோலார் பொருட்கள்"], photo: "images/structure-storm-wide.webp", photoAlt: "Elevated mounting structure with solar modules on a terrace, shown in heavy rain (illustration)", pos: "50% 40%",
     title: "Solar Panels, Inverters & Mounting Structures | Jesaron Energy",
     desc: "Solar modules, inverters, mounting structures, batteries and accessories supplied with installation for homes, businesses and farms.",
     titleTa: "சோலார் பேனல், இன்வெர்ட்டர், ஸ்டாண்ட் | ஜெசரோன் எனர்ஜி",
@@ -203,17 +203,19 @@ function patchHome() {
       "Jesaron Energy designs and installs solar for homes, businesses, industries and farms. We start with your bill and your site, not with a sales pitch.");
   rep("Every home gets a site visit, a system sized for its real usage, and a written quotation that lists every item. After installation we stay in touch for service and questions.",
       "Every project gets a site visit, a system sized for its real usage, and a written quotation that lists every item. After installation we stay in touch for service and questions.");
-  idx = idx.replace(/<figure class="about-photo">[\s\S]*?<\/figure>/, () => `<figure class="about-photo">
-      <img src="images/rooftop-panels.webp" alt="Solar panels installed on a flat rooftop terrace" width="1200" height="1202" loading="lazy" style="object-position:55% 60%">
-      <figcaption>Solar panels on a flat terrace roof</figcaption>
+  idx = idx.replace(/<figure class="about-photo">[\s\S]*?<\/figure>/, () => `<figure class="about-photo"><a class="ap-link" href="/about" aria-label="Read more about Jesaron Energy">
+      <img src="images/structure-family.webp" alt="Elevated rooftop solar structure with a family sit-out underneath (illustration)" width="1083" height="812" loading="lazy" style="object-position:50% 60%">
+      <figcaption>Elevated terrace solar structure (illustration)</figcaption>
+      <span class="ap-go">Read our story <svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a>
     </figure>`);
+  idx = idx.split('<a class="btn" href="#contact">Talk to us</a>\n    </div>\n    <figure class="about-photo">').join('<a class="btn" href="#contact">Talk to us</a> <a class="btn-line ap-more" href="/about">More about us <svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>\n    </div>\n    <figure class="about-photo">');
 
   // menu
   idx = idx.replace(/<nav class="links" id="links">[\s\S]*?<\/nav>/, () => `<nav class="links" id="links">
       <a href="#top">Home</a>
       <a href="#about">About</a>
-      <a href="#solutions">Solutions</a>
-      <a href="#products">Products</a>
+      <div class="dd"><a href="#solutions" class="dd-t" aria-haspopup="true">Services</a><div class="dd-m" role="menu"><a href="/residential-solar" role="menuitem">Residential Solar</a><a href="/commercial-solar" role="menuitem">Commercial Solar</a><a href="/industrial-solar" role="menuitem">Industrial Solar</a><a href="/agricultural-solar" role="menuitem">Agricultural Solar</a><a href="/solar-consultation" role="menuitem">Solar Consultation</a><a href="/battery-energy-storage" role="menuitem">Battery Energy Storage</a><a href="/solar-products" role="menuitem">Solar Products</a><a href="/solutions" class="dd-all" role="menuitem">All services</a></div></div>
+      <div class="dd"><a href="#products" class="dd-t" aria-haspopup="true">Products</a><div class="dd-m" role="menu"><a href="/solar-products" role="menuitem">Solar Modules</a><a href="/solar-products" role="menuitem">Solar Inverters</a><a href="/solar-products" role="menuitem">Mounting Structures</a><a href="/solar-products" role="menuitem">Batteries &amp; Storage</a><a href="/solar-products" role="menuitem">Solar Accessories</a><a href="/solar-products" class="dd-all" role="menuitem">All products</a></div></div>
       <a href="#sizes">Sizes</a>
       <a href="#calc">Savings</a>
       <a href="#subsidy">Subsidy</a>

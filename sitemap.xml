@@ -1,13 +1,13 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://jeasaron-solar.vercel.app/</loc><lastmod>2026-11-04</lastmod></url>
-  <url><loc>https://jeasaron-solar.vercel.app/residential-solar</loc><lastmod>2026-11-04</lastmod></url>
-  <url><loc>https://jeasaron-solar.vercel.app/commercial-solar</loc><lastmod>2026-11-04</lastmod></url>
-  <url><loc>https://jeasaron-solar.vercel.app/industrial-solar</loc><lastmod>2026-11-04</lastmod></url>
-  <url><loc>https://jeasaron-solar.vercel.app/agricultural-solar</loc><lastmod>2026-11-04</lastmod></url>
-  <url><loc>https://jeasaron-solar.vercel.app/solar-consultation</loc><lastmod>2026-11-04</lastmod></url>
-  <url><loc>https://jeasaron-solar.vercel.app/battery-energy-storage</loc><lastmod>2026-11-04</lastmod></url>
-  <url><loc>https://jeasaron-solar.vercel.app/solar-products</loc><lastmod>2026-11-04</lastmod></url>
+  <url><loc>https://jeasaron-solar.vercel.app/</loc><lastmod>2026-11-10</lastmod></url>
+  <url><loc>https://jeasaron-solar.vercel.app/residential-solar</loc><lastmod>2026-11-10</lastmod></url>
+  <url><loc>https://jeasaron-solar.vercel.app/commercial-solar</loc><lastmod>2026-11-10</lastmod></url>
+  <url><loc>https://jeasaron-solar.vercel.app/industrial-solar</loc><lastmod>2026-11-10</lastmod></url>
+  <url><loc>https://jeasaron-solar.vercel.app/agricultural-solar</loc><lastmod>2026-11-10</lastmod></url>
+  <url><loc>https://jeasaron-solar.vercel.app/solar-consultation</loc><lastmod>2026-11-10</lastmod></url>
+  <url><loc>https://jeasaron-solar.vercel.app/battery-energy-storage</loc><lastmod>2026-11-10</lastmod></url>
+  <url><loc>https://jeasaron-solar.vercel.app/solar-products</loc><lastmod>2026-11-10</lastmod></url>
   <url><loc>https://jeasaron-solar.vercel.app/about</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
   <url><loc>https://jeasaron-solar.vercel.app/solutions</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
   <url><loc>https://jeasaron-solar.vercel.app/solar-sizes</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
@@ -15,4 +15,5 @@
   <url><loc>https://jeasaron-solar.vercel.app/subsidy</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
   <url><loc>https://jeasaron-solar.vercel.app/faq</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
   <url><loc>https://jeasaron-solar.vercel.app/contact</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://jeasaron-solar.vercel.app/rooftop-solar-tirunelveli</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
 </urlset>
