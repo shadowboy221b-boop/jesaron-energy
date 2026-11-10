@@ -20,7 +20,7 @@ const SITE = {
   phone: "917904724241",          // WhatsApp / call number with country code, digits only, e.g. "919876543210"
   phone2: "",   // second call number
   email: "",            // e.g. "info@jesaronenergy.com"
-  area: "Tirunelveli, Tamil Nadu"    // service area shown in the contact box
+  area: "Tamil Nadu"    // service area shown in the contact box
 };
 /* =================================================== */
 

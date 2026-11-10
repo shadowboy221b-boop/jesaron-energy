@@ -1756,3 +1756,48 @@ html,body{overflow-x:clip;max-width:100%}
  .nav .dd.open .dd-t::after{transform:rotate(225deg)}
 }
 @media(max-width:900px){.nav .links a.dd-t::after{display:inline-block!important;position:static;margin-left:auto}.nav .links.open{padding-bottom:84px}}
+
+/* lead form now lives in its own section */
+.book{background:linear-gradient(180deg,#f4f7fc,#fff)}
+.book-grid{display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:center}
+.book .leadform{max-width:520px;width:100%;margin-left:auto;box-shadow:0 30px 70px -30px rgba(10,25,60,.4);border:1px solid rgba(20,40,80,.1)}
+@media(max-width:900px){.book-grid{grid-template-columns:1fr;gap:28px}.book .leadform{margin:0 auto}}
+
+/* 500+ rooftops band */
+.roof5{position:relative;overflow:hidden;background:radial-gradient(900px 400px at 15% 0,#173a6b 0,#0a1426 65%,#070d1a 100%);padding:64px 0 56px}
+.roof5-glow{position:absolute;inset:auto -10% -40% -10%;height:70%;background:radial-gradient(40% 60% at 50% 100%,rgba(245,166,35,.3),transparent 70%);animation:qglow2 10s ease-in-out infinite alternate;pointer-events:none}
+.roof5-in{position:relative;display:grid;grid-template-columns:auto 1fr;gap:56px;align-items:center}
+.roof5-num{display:flex;flex-direction:column;align-items:flex-start}
+.roof5-num b{font-size:clamp(76px,12vw,150px);line-height:.95;font-weight:800;letter-spacing:-.04em;background:linear-gradient(135deg,#fff 10%,#ffd27a 55%,#f5a623);-webkit-background-clip:text;background-clip:text;color:transparent;font-variant-numeric:tabular-nums;min-width:3.4ch}
+.roof5-num span{font-size:13px;font-weight:800;letter-spacing:.18em;text-transform:uppercase;color:#ffd27a;margin-top:8px}
+.roof5-copy h2{color:#fff;font-size:clamp(22px,2.6vw,34px);line-height:1.25;margin:0 0 10px;max-width:640px}
+.roof5-copy p{color:rgba(255,255,255,.78);margin:0 0 20px;font-size:1.05rem}
+.roof5-grid{position:relative;display:grid;grid-template-columns:repeat(25,1fr);gap:8px;margin-top:38px}
+.roof5-grid i{display:block;aspect-ratio:1;color:rgba(255,255,255,.22);transition:color .4s,transform .4s,filter .4s}
+.roof5-grid svg{width:100%;height:100%;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+.roof5-grid.in i{animation:roofOn .6s calc(var(--n)*.07s + .2s) both,roofTwinkle 4s calc(var(--n)*.23s + 2.2s) ease-in-out infinite}
+@keyframes roofOn{from{color:rgba(255,255,255,.22);transform:scale(.7)}to{color:#ffc94d;transform:scale(1);filter:drop-shadow(0 0 6px rgba(255,190,70,.8))}}
+@keyframes roofTwinkle{0%,100%{color:#ffc94d}50%{color:#fff3cf}}
+@media(max-width:900px){.roof5-in{grid-template-columns:1fr;gap:18px}.roof5-grid{grid-template-columns:repeat(10,1fr)}}
+html.noanim .roof5-grid.in i,html.noanim .roof5-glow{animation:none;color:#ffc94d}
+
+/* hero: 500+ counter */
+.h500{display:flex;flex-direction:column;align-items:flex-start;margin-bottom:6px}
+.h500 b{font-size:clamp(84px,13vw,170px);line-height:.92;font-weight:800;letter-spacing:-.04em;background:linear-gradient(135deg,#fff 10%,#ffd27a 55%,#f5a623);-webkit-background-clip:text;background-clip:text;color:transparent;font-variant-numeric:tabular-nums;min-width:3.4ch;filter:drop-shadow(0 6px 24px rgba(0,0,0,.35))}
+.h500 span{font-size:13px;font-weight:800;letter-spacing:.2em;text-transform:uppercase;color:#ffd27a;margin-top:6px}
+.hero.v2 h1.h1-sm{font-size:clamp(24px,3vw,42px);line-height:1.22;max-width:700px;margin:14px 0 10px}
+.hero.v2 h1.h1-sm .ln,.hero.v2 h1.h1-sm span{display:inline}
+.h500-grid{margin-top:30px;max-width:640px;grid-template-columns:repeat(25,1fr);gap:6px}
+.h500-grid i{animation:roofOn .6s calc(var(--n)*.07s + 1s) both,roofTwinkle 4s calc(var(--n)*.23s + 3s) ease-in-out infinite}
+@media(max-width:900px){.h500-grid{grid-template-columns:repeat(13,1fr)}}
+html.noanim .h500-grid i{animation:none;color:#ffc94d}
+
+.cp-quote{font-family:"Gilda Display","Noto Sans Tamil",Georgia,serif;font-size:clamp(19px,2.2vw,27px);line-height:1.5;max-width:900px;margin:6px 0 0;padding-left:22px;border-left:3px solid var(--gold,#f5a623);color:var(--ink)}
+.cp-quote-sm{font-size:clamp(17px,1.9vw,22px);margin-top:26px}
+
+/* energy-flow card now sits in the hero, right side */
+.hero-ef{width:100%;max-width:520px;margin-left:auto;position:relative;z-index:2}
+.hero-ef .sundial{margin:0;box-shadow:0 40px 90px -30px rgba(0,0,0,.7)}
+#live .lv-grid{grid-template-columns:1fr}
+#live .lv-grid>div:first-child{max-width:760px}
+@media(max-width:900px){.hero-ef{margin:10px auto 0;max-width:none}}

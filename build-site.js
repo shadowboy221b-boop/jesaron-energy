@@ -28,8 +28,8 @@ const C = {
 const PAGES = [
   {
     slug: "residential-solar", tag: ["Rooftop Energy Designed Around Your Home", "உங்கள் வீட்டிற்கு ஏற்ப வடிவமைக்கப்பட்ட ரூஃப்டாப் ஆற்றல்"], photo2: "images/smart-home-flow.webp", name: ["Residential Solar", "வீட்டு சோலார்"], photo: "images/structure-evening.webp", photoAlt: "Elevated rooftop solar structure with a family sit-out underneath (illustration)", pos: "50% 55%",
-    title: "Residential Solar Installation in Tirunelveli | Jesaron Energy",
-    desc: "Rooftop solar for homes in Tirunelveli and nearby. On-grid, hybrid and off-grid systems, free site visit, net metering and PM Surya Ghar subsidy support.",
+    title: "Residential Solar Installation in Tamil Nadu | Jesaron Energy",
+    desc: "Rooftop solar for homes across Tamil Nadu. On-grid, hybrid and off-grid systems, free site visit, net metering and PM Surya Ghar subsidy support.",
     titleTa: "வீட்டு சோலார் நிறுவல் | ஜெசரோன் எனர்ஜி",
     h1: ["Rooftop solar for your home", "உங்கள் வீட்டிற்கான ரூஃப்டாப் சோலார்"],
     lead: ["Cut your monthly EB bill with a rooftop solar system sized for your family's real usage. We handle the site visit, design, installation, net metering and subsidy paperwork.", "உங்கள் குடும்பத்தின் உண்மையான பயன்பாட்டிற்கு ஏற்ற ரூஃப்டாப் சோலார் மூலம் மாத EB பில்லைக் குறையுங்கள். தள ஆய்வு, வடிவமைப்பு, நிறுவல், நெட் மீட்டரிங், மானிய ஆவணங்கள் அனைத்தையும் நாங்கள் பார்த்துக்கொள்கிறோம்."],
@@ -48,8 +48,8 @@ const PAGES = [
   },
   {
     slug: "commercial-solar", tag: ["Scalable Rooftop Energy for Business Efficiency", "வணிகத் திறனுக்கான விரிவாக்கக்கூடிய ரூஃப்டாப் ஆற்றல்"], photo2: "images/terrace-structure.webp", name: ["Commercial Solar", "வணிக சோலார்"], photo: "images/rooftop-industrial.webp", photoAlt: "Workers installing solar panels on a large factory roof", pos: "50% 50%",
-    title: "Commercial Solar Installation in Tirunelveli | Jesaron Energy",
-    desc: "Solar power for shops, offices, schools, hospitals and hotels in Tirunelveli. Lower your daytime electricity cost with a rooftop system designed around your load.",
+    title: "Commercial Solar Installation in Tamil Nadu | Jesaron Energy",
+    desc: "Solar power for shops, offices, schools, hospitals and hotels in Tamil Nadu. Lower your daytime electricity cost with a rooftop system designed around your load.",
     titleTa: "வணிக சோலார் நிறுவல் | ஜெசரோன் எனர்ஜி",
     h1: ["Commercial solar that lowers your running cost", "இயக்கச் செலவைக் குறைக்கும் வணிக சோலார்"],
     lead: ["Businesses use most of their power in the daytime, exactly when solar produces. We study your load and roof, design the system and install it with minimal disruption.", "வணிகங்கள் பெரும்பாலான மின்சாரத்தை பகலில் பயன்படுத்துகின்றன; சோலார் உற்பத்தி செய்வதும் அப்போதுதான். உங்கள் மின் தேவையையும் மேற்கூரையையும் ஆய்வு செய்து, குறைந்த இடையூறுடன் நிறுவுகிறோம்."],
@@ -68,8 +68,8 @@ const PAGES = [
   },
   {
     slug: "industrial-solar", tag: ["Large-Scale Solar Built Around Your Plant Load", "உங்கள் ஆலை தேவைக்கேற்ப அமையும் பெரிய சோலார்"], photo2: "images/rooftop-home.webp", name: ["Industrial Solar", "தொழிற்சாலை சோலார்"], photo: "images/industrial-campus.webp", photoAlt: "Industrial building with rooftop and ground-mount solar (illustration)", pos: "50% 55%",
-    title: "Industrial Rooftop Solar in Tirunelveli | Jesaron Energy",
-    desc: "Large rooftop and ground-mount solar for factories, warehouses and cold storage near Tirunelveli. Reduce power cost with a system designed around your plant load.",
+    title: "Industrial Rooftop Solar in Tamil Nadu | Jesaron Energy",
+    desc: "Large rooftop and ground-mount solar for factories, warehouses and cold storage across Tamil Nadu. Reduce power cost with a system designed around your plant load.",
     titleTa: "தொழிற்சாலை சோலார் | ஜெசரோன் எனர்ஜி",
     h1: ["Industrial solar for factories and warehouses", "தொழிற்சாலை மற்றும் கிடங்குகளுக்கான சோலார்"],
     lead: ["Large roofs and steady daytime loads make industry a strong fit for solar. We design for your connected load, working schedule and safety needs.", "பெரிய மேற்கூரைகளும் நிலையான பகல் நேர மின் தேவையும் தொழிற்சாலைக்கு சோலாரை பொருத்தமாக்குகின்றன. உங்கள் இணைப்பு தேவை, வேலை நேரம், பாதுகாப்பு தேவைகளுக்கு ஏற்ப வடிவமைக்கிறோம்."],
@@ -89,7 +89,7 @@ const PAGES = [
   {
     slug: "agricultural-solar", tag: ["Daylight Power for Fields and Borewells", "வயல்கள் மற்றும் ஆழ்துளை கிணறுகளுக்கான பகல் ஒளி மின்சாரம்"], photo2: "images/wind-sunset.webp", name: ["Agricultural Solar", "விவசாய சோலார்"], photo: "images/solar-wind-hills.png", photoAlt: "Solar panels in green hills", pos: "50% 60%",
     title: "Agricultural Solar & Solar Pumps | Jesaron Energy",
-    desc: "Solar power for farms around Tirunelveli: solar water pumping, farm power and cold rooms. Cut diesel and EB cost with a system built for your borewell and fields.",
+    desc: "Solar power for farms across Tamil Nadu: solar water pumping, farm power and cold rooms. Cut diesel and EB cost with a system built for your borewell and fields.",
     titleTa: "விவசாய சோலார் மற்றும் சோலார் பம்ப் | ஜெசரோன் எனர்ஜி",
     h1: ["Solar power for farms and borewells", "பண்ணைகள் மற்றும் ஆழ்துளை கிணறுகளுக்கான சோலார்"],
     lead: ["Pumping water is a big power cost for farmers. Solar pumps and farm power systems run on daylight, when you need the water most.", "நீர் இறைப்பது விவசாயிகளுக்கு பெரிய மின் செலவு. சோலார் பம்ப் மற்றும் பண்ணை மின் சிஸ்டம்கள் பகல் வெளிச்சத்தில் இயங்கும்; தண்ணீர் அதிகம் தேவைப்படும் நேரமும் அதுவே."],
@@ -187,13 +187,13 @@ const grab = (a, b) => { const i = idx.indexOf(a); const j = idx.indexOf(b, i) +
 /* ---------------- patch the homepage once ---------------- */
 function patchHome() {
   const rep = (from, to) => { if (!idx.includes(from)) { console.warn("home: text not found:", from.slice(0, 50)); return; } idx = idx.replace(from, () => to); };
-  const SEO_TITLE = "Solar Panel Installation in Tirunelveli | Jesaron Energy";
-  const SEO_DESC = "Jesaron Energy designs and installs rooftop solar for homes, businesses, industries and farms in Tirunelveli. Free site visit, written quote, subsidy support.";
+  const SEO_TITLE = "Solar Panel Installation in Tamil Nadu | Jesaron Energy";
+  const SEO_DESC = "Jesaron Energy designs and installs rooftop solar for homes, businesses, industries and farms in Tamil Nadu. Free site visit, written quote, subsidy support.";
   idx = idx.replace(/<title>[\s\S]*?<\/title>/, () => `<title>${SEO_TITLE}</title>`);
   idx = idx.replace(/<meta name="description" content="[^"]*">/, () => `<meta name="description" content="${SEO_DESC}">`);
   idx = idx.replace(/<meta property="og:title" content="[^"]*">/, () => `<meta property="og:title" content="${SEO_TITLE}">`);
   idx = idx.replace(/<meta property="og:description" content="[^"]*">/, () => `<meta property="og:description" content="${SEO_DESC}">`);
-  if (!/<html[^>]*data-title-ta/.test(idx)) idx = idx.replace('<html lang="en">', '<html lang="en" data-title-ta="திருநெல்வேலியில் சோலார் பேனல் நிறுவல் | ஜெசரோன் எனர்ஜி">');
+  if (!/<html[^>]*data-title-ta/.test(idx)) idx = idx.replace('<html lang="en">', '<html lang="en" data-title-ta="தமிழ்நாட்டில் சோலார் பேனல் நிறுவல் | ஜெசரோன் எனர்ஜி">');
   if (!idx.includes('rel="canonical"')) idx = idx.replace("<link rel=\"icon\"", () => `<link rel="canonical" href="${BASE}/">\n<link rel="icon"`);
 
   // hero + about wording now covers every segment
@@ -301,7 +301,7 @@ idx = idx.replace('<li><a href="#popular">', '<li><a href="#sizes">');
 const org = {
   "@context": "https://schema.org", "@type": "LocalBusiness", name: "Jesaron Energy", slogan: "Your Power Our Promise", url: BASE + "/", telephone: PHONE,
   description: "Solar for homes, businesses, industries and farms: design, supply, installation, net metering and subsidy support.",
-  areaServed: "Tirunelveli, Tamil Nadu, India", address: ADDRESS, image: BASE + "/logo.png",
+  areaServed: "Tamil Nadu, India", address: ADDRESS, image: BASE + "/logo.png",
   hasOfferCatalog: { "@type": "OfferCatalog", name: "Solar services", itemListElement: PAGES.map(p => ({ "@type": "Offer", itemOffered: { "@type": "Service", name: p.name[0], url: BASE + "/" + p.slug } })) }
 };
 idx = idx.replace(/<link rel="(canonical|alternate)"[^>]*>\n?/g, "");
@@ -323,7 +323,7 @@ PAGES.forEach(p => {
   TA[p.name[0]] = p.name[1];
   const other = PAGES.filter(x => x.slug !== p.slug);
   const ld = [
-    { "@context": "https://schema.org", "@type": "Service", name: p.name[0], description: p.desc, areaServed: "Tirunelveli, Tamil Nadu, India", url, provider: { "@type": "LocalBusiness", name: "Jesaron Energy", telephone: PHONE, url: BASE + "/", address: ADDRESS } },
+    { "@context": "https://schema.org", "@type": "Service", name: p.name[0], description: p.desc, areaServed: "Tamil Nadu, India", url, provider: { "@type": "LocalBusiness", name: "Jesaron Energy", telephone: PHONE, url: BASE + "/", address: ADDRESS } },
     { "@context": "https://schema.org", "@type": "FAQPage", mainEntity: p.faqs.map(([q, a]) => ({ "@type": "Question", name: q[0], acceptedAnswer: { "@type": "Answer", text: a[0] } })) },
     { "@context": "https://schema.org", "@type": "BreadcrumbList", itemListElement: [{ "@type": "ListItem", position: 1, name: "Home", item: BASE + "/" }, { "@type": "ListItem", position: 2, name: p.name[0], item: url }] }
   ];
@@ -494,7 +494,7 @@ Object.assign(TA, {
   "Book your free site visit": "உங்கள் இலவச தள ஆய்வை பதிவு செய்யுங்கள்",
   "Address": "முகவரி", "Call us": "அழைக்க",
   "4/783-H, Suresh Complex, VOC Nagar, Suthamalli Vilakku, Tirunelveli - 627604": "4/783-H, சுரேஷ் காம்ப்ளக்ஸ், வி.ஓ.சி நகர், சுத்தமல்லி விலக்கு, திருநெல்வேலி - 627604",
-  "Tirunelveli, Tamil Nadu": "திருநெல்வேலி, தமிழ்நாடு"
+  "Tamil Nadu": "தமிழ்நாடு"
 });
 let j = fs.readFileSync("i18n.js", "utf8");
 j = j.replace('document.title = tamil ? TA_TITLE : EN_TITLE;', 'document.title = tamil ? (document.documentElement.dataset.titleTa || TA_TITLE) : EN_TITLE;');
