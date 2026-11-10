@@ -1722,3 +1722,15 @@ html.noanim .quote img.kb,html.noanim .quote::after{animation:none!important}
 @media(max-width:520px){.trail-list{grid-template-columns:1fr 1fr;gap:22px 8px}.trail-list .ic{width:56px;height:56px}.trail-list p{font-size:.78rem}.trail-list h4{font-size:.92rem}}
 html.noanim .card .ico,html.noanim .btn::after,html.noanim .about-photo img,html.noanim .wa::before{animation:none!important}
 @media(prefers-reduced-motion:reduce){.rv-l,.rv-r,.rv-z{transform:none}}
+/* phone: never allow sideways scrolling */
+html,body{overflow-x:clip;max-width:100%}
+.hero,.marquee,.strip,.quote,section{overflow-x:clip}
+.hero-bg,.sunglow,.photos{max-width:100%}
+@media(max-width:600px){
+ .themer{transform:translateY(-50%) scale(.7);transform-origin:left center;opacity:.85;left:6px}
+ .about-photo .ap-link figcaption{font-size:10.5px;padding:5px 10px;max-width:68%;top:10px;left:10px}
+ .ap-go{font-size:11px;padding:7px 12px;right:10px;bottom:10px}
+ .vid-grid,.cine-grid{gap:18px}
+ .cine-item img{width:92px}
+ .hshk{padding:14px 14px 10px}
+}
