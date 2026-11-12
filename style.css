@@ -2168,3 +2168,18 @@ html[lang=ta] .mc-body b{font-family:"Noto Sans Tamil",sans-serif;font-weight:70
 @media (max-width:520px){.mc-grid[data-n]{grid-template-columns:1fr}}
 
 .mc-img img.ct{background:transparent}
+
+/* medium-size hero photo: photo sits on the right at a sharper scale and fades into the navy, instead of one huge crop */
+.phero2.side-hero{background:linear-gradient(110deg,var(--d1) 0%,var(--d2) 100%)}
+.phero2 .phero-bg.side{left:auto;right:0;width:60%;-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 38%);mask-image:linear-gradient(90deg,transparent 0,#000 38%)}
+.phero2.side-hero .phero-shade{background:linear-gradient(90deg,rgba(var(--dk-rgb),.55) 0%,rgba(var(--dk-rgb),.15) 55%,transparent 100%),linear-gradient(0deg,rgba(var(--dk-rgb),.4),transparent 50%)}
+@media (max-width:700px){.phero2 .phero-bg.side{width:100%;-webkit-mask-image:none;mask-image:none}.phero2.side-hero .phero-shade{background:linear-gradient(180deg,rgba(var(--dk-rgb),.55),rgba(var(--dk-rgb),.85))}}
+
+/* inner-page hero: more compact */
+.phero2{min-height:240px}
+.phero2 .phero-in{padding-top:70px;padding-bottom:24px}
+.phero2 h1{font-size:clamp(26px,2.8vw,38px);margin-bottom:12px}
+html[lang=ta] .phero2 h1{font-size:clamp(22px,2.4vw,32px)}
+.phero2 .kick{font-size:12px;margin-bottom:6px}
+.phero2 .crumbs{padding-top:9px;font-size:12px}
+@media (max-width:700px){.phero2{min-height:210px}.phero2 .phero-in{padding-top:56px;padding-bottom:18px}}

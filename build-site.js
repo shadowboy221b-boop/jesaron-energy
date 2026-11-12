@@ -128,7 +128,7 @@ const PAGES = [
     ]
   },
   {
-    slug: "battery-energy-storage", thumb: "images/battery-thumb.webp", thumbBg: "#ffffff", tag: ["Store Your Sun, Keep Your Power On", "சூரிய ஆற்றலைச் சேமியுங்கள், மின்சாரத்தைத் தொடருங்கள்"], photo2: "images/smart-home-flow.webp", noc2: true, name: ["Battery Energy Storage Systems", "பேட்டரி ஆற்றல் சேமிப்பு சிஸ்டம்"], photo: "images/night-battery-house.webp", hero: "images/promise-home.webp", photo3: "images/smart-home-flow.webp", photoAlt: "Home running on solar and a wall battery at night (illustration)", pos: "50% 50%",
+    slug: "battery-energy-storage", thumb: "images/battery-thumb.webp", thumbBg: "#ffffff", tag: ["Store Your Sun, Keep Your Power On", "சூரிய ஆற்றலைச் சேமியுங்கள், மின்சாரத்தைத் தொடருங்கள்"], name: ["Battery Energy Storage Systems", "பேட்டரி ஆற்றல் சேமிப்பு சிஸ்டம்"], photo: "images/night-battery-house.webp", photo2: "images/bess-site.webp", hero: "images/promise-home.webp", photo3: "images/smart-home-flow.webp", photoAlt: "Home running on solar and a wall battery at night (illustration)", pos: "50% 50%",
     title: "Solar Battery Storage & Backup Systems | Jesaron Energy",
     desc: "Battery energy storage for homes and businesses: backup during power cuts, hybrid solar and off-grid systems sized to your load.",
     titleTa: "சோலார் பேட்டரி சேமிப்பு மற்றும் பேக்அப் | ஜெசரோன் எனர்ஜி",
@@ -240,7 +240,7 @@ const PRODUCT_PAGES = [
     ]
   },
   {
-    kind: "product", slug: "solar-accessories", thumb: "images/accessories-kit.webp", thumbBg: "#ffffff", tag: ["The Small Parts That Keep It Safe", "பாதுகாப்பைத் தரும் சிறிய பாகங்கள்"], photo: "images/accessories-kit.webp", hero: "images/rooftop-panels.webp", photo3: "images/accessories-range.webp", contain: true, photoAlt: "Solar accessories: DC cable, MC4 connectors, AJB and ACDB protection boxes, lugs and fittings", pos: "50% 55%", photo2: "images/why-process-new.webp",
+    kind: "product", slug: "solar-accessories", heroSide: true, thumb: "images/accessories-kit.webp", thumbBg: "#ffffff", tag: ["The Small Parts That Keep It Safe", "பாதுகாப்பைத் தரும் சிறிய பாகங்கள்"], photo: "images/accessories-kit.webp", hero: "images/promise-home.webp", heroPos: "50% 86%", photo3: "images/accessories-range.webp", contain: true, photoAlt: "Solar accessories: DC cable, MC4 connectors, AJB and ACDB protection boxes, lugs and fittings", pos: "50% 55%", photo2: "images/why-process-new.webp",
     name: ["Solar Accessories", "சோலார் துணைப்பொருட்கள்"],
     title: "Solar Cables, Protection and Earthing Accessories | Jesaron Energy",
     desc: "Solar cables, connectors, DC and AC protection boxes, earthing kits and monitoring devices supplied with every Jesaron Energy installation.",
@@ -613,8 +613,8 @@ ${ld.map(o => `<script type="application/ld+json">${JSON.stringify(o)}</script>`
 ${header}
 
 <main>
-<section class="phero2">
-  <img class="phero-bg" src="/${p.hero || p.photo}" alt="${esc(p.photoAlt)}" style="object-position:${p.pos}" fetchpriority="high">
+<section class="phero2${p.heroSide ? " side-hero" : ""}">
+  <img class="phero-bg${p.heroSide ? " side" : ""}" src="/${p.hero || p.photo}" alt="${esc(p.photoAlt)}" style="object-position:${p.heroPos || p.pos}" fetchpriority="high">
   <div class="phero-shade"></div>
   <div class="wrap phero-in">
     <span class="kick">Your Power Our Promise</span>
