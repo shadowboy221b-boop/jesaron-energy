@@ -2044,3 +2044,11 @@ html.noanim .adv2-us .adv-tab-ic,html.noanim .adv2-av svg{animation:none}
 /* hero energy card: remove the dark wrapper so the glass is really see-through */
 .lv-card.hero-ef{background:transparent!important;padding:0!important;box-shadow:none!important;border-radius:26px}
 .lv-card.hero-ef .sundial{border-radius:26px;background:linear-gradient(180deg,rgba(var(--dk-rgb),.22),rgba(var(--dk-rgb),.38))!important;border:1px solid rgba(var(--gold-l-rgb),.55)!important;box-shadow:0 30px 70px -34px rgba(0,0,0,.6)!important}
+
+/* hero card narrower; subsidy columns equal height */
+.hero-ef{max-width:430px}
+.hero-ef .sd-stats b{font-size:20px}
+.sub{align-items:stretch}
+.sub>.docs{display:flex;flex-direction:column;justify-content:center;height:100%}
+@media(max-width:900px){.hero-ef{max-width:none}.sub>.docs{height:auto}}
+.sub>.docs li{font-size:15px;padding:13px 0 13px 26px}.sub>.docs li::before{top:19px}.sub>.docs h3{font-size:24px;margin-bottom:10px}
