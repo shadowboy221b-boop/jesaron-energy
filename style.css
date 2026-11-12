@@ -1895,3 +1895,14 @@ html.noanim .mod-shine{animation:none}
 .psg-faq-home .faq,.cp-faq{max-width:820px}
 .psg-faq-home p{margin-top:18px}
 @media(max-width:520px){.psg-amt{grid-template-columns:1fr}}
+
+/* legal pages + footer links */
+.foot-legal{display:flex;gap:18px;flex-wrap:wrap}
+.foot-legal a{color:rgba(255,255,255,.75);font-size:13px;text-decoration:none}
+.foot-legal a:hover{color:#ffd27a;text-decoration:underline}
+.foot-in{flex-wrap:wrap;gap:12px 24px}
+.legal-wrap{max-width:820px}
+.legal-date{font-size:13px;font-weight:700;color:var(--gold-d);margin:0 0 22px}
+.legal h2{display:flex;align-items:center;gap:12px;font-size:1.2rem;margin:30px 0 10px}
+.legal h2 span{flex:none;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;font-size:13px;font-weight:800;background:#0f2342;color:#ffc94d}
+.legal p{color:var(--muted);line-height:1.75;margin:0}
