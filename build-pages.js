@@ -84,7 +84,7 @@ ${FONTS}
 <meta name="twitter:card" content="summary_large_image">
 ${ld.map(o => `<script type="application/ld+json">${JSON.stringify(o)}</script>`).join("\n")}
 </head>
-<body class="inner">
+<body class="inner pg-${p.slug}">
 ${header}
 
 <main>

@@ -171,6 +171,97 @@ const PAGES = [
 ];
 
 
+/* ---------------- product pages (one page per product in the Products menu; Batteries uses /battery-energy-storage) ---------------- */
+const PRODUCT_PAGES = [
+  {
+    kind: "product", slug: "solar-modules", tag: ["Panels Sized to Your Roof", "உங்கள் மேற்கூரைக்கு ஏற்ற பேனல்கள்"], photo: "images/rooftop-panels.webp", photoAlt: "Solar panels installed on a rooftop", pos: "50% 50%", photo2: "images/residential-home.webp",
+    name: ["Solar Modules", "சோலார் மாட்யூல்கள்"],
+    title: "Solar Modules and Panels for Homes and Businesses | Jesaron Energy",
+    desc: "Mono-crystalline, TOPCon and bifacial solar modules supplied and installed by Jesaron Energy across Tamil Nadu. Brand, model and warranty listed in your quotation.",
+    titleTa: "சோலார் மாட்யூல்கள் மற்றும் பேனல்கள் | ஜெசரோன் எனர்ஜி",
+    h1: ["Solar modules chosen for your roof", "உங்கள் மேற்கூரைக்காக தேர்ந்தெடுத்த சோலார் மாட்யூல்கள்"],
+    lead: ["The solar module is the part that turns sunlight into power. We help you pick the right type and wattage for your roof space and your bill, and we write the brand, model and warranty in your quotation.", "சோலார் மாட்யூல் தான் சூரிய ஒளியை மின்சாரமாக மாற்றுகிறது. உங்கள் மேற்கூரை இடம் மற்றும் பில்லுக்கு ஏற்ற வகை, வாட்டேஜைத் தேர்வு செய்ய உதவுவோம்; பிராண்ட், மாடல், வாரண்டியை விலைப்பட்டியலில் எழுதித் தருவோம்."],
+    feats: [
+      [["Mono-crystalline panels", "மோனோ-கிரிஸ்டலைன் பேனல்கள்"], ["High-efficiency cells that make more power from the same roof space.", "ஒரே மேற்கூரை இடத்தில் அதிக மின்சாரம் தரும் உயர்-திறன் செல்கள்."]],
+      [["TOPCon and half-cut cells", "TOPCon மற்றும் ஹாஃப்-கட் செல்கள்"], ["Newer cell design that handles heat and partial shade better.", "வெப்பத்தையும் பகுதி நிழலையும் சிறப்பாக சமாளிக்கும் புதிய செல் வடிவமைப்பு."]],
+      [["Bifacial options", "பைஃபேசியல் தேர்வுகள்"], ["Panels that also catch light reflected from below, useful on open terraces and ground-mount sites.", "கீழிருந்து வரும் பிரதிபலிப்பு ஒளியையும் பயன்படுத்தும் பேனல்கள்; திறந்த மாடி மற்றும் தரை அமைப்புகளுக்கு ஏற்றது."]],
+      [["Right wattage for your roof", "உங்கள் மேற்கூரைக்கு ஏற்ற வாட்டேஜ்"], ["We match panel size and count to your shadow-free space, so no roof area is wasted.", "நிழல் இல்லாத இடத்துக்கு ஏற்ப பேனல் அளவையும் எண்ணிக்கையையும் பொருத்துவோம்."]]
+    ],
+    suitsTitle: ["What we check before choosing", "தேர்வு செய்வதற்கு முன் நாங்கள் பார்ப்பது"],
+    suits: [["Shadow-free roof area and direction", "நிழல் இல்லாத மேற்கூரை இடம் மற்றும் திசை"], ["Your monthly units and sanctioned load", "உங்கள் மாத யூனிட்கள் மற்றும் அனுமதிக்கப்பட்ட மின் தேவை"], ["Warranty terms written in your quotation", "விலைப்பட்டியலில் எழுதப்பட்ட வாரண்டி நிபந்தனைகள்"], ["Subsidy rules, where you apply for one", "மானியத்துக்கு விண்ணப்பித்தால் அதன் விதிமுறைகள்"]],
+    faqs: [
+      [["How long do solar panels last?", "சோலார் பேனல்கள் எத்தனை ஆண்டுகள் நீடிக்கும்?"], ["Good panels keep producing for 25 years or more, with slow, small drops in output each year. The performance warranty on your quotation tells you the exact terms.", "நல்ல பேனல்கள் 25 ஆண்டுகள் அல்லது அதற்கு மேல் மின்சாரம் தரும்; ஆண்டுதோறும் உற்பத்தி மெதுவாக சிறிதளவு குறையும். சரியான நிபந்தனைகள் உங்கள் விலைப்பட்டியலில் இருக்கும்."]],
+      [["Do I need special panels for the PM Surya Ghar subsidy?", "PM சூர்யா கர் மானியத்துக்கு சிறப்பு பேனல்கள் தேவையா?"], ["The scheme has its own rules on the type of module. We check this before we quote, so your system qualifies if you want the subsidy.", "இந்த திட்டத்தில் மாட்யூல் வகைக்கு தனி விதிமுறைகள் உள்ளன. மானியம் வேண்டுமெனில் தகுதி பெறும்படி, விலைப்பட்டியலுக்கு முன்பே அதைச் சரிபார்ப்போம்."]],
+      [["Does cleaning matter?", "பேனலை சுத்தம் செய்வது முக்கியமா?"], ["Dust and bird droppings cut output. Clean the panels with water now and then, early in the morning or in the evening when they are cool.", "தூசி, பறவை எச்சம் உற்பத்தியைக் குறைக்கும். காலை அல்லது மாலை பேனல்கள் குளிர்ந்திருக்கும்போது அவ்வப்போது தண்ணீரால் சுத்தம் செய்யுங்கள்."]]
+    ]
+  },
+  {
+    kind: "product", slug: "solar-inverters", tag: ["The Brain of Your System", "உங்கள் சிஸ்டத்தின் மூளை"], photo: "images/smart-home-flow.webp", photoAlt: "Home powered by solar with an inverter and monitoring (illustration)", pos: "50% 50%", photo2: "images/solar-inverter-kit.webp",
+    name: ["Solar Inverters", "சோலார் இன்வெர்ட்டர்கள்"],
+    title: "Solar Inverters: On-Grid, Hybrid and Off-Grid | Jesaron Energy",
+    desc: "On-grid, hybrid and off-grid solar inverters with generation monitoring, supplied and installed by Jesaron Energy across Tamil Nadu.",
+    titleTa: "சோலார் இன்வெர்ட்டர்கள்: ஆன்-கிரிட், ஹைப்ரிட், ஆஃப்-கிரிட் | ஜெசரோன் எனர்ஜி",
+    h1: ["The right inverter for your system", "உங்கள் சிஸ்டத்துக்கு ஏற்ற இன்வெர்ட்டர்"],
+    lead: ["Panels make DC power. The inverter turns it into the AC power your home uses and shows what you generate. We pick the type that fits how you use power, and list the brand, model and warranty in writing.", "பேனல்கள் DC மின்சாரம் தரும்; இன்வெர்ட்டர் அதை வீட்டில் பயன்படும் AC மின்சாரமாக மாற்றி, உற்பத்தியைக் காட்டும். நீங்கள் மின்சாரம் பயன்படுத்தும் விதத்துக்கு ஏற்ற வகையைத் தேர்ந்து, பிராண்ட், மாடல், வாரண்டியை எழுத்தில் தருவோம்."],
+    feats: [
+      [["On-grid inverters", "ஆன்-கிரிட் இன்வெர்ட்டர்கள்"], ["Run your home from solar in the daytime and send extra units to the grid through net metering.", "பகலில் வீட்டை சோலாரில் இயக்கி, மிச்ச யூனிட்களை நெட் மீட்டரிங் மூலம் கிரிட்டுக்கு அனுப்பும்."]],
+      [["Hybrid inverters", "ஹைப்ரிட் இன்வெர்ட்டர்கள்"], ["Work with a battery so important loads keep running when the grid goes off.", "பேட்டரியுடன் இணைந்து, மின்தடையின்போதும் முக்கிய சாதனங்களை இயக்கும்."]],
+      [["Off-grid inverters", "ஆஃப்-கிரிட் இன்வெர்ட்டர்கள்"], ["Stand-alone systems with batteries for farms and places without a reliable grid.", "நம்பகமான மின் இணைப்பு இல்லாத வயல், இடங்களுக்கு பேட்டரியுடன் தனித்து இயங்கும் சிஸ்டம்."]],
+      [["Phone monitoring", "போன் கண்காணிப்பு"], ["Check daily and monthly generation from your phone. App features depend on the inverter brand.", "தினசரி, மாத உற்பத்தியை போனில் பாருங்கள். ஆப் வசதிகள் இன்வெர்ட்டர் பிராண்டைப் பொறுத்தது."]]
+    ],
+    suitsTitle: ["How we choose", "நாங்கள் எப்படி தேர்வு செய்கிறோம்"],
+    suits: [["Size matched to your solar array and load", "உங்கள் சோலார் அமைப்பு மற்றும் மின் தேவைக்கு ஏற்ற அளவு"], ["On-grid, hybrid or off-grid, based on your power cuts and goals", "மின்தடை மற்றும் தேவைக்கு ஏற்ப ஆன்-கிரிட், ஹைப்ரிட் அல்லது ஆஃப்-கிரிட்"], ["Safe AC and DC protection and earthing", "பாதுகாப்பான AC, DC பாதுகாப்பு மற்றும் எர்த்திங்"], ["Warranty and service terms written down", "வாரண்டி மற்றும் சேவை நிபந்தனைகள் எழுத்தில்"]],
+    faqs: [
+      [["Will my solar work during a power cut?", "மின்தடையின்போது சோலார் வேலை செய்யுமா?"], ["A normal on-grid inverter switches off during a power cut, for the safety of line workers. To keep power on, you need a hybrid inverter with a battery.", "சாதாரண ஆன்-கிரிட் இன்வெர்ட்டர் மின்தடையின்போது, லைன் ஊழியர்களின் பாதுகாப்புக்காக, நின்றுவிடும். மின்சாரம் தொடர, பேட்டரியுடன் கூடிய ஹைப்ரிட் இன்வெர்ட்டர் தேவை."]],
+      [["Which inverter type should I take?", "எந்த வகை இன்வெர்ட்டர் எடுக்க வேண்டும்?"], ["If power cuts are rare, on-grid gives the best saving for the cost. If you need backup, take hybrid. We explain the difference at the site visit.", "மின்தடை அரிது என்றால் செலவுக்கு ஏற்ற சிறந்த சேமிப்பு ஆன்-கிரிட். பேக்அப் தேவை என்றால் ஹைப்ரிட். தள ஆய்வில் வேறுபாட்டை விளக்குவோம்."]],
+      [["How long does an inverter last?", "இன்வெர்ட்டர் எத்தனை ஆண்டுகள் நீடிக்கும்?"], ["An inverter usually has a shorter life than panels, so the warranty matters. We write the warranty years in your quotation.", "இன்வெர்ட்டரின் ஆயுள் பொதுவாக பேனல்களை விட குறைவு; அதனால் வாரண்டி முக்கியம். வாரண்டி ஆண்டுகளை விலைப்பட்டியலில் எழுதுவோம்."]]
+    ]
+  },
+  {
+    kind: "product", slug: "mounting-structures", tag: ["Built to Stand the Weather", "வானிலையைத் தாங்கும்படி கட்டப்பட்டது"], photo: "images/structure-storm-wide.webp", photoAlt: "Raised solar mounting structure in a storm (illustration)", pos: "50% 40%", photo2: "images/structure-evening.webp",
+    name: ["Mounting Structures", "மவுண்டிங் ஸ்டாண்ட்கள்"],
+    title: "Solar Mounting Structures for Roofs and Terraces | Jesaron Energy",
+    desc: "Hot-dip galvanised solar mounting structures for flat roofs, sheet roofs, raised terraces and ground-mount sites in Tamil Nadu.",
+    titleTa: "சோலார் மவுண்டிங் ஸ்டாண்ட்கள் | ஜெசரோன் எனர்ஜி",
+    h1: ["Mounting structures built for Tamil Nadu weather", "தமிழ்நாட்டு வானிலைக்கு ஏற்ப கட்டிய மவுண்டிங் ஸ்டாண்ட்கள்"],
+    lead: ["The structure holds your panels for 25 years, through wind, rain and coastal air. We build it from hot-dip galvanised steel and choose the design for your roof or land.", "ஸ்டாண்ட் உங்கள் பேனல்களை காற்று, மழை, கடற்கரை காற்று என அனைத்தையும் தாங்கி 25 ஆண்டுகள் தாங்க வேண்டும். ஹாட்-டிப் கால்வனைஸ்டு ஸ்டீலில் உருவாக்கி, உங்கள் மேற்கூரை அல்லது நிலத்துக்கு ஏற்ற வடிவமைப்பைத் தேர்வு செய்வோம்."],
+    feats: [
+      [["Flat-roof frames", "தட்டை மேற்கூரை ஃப்ரேம்கள்"], ["Tilted frames set at the right angle for the best yearly output.", "ஆண்டு முழுவதும் சிறந்த உற்பத்திக்கு சரியான கோணத்தில் அமைக்கப்பட்ட ஃப்ரேம்கள்."]],
+      [["Sheet-roof mounting", "தகரக் கூரை பொருத்தம்"], ["Rail and clamp systems for metal sheet roofs on factories, sheds and farms.", "தொழிற்சாலை, ஷெட், பண்ணை தகரக் கூரைகளுக்கான ரெயில் மற்றும் கிளாம்ப் அமைப்பு."]],
+      [["Raised terrace structures", "உயர்த்திய மாடி ஸ்டாண்ட்கள்"], ["Tall structures that hold panels above the terrace, keeping the floor usable and giving shade.", "மாடிக்கு மேலே பேனல்களைத் தாங்கும் உயரமான ஸ்டாண்ட்; தரையையும் பயன்படுத்தலாம், நிழலும் கிடைக்கும்."]],
+      [["Ground-mount structures", "தரையில் பொருத்தும் ஸ்டாண்ட்கள்"], ["For farms and open land, with foundations designed for the soil and wind.", "வயல் மற்றும் திறந்த நிலத்துக்கு; மண் மற்றும் காற்றுக்கு ஏற்ற அடித்தளத்துடன்."]]
+    ],
+    suitsTitle: ["What makes them last", "ஏன் நீண்ட காலம் நிற்கும்"],
+    suits: [["Hot-dip galvanised steel against rust", "துருவைத் தடுக்கும் ஹாட்-டிப் கால்வனைஸ்டு ஸ்டீல்"], ["Designed for high wind speeds", "அதிக காற்றின் வேகத்தைத் தாங்கும் வடிவமைப்பு"], ["Welds inspected before the structure leaves the workshop", "ஸ்டாண்ட் வெளியே செல்லும் முன் வெல்டிங் ஆய்வு"], ["Structural sign-off by a Chartered Engineer", "Chartered Engineer-இன் கட்டமைப்பு சான்றிதழ்"]],
+    faqs: [
+      [["What is a raised terrace structure?", "உயர்த்திய மாடி ஸ்டாண்ட் என்றால் என்ன?"], ["A tall structure that holds panels above your terrace. It keeps the floor usable and also gives shade.", "மாடிக்கு மேலே பேனல்களைத் தாங்கும் உயரமான ஸ்டாண்ட். தரைப்பகுதியை பயன்படுத்தவும், நிழல் கிடைக்கவும் உதவும்."]],
+      [["Will it rust near the coast?", "கடற்கரைப் பகுதியில் துருப்பிடிக்குமா?"], ["Hot-dip galvanising protects steel well against humid and salty air. We tell you the coating thickness in your quotation.", "ஈரப்பதம், உப்புக் காற்றிலிருந்து ஹாட்-டிப் கால்வனைசிங் ஸ்டீலை நன்கு பாதுகாக்கும். பூச்சின் தடிமனை விலைப்பட்டியலில் தெரிவிப்போம்."]],
+      [["Can the structure be made to fit my roof?", "என் மேற்கூரைக்கு ஏற்ப ஸ்டாண்டை செய்ய முடியுமா?"], ["Yes. We measure your roof at the site visit and make the structure to fit, instead of forcing a standard frame.", "முடியும். தள ஆய்வில் மேற்கூரையை அளந்து, சாதாரண ஃப்ரேமை திணிக்காமல் ஏற்றபடி ஸ்டாண்டை செய்வோம்."]]
+    ]
+  },
+  {
+    kind: "product", slug: "solar-accessories", tag: ["The Small Parts That Keep It Safe", "பாதுகாப்பைத் தரும் சிறிய பாகங்கள்"], photo: "images/rooftop-industrial.webp", photoAlt: "Rooftop solar installation with cabling and protection equipment", pos: "50% 50%", photo2: "images/rooftop-panels.webp",
+    name: ["Solar Accessories", "சோலார் துணைப்பொருட்கள்"],
+    title: "Solar Cables, Protection and Earthing Accessories | Jesaron Energy",
+    desc: "Solar cables, connectors, DC and AC protection boxes, earthing kits and monitoring devices supplied with every Jesaron Energy installation.",
+    titleTa: "சோலார் கேபிள், பாதுகாப்பு, எர்த்திங் துணைப்பொருட்கள் | ஜெசரோன் எனர்ஜி",
+    h1: ["Cables, protection and earthing, done properly", "கேபிள், பாதுகாப்பு, எர்த்திங் சரியாக"],
+    lead: ["Panels and inverter get the attention, but cables, protection and earthing decide how safe and steady the system is. We supply these with every installation and list them in your quotation.", "பேனல், இன்வெர்ட்டருக்குத் தான் கவனம் கிடைக்கும்; ஆனால் சிஸ்டம் எவ்வளவு பாதுகாப்பாக, நிலையாக இருக்கும் என்பதை கேபிள், பாதுகாப்பு, எர்த்திங் தீர்மானிக்கும். ஒவ்வொரு நிறுவலுடனும் இவற்றை வழங்கி, விலைப்பட்டியலில் பட்டியலிடுவோம்."],
+    feats: [
+      [["Solar cables and connectors", "சோலார் கேபிள் மற்றும் கனெக்டர்கள்"], ["UV-resistant DC cables and tight connectors, sized for the current they carry.", "புற ஊதா எதிர்ப்பு DC கேபிள்கள் மற்றும் இறுக்கமான கனெக்டர்கள்; மின்னோட்டத்துக்கு ஏற்ற அளவில்."]],
+      [["DC and AC protection", "DC மற்றும் AC பாதுகாப்பு"], ["Protection boxes with breakers and surge protection between panels, inverter and your board.", "பேனல், இன்வெர்ட்டர், உங்கள் போர்டுக்கு இடையே பிரேக்கர், சர்ஜ் பாதுகாப்புடன் கூடிய பாதுகாப்பு பெட்டிகள்."]],
+      [["Earthing kits", "எர்த்திங் கிட்"], ["Proper earthing for the structure and equipment, and lightning protection where needed.", "ஸ்டாண்ட் மற்றும் உபகரணங்களுக்கு சரியான எர்த்திங்; தேவைப்படும் இடங்களில் மின்னல் பாதுகாப்பு."]],
+      [["Monitoring devices", "கண்காணிப்பு கருவிகள்"], ["Data loggers and meters so you can see your generation and spot problems early.", "உற்பத்தியைப் பார்க்கவும், பிரச்சினைகளை முன்கூட்டியே கண்டறியவும் டேட்டா லாகர்கள், மீட்டர்கள்."]]
+    ],
+    suitsTitle: ["Why these parts matter", "இந்த பாகங்கள் ஏன் முக்கியம்"],
+    suits: [["Safe protection against surges and faults", "மின் ஏற்றம், பழுதிலிருந்து பாதுகாப்பு"], ["Correct cable size to avoid heat and power loss", "வெப்பம், மின் இழப்பைத் தவிர்க்க சரியான கேபிள் அளவு"], ["Earthing checked at handover", "ஒப்படைக்கும்போது எர்த்திங் சோதனை"], ["Every item listed in your quotation", "ஒவ்வொரு பொருளும் விலைப்பட்டியலில்"]],
+    faqs: [
+      [["Are accessories included in the quotation?", "துணைப்பொருட்கள் விலைப்பட்டியலில் அடங்குமா?"], ["Yes. Cables, protection boxes, earthing and fittings are listed item by item, so there are no hidden extras.", "ஆம். கேபிள், பாதுகாப்பு பெட்டி, எர்த்திங், பொருத்திகள் ஒவ்வொன்றும் தனித்தனியாக பட்டியலிடப்படும்; மறைந்த கூடுதல் செலவு இல்லை."]],
+      [["Why does earthing matter?", "எர்த்திங் ஏன் முக்கியம்?"], ["Earthing carries stray current safely into the ground. It protects people and equipment from shocks and lightning.", "எர்த்திங் தவறிய மின்னோட்டத்தை பாதுகாப்பாக நிலத்துக்கு அனுப்பும். மின் அதிர்ச்சி, மின்னலிலிருந்து மனிதர்களையும் உபகரணங்களையும் காக்கும்."]]
+    ]
+  }
+];
+
 /* MODULE_SECTION: Jesaron SS-600+ series solar module (from the Jesaron product sheet) */
 const panelSvg = () => {
   let cells = "";
@@ -316,8 +407,8 @@ function patchHome() {
   idx = idx.replace(/<nav class="links" id="links">[\s\S]*?<\/nav>/, () => `<nav class="links" id="links">
       <a href="#top">Home</a>
       <a href="#about">About</a>
-      <div class="dd"><a href="#solutions" class="dd-t" aria-haspopup="true">Services</a><div class="dd-m" role="menu"><a href="/residential-solar" role="menuitem">Residential Solar</a><a href="/commercial-solar" role="menuitem">Commercial Solar</a><a href="/industrial-solar" role="menuitem">Industrial Solar</a><a href="/agricultural-solar" role="menuitem">Agricultural Solar</a><a href="/solar-consultation" role="menuitem">Solar Consultation</a><a href="/battery-energy-storage" role="menuitem">Battery Energy Storage</a><a href="/solar-products" role="menuitem">Solar Products</a><a href="/solar-sizes" role="menuitem">Solar Sizes</a><a href="/solutions" class="dd-all" role="menuitem">All services</a></div></div>
-      <div class="dd"><a href="#products" class="dd-t" aria-haspopup="true">Products</a><div class="dd-m" role="menu"><a href="/solar-products#modules" role="menuitem">Solar Modules</a><a href="/solar-products#inverters" role="menuitem">Solar Inverters</a><a href="/solar-products#mms" role="menuitem">Mounting Structures</a><a href="/solar-products" role="menuitem">Batteries &amp; Storage</a><a href="/solar-products" role="menuitem">Solar Accessories</a><a href="/solar-products" class="dd-all" role="menuitem">All products</a></div></div>
+      <div class="dd"><a href="#solutions" class="dd-t" aria-haspopup="true">Services</a><div class="dd-m" role="menu"><a href="/residential-solar" role="menuitem">Residential Solar</a><a href="/commercial-solar" role="menuitem">Commercial Solar</a><a href="/industrial-solar" role="menuitem">Industrial Solar</a><a href="/agricultural-solar" role="menuitem">Agricultural Solar</a><a href="/solar-consultation" role="menuitem">Solar Consultation</a><a href="/battery-energy-storage" role="menuitem">Battery Energy Storage</a><a href="/solar-sizes" role="menuitem">Solar Sizes</a><a href="/solutions" class="dd-all" role="menuitem">All services</a></div></div>
+      <div class="dd"><a href="#products" class="dd-t" aria-haspopup="true">Products</a><div class="dd-m" role="menu"><a href="/solar-modules" role="menuitem">Solar Modules</a><a href="/solar-inverters" role="menuitem">Solar Inverters</a><a href="/mounting-structures" role="menuitem">Mounting Structures</a><a href="/battery-energy-storage" role="menuitem">Batteries &amp; Storage</a><a href="/solar-accessories" role="menuitem">Solar Accessories</a><a href="/solar-products" class="dd-all" role="menuitem">All products</a></div></div>
       <a href="#calc">Savings</a>
       <a href="#subsidy">Subsidy</a>
       <a href="#faq">FAQ</a>
@@ -419,10 +510,10 @@ const waFloat = grab('<a class="wa" id="waFloat"', "</a>");
 
 /* ---------------- build each page ---------------- */
 const FONTS = idx.match(/<link href="https:\/\/fonts\.googleapis\.com[^>]*>/)[0];
-PAGES.forEach(p => {
+[...PAGES, ...PRODUCT_PAGES].forEach(p => {
   const url = `${BASE}/${p.slug}`;
   TA[p.name[0]] = p.name[1];
-  const other = PAGES.filter(x => x.slug !== p.slug);
+  const other = p.kind === "product" ? [byslug["solar-products"], ...PRODUCT_PAGES.filter(x => x.slug !== p.slug), byslug["battery-energy-storage"]] : PAGES.filter(x => x.slug !== p.slug);
   const ld = [
     { "@context": "https://schema.org", "@type": "Service", name: p.name[0], description: p.desc, areaServed: "Tamil Nadu, India", url, provider: { "@type": "LocalBusiness", name: "Jesaron Energy", telephone: PHONE, url: BASE + "/", address: ADDRESS } },
     { "@context": "https://schema.org", "@type": "FAQPage", mainEntity: p.faqs.map(([q, a]) => ({ "@type": "Question", name: q[0], acceptedAnswer: { "@type": "Answer", text: a[0] } })) },
@@ -463,7 +554,7 @@ ${header}
   <div class="wrap phero-in">
     <span class="kick">Your Power Our Promise</span>
     <h1>${t(p.name)}</h1>
-    <nav class="crumbs" aria-label="Breadcrumb"><a href="/">${t(C.home)}</a><span>/</span><a href="/#solutions">${t(["Services", "சேவைகள்"])}</a><span>/</span><span>${t(p.name)}</span></nav>
+    <nav class="crumbs" aria-label="Breadcrumb"><a href="/">${t(C.home)}</a><span>/</span>${p.kind === "product" ? `<a href="/solar-products">${t(["Products", "பொருட்கள்"])}</a>` : `<a href="/#solutions">${t(["Services", "சேவைகள்"])}</a>`}<span>/</span><span>${t(p.name)}</span></nav>
   </div>
 </section>
 
@@ -526,7 +617,7 @@ ${header}
   </div>
 </section>
 
-${p.slug === "solar-products" ? MODULE_SECTION() + INVERTER_SECTION() + SPEC_SECTION() : ""}
+${p.slug === "solar-products" ? MODULE_SECTION() + INVERTER_SECTION() + SPEC_SECTION() : p.slug === "solar-modules" ? MODULE_SECTION() : p.slug === "solar-inverters" ? INVERTER_SECTION() : p.slug === "mounting-structures" ? SPEC_SECTION() : ""}
 
 <section class="sec alt" id="faq">
   <div class="wrap faq-wrap">
@@ -546,7 +637,7 @@ ${p.slug === "solar-products" ? MODULE_SECTION() + INVERTER_SECTION() + SPEC_SEC
 
 <section class="sec">
   <div class="wrap">
-    <div class="head"><h2>${t(C.other)}</h2></div>
+    <div class="head"><h2>${t(p.kind === "product" ? ["More solar products", "மேலும் சோலார் பொருட்கள்"] : C.other)}</h2></div>
     <div class="chips">
       ${other.map(o => `<a href="/${o.slug}">${t(o.name)}</a>`).join("\n      ")}
     </div>
@@ -579,7 +670,7 @@ ${waFloat}
 const today = new Date().toISOString().slice(0, 10);
 fs.writeFileSync("sitemap.xml", `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-${["", ...PAGES.map(p => p.slug)].map(s => `  <url><loc>${BASE}/${s}</loc><lastmod>${today}</lastmod></url>`).join("\n")}
+${["", ...PAGES.map(p => p.slug), ...PRODUCT_PAGES.map(p => p.slug)].map(s => `  <url><loc>${BASE}/${s}</loc><lastmod>${today}</lastmod></url>`).join("\n")}
 </urlset>
 `);
 fs.writeFileSync("robots.txt", `User-agent: *\nAllow: /\n\nSitemap: ${BASE}/sitemap.xml\n`);
