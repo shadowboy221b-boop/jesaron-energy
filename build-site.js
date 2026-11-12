@@ -168,6 +168,82 @@ const PAGES = [
     ]
   }
 ];
+
+
+/* MODULE_SECTION: Jesaron SS-600+ series solar module (from the Jesaron product sheet) */
+const panelSvg = () => {
+  let cells = "";
+  const cols = 6, rows = 12, w = 22, h = 11.5, x0 = 14, y0 = 14;
+  for (let r = 0; r < rows; r++) for (let c = 0; c < cols; c++) cells += `<rect x="${(x0 + c * (w + 1.6)).toFixed(1)}" y="${(y0 + r * (h + 1.6)).toFixed(1)}" width="${w}" height="${h}" rx="1.2"/>`;
+  return `<svg class="mod-svg" viewBox="0 0 170 215" role="img" aria-label="Illustration of a half-cut bifacial solar module"><defs><linearGradient id="mdg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#1b3d78"/><stop offset="1" stop-color="#0a1a3a"/></linearGradient><linearGradient id="mds" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".5" stop-color="#fff" stop-opacity=".35"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient><clipPath id="mdc"><rect x="4" y="4" width="162" height="207" rx="4"/></clipPath></defs><rect x="2" y="2" width="166" height="211" rx="6" fill="#0c1424" stroke="#2c3a58" stroke-width="2"/><rect x="4" y="4" width="162" height="207" rx="4" fill="url(#mdg)"/><g fill="#0b1630" stroke="#5f86c9" stroke-width=".5" stroke-opacity=".6">${cells}</g><path d="M4 108.5H166" stroke="#7da2e6" stroke-width="1.2" opacity=".7"/><g clip-path="url(#mdc)"><rect class="mod-shine" x="-60" y="0" width="50" height="215" fill="url(#mds)" transform="skewX(-18)"/></g></svg>`;
+};
+const MODULE_SECTION = () => {
+  const stats = [
+    ["30", " years", " ஆண்டுகள்", ["Performance warranty", "செயல்திறன் உத்தரவாதம்"]],
+    ["12", " years", " ஆண்டுகள்", ["Product warranty", "பொருள் உத்தரவாதம்"]]
+  ];
+  const tests = [
+    ["100+ points quality checklist", "100+ புள்ளிகள் கொண்ட தர சரிபார்ப்பு பட்டியல்"],
+    ["Factory inspection as per ISO sampling", "ISO மாதிரி முறையின்படி தொழிற்சாலை ஆய்வு"],
+    ["Incoming raw material inspection", "மூலப்பொருள் வருகை ஆய்வு"],
+    ["X-ray (EL image) test of each solar panel", "ஒவ்வொரு சோலார் பேனலுக்கும் X-ray (EL படம்) சோதனை"],
+    ["Mechanical load test", "இயந்திர சுமை சோதனை"],
+    ["Power and efficiency test", "மின் திறன் மற்றும் செயல்திறன் சோதனை"],
+    ["Ultraviolet light exposure test", "புற ஊதா ஒளி வெளிப்பாட்டு சோதனை"]
+  ];
+  return `<section class="sec modsec" id="modules">
+  <div class="wrap">
+    <div class="head"><span class="eyebrow">${t(["Solar modules", "சோலார் மாட்யூல்கள்"])}</span><h2>${t(["Jesaron SS-600+ series", "ஜெசரோன் SS-600+ சீரிஸ்"])}</h2>
+      <p>${t(["A solar panel designed for homes. TOPCon half-cut G2G bifacial module.", "வீடுகளுக்காக வடிவமைக்கப்பட்ட சோலார் பேனல். TOPCon ஹாஃப்-கட் G2G பைஃபேஷியல் மாட்யூல்."])}</p></div>
+    <div class="mod-grid">
+      <div class="mod-art rv rv-l">${panelSvg()}<span class="mod-badge">${t(["TOPCon Half-Cut G2G Bifacial", "TOPCon ஹாஃப்-கட் G2G பைஃபேஷியல்"])}</span><em class="mod-note">${t(["Illustration", "எடுத்துக்காட்டு படம்"])}</em></div>
+      <div class="mod-stats">
+        ${stats.map(([n, s, sta, l], i) => `<div class="mod-stat rv" style="--i:${i}"><b data-count="${n}" data-suffix="${s}" data-suffix-ta="${sta}">0</b><span>${t(l)}</span></div>`).join("\n        ")}
+        <div class="mod-stat rv" style="--i:2"><b>&gt; 22%</b><span>${t(["Module efficiency", "மாட்யூல் செயல்திறன்"])}</span></div>
+        <div class="mod-stat rv" style="--i:3"><b>${t(["Up to 4.99 W", "4.99 W வரை"])}</b><span>${t(["Power tolerance", "மின் அளவு சகிப்பு"])}</span></div>
+      </div>
+    </div>
+    <div class="mod-tests rv">
+      <h3>${t(["Quality testing standards", "தர சோதனை தரநிலைகள்"])}</h3>
+      <ul class="ticks dark">
+        ${tests.map(x => `<li>${t(x)}</li>`).join("\n        ")}
+      </ul>
+    </div>
+  </div>
+</section>
+`;
+};
+
+/* SPEC_SECTION: mounting-structure specifications (from the Jesaron technical sheet) */
+const SPEC_SECTION = () => {
+  const rows = [
+    [["Wind speed resistance", "காற்றின் வேக எதிர்ப்பு"], ["Rated and certified up to 190 km/h. Suited to cyclone-prone zones and high-altitude rooftop installations.", "190 கிமீ/மணி வரை தரம் மதிப்பிடப்பட்டு சான்றளிக்கப்பட்டது. புயல் பாதிப்பு பகுதிகள் மற்றும் உயரமான மாடி நிறுவல்களுக்கு ஏற்றது."]],
+    [["Corrosion protection", "துரு பாதுகாப்பு"], ["Hot-dip galvanized (HDG) with a minimum coating thickness of 80 microns, giving an anti-corrosion lifespan of 10+ years.", "குறைந்தது 80 மைக்ரான் தடிமன் கொண்ட ஹாட்-டிப் கால்வனைஸ் (HDG) பூச்சு, 10+ ஆண்டுகள் துரு எதிர்ப்பு ஆயுள்."]],
+    [["Welding quality assurance", "வெல்டிங் தர உறுதி"], ["100% of welds are verified by certified welding inspectors for structural integrity.", "அனைத்து வெல்டிங்குகளும் சான்றளிக்கப்பட்ட வெல்டிங் ஆய்வாளர்களால் சரிபார்க்கப்படுகின்றன."]],
+    [["Compliance and certification", "இணக்கம் மற்றும் சான்றிதழ்"], ["Validated, tested and certified by licensed Chartered Engineers.", "உரிமம் பெற்ற சார்ட்டர்டு இன்ஜினியர்களால் சரிபார்க்கப்பட்டு, சோதிக்கப்பட்டு, சான்றளிக்கப்பட்டது."]]
+  ];
+  const cards = [
+    ["190", " km/h", " கிமீ/மணி", ["Wind rated", "காற்று தாங்கும் திறன்"], ["Engineered for severe storms, strong gusts and cyclonic conditions.", "கடும் புயல், வலுவான காற்று, புயல் சூழ்நிலைகளுக்காக வடிவமைக்கப்பட்டது."]],
+    ["80", " micron", " மைக்ரான்", ["HDG coating", "HDG பூச்சு"], ["Hot-dip galvanization for 10+ years of rust protection in humid conditions.", "ஈரப்பத சூழலில் 10+ ஆண்டுகள் துரு பாதுகாப்புக்கான ஹாட்-டிப் கால்வனைசேஷன்."]],
+    ["100", "%", "%", ["Weld inspection", "வெல்டிங் ஆய்வு"], ["Every structural weld is inspected by certified welding professionals.", "ஒவ்வொரு கட்டமைப்பு வெல்டிங்கும் சான்றளிக்கப்பட்ட நிபுணர்களால் ஆய்வு செய்யப்படுகிறது."]],
+    ["10", "+ yrs", "+ ஆண்டுகள்", ["Anti-corrosion life", "துரு எதிர்ப்பு ஆயுள்"], ["Backed by Chartered Engineer sign-off and structural R&D.", "சார்ட்டர்டு இன்ஜினியர் ஒப்புதல் மற்றும் கட்டமைப்பு ஆராய்ச்சியின் ஆதரவுடன்."]]
+  ];
+  return `<section class="sec spec" id="mms">
+  <div class="wrap">
+    <div class="head"><span class="eyebrow">${t(["Mounting structures", "மவுண்டிங் ஸ்டாண்ட்கள்"])}</span><h2>${t(["High-performance solar mounting structures", "உயர் செயல்திறன் சோலார் மவுண்டிங் ஸ்டாண்ட்கள்"])}</h2>
+      <p>${t(["Designed through R&D with structural engineers, certified by Chartered Engineers and built for harsh coastal and high-wind sites.", "கட்டமைப்பு பொறியாளர்களுடன் இணைந்த ஆராய்ச்சியில் வடிவமைக்கப்பட்டு, சார்ட்டர்டு இன்ஜினியர்களால் சான்றளிக்கப்பட்டு, கடுமையான கடலோர மற்றும் அதிக காற்று பகுதிகளுக்காக உருவாக்கப்பட்டது."])}</p></div>
+    <div class="spec-cards">
+      ${cards.map(([n, s, sta, h, d], i) => `<div class="spec-card rv" style="--i:${i}"><b data-count="${n}" data-suffix="${s}" data-suffix-ta="${sta}">0</b><h3>${t(h)}</h3><p>${t(d)}</p></div>`).join("\n      ")}
+    </div>
+    <div class="spec-table rv">
+      <div class="r h"><span>${t(["Parameter", "அளவுரு"])}</span><span>${t(["Specification standard", "விவரக்குறிப்பு தரம்"])}</span></div>
+      ${rows.map(([k, v]) => `<div class="r"><span>${t(k)}</span><span>${t(v)}</span></div>`).join("\n      ")}
+    </div>
+    <p class="cp-note">${t(["Wind warranty: we provide a wind warranty on our mounting structures, backed by weld verification and Chartered Engineer certification.", "காற்று உத்தரவாதம்: எங்கள் மவுண்டிங் ஸ்டாண்ட்களுக்கு வெல்டிங் சரிபார்ப்பு மற்றும் சார்ட்டர்டு இன்ஜினியர் சான்றிதழ் ஆதரவுடன் காற்று உத்தரவாதம் வழங்குகிறோம்."])}</p>
+  </div>
+</section>
+`;
+};
 const byslug = Object.fromEntries(PAGES.map(p => [p.slug, p]));
 
 /* ---------------- icons ---------------- */
@@ -215,7 +291,7 @@ function patchHome() {
       <a href="#top">Home</a>
       <a href="#about">About</a>
       <div class="dd"><a href="#solutions" class="dd-t" aria-haspopup="true">Services</a><div class="dd-m" role="menu"><a href="/residential-solar" role="menuitem">Residential Solar</a><a href="/commercial-solar" role="menuitem">Commercial Solar</a><a href="/industrial-solar" role="menuitem">Industrial Solar</a><a href="/agricultural-solar" role="menuitem">Agricultural Solar</a><a href="/solar-consultation" role="menuitem">Solar Consultation</a><a href="/battery-energy-storage" role="menuitem">Battery Energy Storage</a><a href="/solar-products" role="menuitem">Solar Products</a><a href="/solutions" class="dd-all" role="menuitem">All services</a></div></div>
-      <div class="dd"><a href="#products" class="dd-t" aria-haspopup="true">Products</a><div class="dd-m" role="menu"><a href="/solar-products" role="menuitem">Solar Modules</a><a href="/solar-products" role="menuitem">Solar Inverters</a><a href="/solar-products" role="menuitem">Mounting Structures</a><a href="/solar-products" role="menuitem">Batteries &amp; Storage</a><a href="/solar-products" role="menuitem">Solar Accessories</a><a href="/solar-products" class="dd-all" role="menuitem">All products</a></div></div>
+      <div class="dd"><a href="#products" class="dd-t" aria-haspopup="true">Products</a><div class="dd-m" role="menu"><a href="/solar-products#modules" role="menuitem">Solar Modules</a><a href="/solar-products" role="menuitem">Solar Inverters</a><a href="/solar-products#mms" role="menuitem">Mounting Structures</a><a href="/solar-products" role="menuitem">Batteries &amp; Storage</a><a href="/solar-products" role="menuitem">Solar Accessories</a><a href="/solar-products" class="dd-all" role="menuitem">All products</a></div></div>
       <a href="#sizes">Sizes</a>
       <a href="#calc">Savings</a>
       <a href="#subsidy">Subsidy</a>
@@ -424,6 +500,8 @@ ${header}
     </div>
   </div>
 </section>
+
+${p.slug === "solar-products" ? MODULE_SECTION() + SPEC_SECTION() : ""}
 
 <section class="sec alt" id="faq">
   <div class="wrap faq-wrap">

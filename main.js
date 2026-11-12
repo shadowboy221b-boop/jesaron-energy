@@ -496,3 +496,13 @@ document.querySelectorAll(".nav .dd-t").forEach(function(t){t.addEventListener("
  e.preventDefault();e.stopPropagation();var d=t.closest(".dd");var was=d.classList.contains("open");
  document.querySelectorAll(".nav .dd.open").forEach(function(o){o.classList.remove("open")});
  if(!was)d.classList.add("open");});});})();
+
+
+/* subsidy countdown: ticks every second, hides itself after the date */
+(function(){var box=document.getElementById("hurry");if(!box)return;var end=new Date(box.getAttribute("data-end")).getTime();if(isNaN(end))return;
+var ids={d:["hu-d","hu-d-r"],h:["hu-h","hu-h-r"],m:["hu-m","hu-m-r"],s:["hu-s","hu-s-r"]};
+function set(k,val,max){var n=document.getElementById(ids[k][0]),r=document.getElementById(ids[k][1]);if(n)n.textContent=String(val).padStart(k==="d"?1:2,"0");if(r)r.style.strokeDashoffset=String(100-Math.min(100,val/max*100));}
+function tick(){var ms=end-Date.now();if(ms<=0){box.classList.add("over");return;}
+var s=Math.floor(ms/1000),d=Math.floor(s/86400),hh=Math.floor(s%86400/3600),mm=Math.floor(s%3600/60),ss=s%60;
+set("d",d,365);set("h",hh,24);set("m",mm,60);set("s",ss,60);}
+tick();setInterval(function(){if(!document.hidden)tick();},1000);})();
