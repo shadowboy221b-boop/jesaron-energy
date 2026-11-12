@@ -506,3 +506,14 @@ function tick(){var ms=end-Date.now();if(ms<=0){box.classList.add("over");return
 var s=Math.floor(ms/1000),d=Math.floor(s/86400),hh=Math.floor(s%86400/3600),mm=Math.floor(s%3600/60),ss=s%60;
 set("d",d,365);set("h",hh,24);set("m",mm,60);set("s",ss,60);}
 tick();setInterval(function(){if(!document.hidden)tick();},1000);})();
+
+
+/* background video of the watch section: loads only when visible, pauses off-screen, stays silent */
+(function(){var v=document.getElementById("cineBg");if(!v)return;var sec=v.closest("section");
+var save=navigator.connection&&navigator.connection.saveData;if(save){v.style.display="none";return;}
+var loaded=false,main=document.getElementById("cineVid");
+function load(){if(loaded)return;loaded=true;var s=v.querySelector("source");if(s&&s.dataset.src){s.src=s.dataset.src;v.load();}}
+function go(){if(document.documentElement.classList.contains("noanim"))return;load();var p=v.play();if(p&&p.catch)p.catch(function(){});}
+if("IntersectionObserver"in window){new IntersectionObserver(function(es){es.forEach(function(x){if(x.isIntersecting){if(!(main&&!main.paused))go();}else v.pause();});},{threshold:.15}).observe(sec);}else go();
+if(main){main.addEventListener("play",function(){v.pause();});main.addEventListener("pause",function(){if(sec.getBoundingClientRect().top<innerHeight&&sec.getBoundingClientRect().bottom>0)go();});}
+})();

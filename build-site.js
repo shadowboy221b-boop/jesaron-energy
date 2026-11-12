@@ -6,6 +6,7 @@ const fs = require("fs");
 process.chdir(__dirname);
 const BASE = (process.argv[2] || "https://jeasaron-solar.vercel.app").replace(/\/$/, "");
 const PHONE = ["+917904724241"];
+const CITY_AREAS = [{ "@type": "State", name: "Tamil Nadu" }, ...[{"@type":"City","name":"Tenkasi"},{"@type":"City","name":"Tirunelveli"},{"@type":"City","name":"Thoothukudi"},{"@type":"City","name":"Nagercoil"},{"@type":"City","name":"Kanyakumari"},{"@type":"City","name":"Chennai"}]];
 const ADDRESS = { "@type": "PostalAddress", streetAddress: "4/783-H, Suresh Complex, VOC Nagar, Suthamalli Vilakku", addressLocality: "Tirunelveli", addressRegion: "Tamil Nadu", postalCode: "627604", addressCountry: "IN" };
 const esc = s => s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
 const TA = {};                                   // every Tamil string collected here goes into i18n.js
@@ -196,7 +197,7 @@ const MODULE_SECTION = () => {
     <div class="head"><span class="eyebrow">${t(["Solar modules", "சோலார் மாட்யூல்கள்"])}</span><h2>${t(["Jesaron SS-600+ series", "ஜெசரோன் SS-600+ சீரிஸ்"])}</h2>
       <p>${t(["A solar panel designed for homes. TOPCon half-cut G2G bifacial module.", "வீடுகளுக்காக வடிவமைக்கப்பட்ட சோலார் பேனல். TOPCon ஹாஃப்-கட் G2G பைஃபேஷியல் மாட்யூல்."])}</p></div>
     <div class="mod-grid">
-      <div class="mod-art rv rv-l">${panelSvg()}<span class="mod-badge">${t(["TOPCon Half-Cut G2G Bifacial", "TOPCon ஹாஃப்-கட் G2G பைஃபேஷியல்"])}</span><em class="mod-note">${t(["Illustration", "எடுத்துக்காட்டு படம்"])}</em></div>
+      <div class="mod-art rv rv-l"><span class="mod-frame"><img class="mod-img" src="images/solar-module.webp" alt="Solar module (illustration)" width="456" height="640" loading="lazy"></span><span class="mod-badge">${t(["TOPCon Half-Cut G2G Bifacial", "TOPCon ஹாஃப்-கட் G2G பைஃபேஷியல்"])}</span><em class="mod-note">${t(["Illustration", "எடுத்துக்காட்டு படம்"])}</em></div>
       <div class="mod-stats">
         ${stats.map(([n, s, sta, l], i) => `<div class="mod-stat rv" style="--i:${i}"><b data-count="${n}" data-suffix="${s}" data-suffix-ta="${sta}">0</b><span>${t(l)}</span></div>`).join("\n        ")}
         <div class="mod-stat rv" style="--i:2"><b>&gt; 22%</b><span>${t(["Module efficiency", "மாட்யூல் செயல்திறன்"])}</span></div>
@@ -208,6 +209,31 @@ const MODULE_SECTION = () => {
       <ul class="ticks dark">
         ${tests.map(x => `<li>${t(x)}</li>`).join("\n        ")}
       </ul>
+    </div>
+  </div>
+</section>
+`;
+};
+
+
+/* INVERTER_SECTION: solar inverters block on the products page */
+const INVERTER_SECTION = () => {
+  const items = [
+    [["On-grid inverters", "ஆன்-கிரிட் இன்வெர்ட்டர்கள்"], ["Run your home from solar in the daytime and send extra units to the grid through net metering.", "பகலில் வீட்டை சோலாரில் இயக்கி, மீதமுள்ள யூனிட்களை நெட் மீட்டரிங் மூலம் கிரிட்டுக்கு அனுப்புகிறது."]],
+    [["Hybrid inverters", "ஹைப்ரிட் இன்வெர்ட்டர்கள்"], ["Work with a battery so important loads keep running when the grid goes off.", "பேட்டரியுடன் இணைந்து, மின்தடை நேரத்திலும் முக்கிய சாதனங்களை இயக்கும்."]],
+    [["Off-grid inverters", "ஆஃப்-கிரிட் இன்வெர்ட்டர்கள்"], ["Stand-alone systems with batteries for farms and places without a reliable grid.", "நம்பகமான மின் இணைப்பு இல்லாத பண்ணைகள் மற்றும் இடங்களுக்கான பேட்டரியுடன் கூடிய தனிச் சிஸ்டம்."]],
+    [["Monitoring", "கண்காணிப்பு"], ["Check your daily and monthly generation from your phone. App features depend on the inverter brand.", "தினசரி மற்றும் மாத உற்பத்தியை உங்கள் போனில் பார்க்கலாம். ஆப் வசதிகள் இன்வெர்ட்டர் பிராண்டைப் பொறுத்தது."]]
+  ];
+  return `<section class="sec invsec" id="inverters">
+  <div class="wrap inv-grid">
+    <div class="inv-art rv rv-l"><img src="images/solar-inverter-kit.webp" alt="Solar inverter with solar panels, mounting structure and cables (illustrative product image)" width="900" height="703" loading="lazy"><em>${t(["Illustrative product image", "எடுத்துக்காட்டு பொருள் படம்"])}</em></div>
+    <div class="inv-copy">
+      <span class="eyebrow">${t(["Solar inverters", "சோலார் இன்வெர்ட்டர்கள்"])}</span>
+      <h2>${t(["The brain of your solar system", "உங்கள் சோலார் சிஸ்டத்தின் மூளை"])}</h2>
+      <p class="muted">${t(["The inverter turns panel power into the power your home uses and shows what you generate. We list the exact brand, model and warranty in your quotation.", "இன்வெர்ட்டர் பேனல் மின்சாரத்தை வீட்டுக்குத் தேவையான மின்சாரமாக மாற்றி, உற்பத்தியைக் காட்டுகிறது. சரியான பிராண்ட், மாடல், உத்தரவாதத்தை உங்கள் விலைப்பட்டியலில் குறிப்பிடுகிறோம்."])}</p>
+      <div class="inv-list">
+        ${items.map(([h, d], i) => `<div class="inv-item rv" style="--i:${i}"><h3>${t(h)}</h3><p>${t(d)}</p></div>`).join("\n        ")}
+      </div>
     </div>
   </div>
 </section>
@@ -290,9 +316,8 @@ function patchHome() {
   idx = idx.replace(/<nav class="links" id="links">[\s\S]*?<\/nav>/, () => `<nav class="links" id="links">
       <a href="#top">Home</a>
       <a href="#about">About</a>
-      <div class="dd"><a href="#solutions" class="dd-t" aria-haspopup="true">Services</a><div class="dd-m" role="menu"><a href="/residential-solar" role="menuitem">Residential Solar</a><a href="/commercial-solar" role="menuitem">Commercial Solar</a><a href="/industrial-solar" role="menuitem">Industrial Solar</a><a href="/agricultural-solar" role="menuitem">Agricultural Solar</a><a href="/solar-consultation" role="menuitem">Solar Consultation</a><a href="/battery-energy-storage" role="menuitem">Battery Energy Storage</a><a href="/solar-products" role="menuitem">Solar Products</a><a href="/solutions" class="dd-all" role="menuitem">All services</a></div></div>
-      <div class="dd"><a href="#products" class="dd-t" aria-haspopup="true">Products</a><div class="dd-m" role="menu"><a href="/solar-products#modules" role="menuitem">Solar Modules</a><a href="/solar-products" role="menuitem">Solar Inverters</a><a href="/solar-products#mms" role="menuitem">Mounting Structures</a><a href="/solar-products" role="menuitem">Batteries &amp; Storage</a><a href="/solar-products" role="menuitem">Solar Accessories</a><a href="/solar-products" class="dd-all" role="menuitem">All products</a></div></div>
-      <a href="#sizes">Sizes</a>
+      <div class="dd"><a href="#solutions" class="dd-t" aria-haspopup="true">Services</a><div class="dd-m" role="menu"><a href="/residential-solar" role="menuitem">Residential Solar</a><a href="/commercial-solar" role="menuitem">Commercial Solar</a><a href="/industrial-solar" role="menuitem">Industrial Solar</a><a href="/agricultural-solar" role="menuitem">Agricultural Solar</a><a href="/solar-consultation" role="menuitem">Solar Consultation</a><a href="/battery-energy-storage" role="menuitem">Battery Energy Storage</a><a href="/solar-products" role="menuitem">Solar Products</a><a href="/solar-sizes" role="menuitem">Solar Sizes</a><a href="/solutions" class="dd-all" role="menuitem">All services</a></div></div>
+      <div class="dd"><a href="#products" class="dd-t" aria-haspopup="true">Products</a><div class="dd-m" role="menu"><a href="/solar-products#modules" role="menuitem">Solar Modules</a><a href="/solar-products#inverters" role="menuitem">Solar Inverters</a><a href="/solar-products#mms" role="menuitem">Mounting Structures</a><a href="/solar-products" role="menuitem">Batteries &amp; Storage</a><a href="/solar-products" role="menuitem">Solar Accessories</a><a href="/solar-products" class="dd-all" role="menuitem">All products</a></div></div>
       <a href="#calc">Savings</a>
       <a href="#subsidy">Subsidy</a>
       <a href="#faq">FAQ</a>
@@ -377,7 +402,7 @@ idx = idx.replace('<li><a href="#popular">', '<li><a href="#sizes">');
 const org = {
   "@context": "https://schema.org", "@type": "LocalBusiness", name: "Jesaron Energy", slogan: "Your Power Our Promise", url: BASE + "/", telephone: PHONE,
   description: "Solar for homes, businesses, industries and farms: design, supply, installation, net metering and subsidy support.",
-  areaServed: "Tamil Nadu, India", address: ADDRESS, image: BASE + "/logo.png",
+  areaServed: CITY_AREAS, address: ADDRESS, image: BASE + "/logo.png",
   hasOfferCatalog: { "@type": "OfferCatalog", name: "Solar services", itemListElement: PAGES.map(p => ({ "@type": "Offer", itemOffered: { "@type": "Service", name: p.name[0], url: BASE + "/" + p.slug } })) }
 };
 idx = idx.replace(/<link rel="(canonical|alternate)"[^>]*>\n?/g, "");
@@ -501,7 +526,7 @@ ${header}
   </div>
 </section>
 
-${p.slug === "solar-products" ? MODULE_SECTION() + SPEC_SECTION() : ""}
+${p.slug === "solar-products" ? MODULE_SECTION() + INVERTER_SECTION() + SPEC_SECTION() : ""}
 
 <section class="sec alt" id="faq">
   <div class="wrap faq-wrap">
