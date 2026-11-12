@@ -349,8 +349,7 @@ $$("#tabs button").forEach(b => b.addEventListener("click", () => {
   const tb = (side, h, sp) => `<div class="fb-tb" style="${side}"><svg width="${h * .62}" height="${h}" viewBox="0 0 100 160"><path d="M47 40h6l4 120H43z" fill="currentColor"/><g class="bl" style="--sp:${sp}s"><path d="M50 40L46-8c0-4 8-4 8 0z" fill="currentColor"/><path d="M50 40l41 24c3 2 0 8-4 6z" fill="currentColor"/><path d="M50 40L9 64c-3 2 0 8 4 6z" fill="currentColor"/></g><circle cx="50" cy="40" r="4" fill="currentColor"/></svg></div>`;
   let p = ""; for (let i = 0; i < 9; i++) p += `<i class="fb-p" style="left:${6 + i * 11}%;--d:${8 + (i % 4) * 2}s;--dl:${-i * 1.4}s;--dx:${(i % 2 ? 1 : -1) * (14 + i * 3)}px"></i>`;
   const html = `<div class="fl-bg" aria-hidden="true"><i class="fb-sun"></i><i class="fb-rays"></i><div class="fb-floor"><i></i><b></b></div>${tb("left:4%", 190, 11)}${tb("left:15%", 120, 8)}${tb("right:5%", 160, 9)}${p}</div>`;
-  const photoHtml = `<div class="fl-bg fl-photo" aria-hidden="true"><img src="/images/flow-bg.webp" alt="" width="1920" height="1080" loading="lazy"><i class="fp-shade"></i><i class="fp-sun"></i><b class="fp-sweep"></b>${p}</div>`;
-  secs.forEach(s => { s.classList.add("has-bg"); s.insertAdjacentHTML("afterbegin", s.id === "flow" ? photoHtml : html); });
+  secs.forEach(s => { s.classList.add("has-bg"); s.insertAdjacentHTML("afterbegin", html); });
   if (!("IntersectionObserver" in window)) { secs.forEach(s => s.classList.add("on")); return; }
   const io = new IntersectionObserver(es => es.forEach(e => e.target.classList.toggle("on", e.isIntersecting)), { threshold: 0.05 });
   secs.forEach(s => io.observe(s));
