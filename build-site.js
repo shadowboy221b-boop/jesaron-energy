@@ -28,7 +28,7 @@ const C = {
 /* ---------------- the 7 pages ---------------- */
 const PAGES = [
   {
-    slug: "residential-solar", tag: ["Rooftop Energy Designed Around Your Home", "உங்கள் வீட்டிற்கு ஏற்ப வடிவமைக்கப்பட்ட ரூஃப்டாப் ஆற்றல்"], photo2: "images/smart-home-flow.webp", name: ["Residential Solar", "வீட்டு சோலார்"], photo: "images/structure-evening.webp", photoAlt: "Elevated rooftop solar structure with a family sit-out underneath (illustration)", pos: "50% 55%",
+    slug: "residential-solar", tag: ["Rooftop Energy Designed Around Your Home", "உங்கள் வீட்டிற்கு ஏற்ப வடிவமைக்கப்பட்ட ரூஃப்டாப் ஆற்றல்"], photo2: "images/smart-home-flow.webp", name: ["Residential Solar", "வீட்டு சோலார்"], photo: "images/rooftop-home.webp", hero: "images/structure-evening.webp", photo3: "images/structure-family.webp", photoAlt: "Elevated rooftop solar structure with a family sit-out underneath (illustration)", pos: "50% 55%",
     title: "Residential Solar Installation in Tamil Nadu | Jesaron Energy",
     desc: "Rooftop solar for homes across Tamil Nadu. On-grid, hybrid and off-grid systems, free site visit, net metering and PM Surya Ghar subsidy support.",
     titleTa: "வீட்டு சோலார் நிறுவல் | ஜெசரோன் எனர்ஜி",
@@ -48,7 +48,7 @@ const PAGES = [
     ]
   },
   {
-    slug: "commercial-solar", tag: ["Scalable Rooftop Energy for Business Efficiency", "வணிகத் திறனுக்கான விரிவாக்கக்கூடிய ரூஃப்டாப் ஆற்றல்"], photo2: "images/terrace-structure.webp", name: ["Commercial Solar", "வணிக சோலார்"], photo: "images/rooftop-industrial.webp", photoAlt: "Workers installing solar panels on a large factory roof", pos: "50% 50%",
+    slug: "commercial-solar", tag: ["Scalable Rooftop Energy for Business Efficiency", "வணிகத் திறனுக்கான விரிவாக்கக்கூடிய ரூஃப்டாப் ஆற்றல்"], photo2: "images/rooftop-industrial.webp", name: ["Commercial Solar", "வணிக சோலார்"], photo: "images/industrial-campus.webp", hero: "images/rooftop-panels.webp", photo3: "images/structure-storm-wide.webp", photoAlt: "Workers installing solar panels on a large factory roof", pos: "50% 50%",
     title: "Commercial Solar Installation in Tamil Nadu | Jesaron Energy",
     desc: "Solar power for shops, offices, schools, hospitals and hotels in Tamil Nadu. Lower your daytime electricity cost with a rooftop system designed around your load.",
     titleTa: "வணிக சோலார் நிறுவல் | ஜெசரோன் எனர்ஜி",
@@ -68,7 +68,7 @@ const PAGES = [
     ]
   },
   {
-    slug: "industrial-solar", tag: ["Large-Scale Solar Built Around Your Plant Load", "உங்கள் ஆலை தேவைக்கேற்ப அமையும் பெரிய சோலார்"], photo2: "images/rooftop-home.webp", name: ["Industrial Solar", "தொழிற்சாலை சோலார்"], photo: "images/industrial-campus.webp", photoAlt: "Industrial building with rooftop and ground-mount solar (illustration)", pos: "50% 55%",
+    slug: "industrial-solar", tag: ["Large-Scale Solar Built Around Your Plant Load", "உங்கள் ஆலை தேவைக்கேற்ப அமையும் பெரிய சோலார்"], photo2: "images/rooftop-industrial.webp", name: ["Industrial Solar", "தொழிற்சாலை சோலார்"], photo: "images/industrial-campus.webp", hero: "images/structure-storm-wide.webp", photo3: "images/rooftop-panels.webp", photoAlt: "Industrial building with rooftop and ground-mount solar (illustration)", pos: "50% 55%",
     title: "Industrial Rooftop Solar in Tamil Nadu | Jesaron Energy",
     desc: "Large rooftop and ground-mount solar for factories, warehouses and cold storage across Tamil Nadu. Reduce power cost with a system designed around your plant load.",
     titleTa: "தொழிற்சாலை சோலார் | ஜெசரோன் எனர்ஜி",
@@ -88,7 +88,7 @@ const PAGES = [
     ]
   },
   {
-    slug: "agricultural-solar", tag: ["Daylight Power for Fields and Borewells", "வயல்கள் மற்றும் ஆழ்துளை கிணறுகளுக்கான பகல் ஒளி மின்சாரம்"], photo2: "images/wind-sunset.webp", name: ["Agricultural Solar", "விவசாய சோலார்"], photo: "images/solar-wind-hills.png", photoAlt: "Solar panels in green hills", pos: "50% 60%",
+    slug: "agricultural-solar", tag: ["Daylight Power for Fields and Borewells", "வயல்கள் மற்றும் ஆழ்துளை கிணறுகளுக்கான பகல் ஒளி மின்சாரம்"], photo2: "images/solar-wind-hills.png", name: ["Agricultural Solar", "விவசாய சோலார்"], photo: "images/agri-solar.webp", hero: "images/wind-sunset.webp", photo3: "images/rooftop-panels.webp", photoAlt: "Solar panels in green hills", pos: "50% 60%",
     title: "Agricultural Solar & Solar Pumps | Jesaron Energy",
     desc: "Solar power for farms across Tamil Nadu: solar water pumping, farm power and cold rooms. Cut diesel and EB cost with a system built for your borewell and fields.",
     titleTa: "விவசாய சோலார் மற்றும் சோலார் பம்ப் | ஜெசரோன் எனர்ஜி",
@@ -108,7 +108,7 @@ const PAGES = [
     ]
   },
   {
-    slug: "solar-consultation", tag: ["Know Before You Invest", "முதலீடு செய்யும் முன் தெரிந்துகொள்ளுங்கள்"], photo2: "images/terrace-structure.webp", name: ["Solar Consultation", "சோலார் ஆலோசனை"], photo: "images/solar-pylons-sunset.png", photoAlt: "Solar field and power lines at sunset", pos: "50% 45%",
+    slug: "solar-consultation", tag: ["Know Before You Invest", "முதலீடு செய்யும் முன் தெரிந்துகொள்ளுங்கள்"], photo2: "images/terrace-structure.webp", name: ["Solar Consultation", "சோலார் ஆலோசனை"], photo: "images/handshake.webp", hero: "images/structure-evening.webp", photo3: "images/rooftop-home.webp", photoAlt: "Solar field and power lines at sunset", pos: "50% 45%",
     title: "Solar & Energy Consultation, System Design | Jesaron Energy",
     desc: "Honest solar and energy consultation: bill analysis, feasibility, savings estimate and detailed system design for homes, businesses and farms.",
     titleTa: "சோலார் மற்றும் ஆற்றல் ஆலோசனை, சிஸ்டம் வடிவமைப்பு | ஜெசரோன் எனர்ஜி",
@@ -128,7 +128,7 @@ const PAGES = [
     ]
   },
   {
-    slug: "battery-energy-storage", tag: ["Store Your Sun, Keep Your Power On", "சூரிய ஆற்றலைச் சேமியுங்கள், மின்சாரத்தைத் தொடருங்கள்"], photo2: "images/night-storm-house.webp", name: ["Battery Energy Storage Systems", "பேட்டரி ஆற்றல் சேமிப்பு சிஸ்டம்"], photo: "images/night-battery-house.webp", photoAlt: "Home running on solar and a wall battery at night (illustration)", pos: "50% 50%",
+    slug: "battery-energy-storage", thumb: "images/battery-thumb.webp", thumbBg: "#ffffff", tag: ["Store Your Sun, Keep Your Power On", "சூரிய ஆற்றலைச் சேமியுங்கள், மின்சாரத்தைத் தொடருங்கள்"], photo2: "images/smart-home-flow.webp", noc2: true, name: ["Battery Energy Storage Systems", "பேட்டரி ஆற்றல் சேமிப்பு சிஸ்டம்"], photo: "images/night-battery-house.webp", hero: "images/promise-home.webp", photo3: "images/smart-home-flow.webp", photoAlt: "Home running on solar and a wall battery at night (illustration)", pos: "50% 50%",
     title: "Solar Battery Storage & Backup Systems | Jesaron Energy",
     desc: "Battery energy storage for homes and businesses: backup during power cuts, hybrid solar and off-grid systems sized to your load.",
     titleTa: "சோலார் பேட்டரி சேமிப்பு மற்றும் பேக்அப் | ஜெசரோன் எனர்ஜி",
@@ -148,7 +148,7 @@ const PAGES = [
     ]
   },
   {
-    slug: "solar-products", tag: ["Quality Parts, Clearly Listed", "தரமான பாகங்கள், தெளிவான பட்டியல்"], photo2: "images/wind-sunset.webp", name: ["Solar Products", "சோலார் பொருட்கள்"], photo: "images/structure-storm-wide.webp", photoAlt: "Elevated mounting structure with solar modules on a terrace, shown in heavy rain (illustration)", pos: "50% 40%",
+    slug: "solar-products", thumb: "images/accessories-range.webp", thumbBg: "#ffffff", tag: ["Quality Parts, Clearly Listed", "தரமான பாகங்கள், தெளிவான பட்டியல்"], photo2: "images/rooftop-home.webp", name: ["Solar Products", "சோலார் பொருட்கள்"], photo: "images/rooftop-panels.webp", hero: "images/structure-storm-wide.webp", photo3: "images/structure-evening.webp", photoAlt: "Elevated mounting structure with solar modules on a terrace, shown in heavy rain (illustration)", pos: "50% 40%",
     title: "Solar Panels, Inverters & Mounting Structures | Jesaron Energy",
     desc: "Solar modules, inverters, mounting structures, batteries and accessories supplied with installation for homes, businesses and farms.",
     titleTa: "சோலார் பேனல், இன்வெர்ட்டர், ஸ்டாண்ட் | ஜெசரோன் எனர்ஜி",
@@ -174,7 +174,7 @@ const PAGES = [
 /* ---------------- product pages (one page per product in the Products menu; Batteries uses /battery-energy-storage) ---------------- */
 const PRODUCT_PAGES = [
   {
-    kind: "product", slug: "solar-modules", tag: ["Panels Sized to Your Roof", "உங்கள் மேற்கூரைக்கு ஏற்ற பேனல்கள்"], photo: "images/rooftop-panels.webp", photoAlt: "Solar panels installed on a rooftop", pos: "50% 50%", photo2: "images/residential-home.webp",
+    kind: "product", slug: "solar-modules", thumb: "images/solar-module-photo.webp", thumbBg: "#ececec", tag: ["Panels Sized to Your Roof", "உங்கள் மேற்கூரைக்கு ஏற்ற பேனல்கள்"], photo: "images/residential-home.webp", hero: "images/rooftop-panels.webp", photo3: "images/rooftop-home.webp", photoAlt: "Solar panels installed on a rooftop", pos: "50% 50%", photo2: "images/why-process-new.webp",
     name: ["Solar Modules", "சோலார் மாட்யூல்கள்"],
     title: "Solar Modules and Panels for Homes and Businesses | Jesaron Energy",
     desc: "Mono-crystalline, TOPCon and bifacial solar modules supplied and installed by Jesaron Energy across Tamil Nadu. Brand, model and warranty listed in your quotation.",
@@ -196,7 +196,7 @@ const PRODUCT_PAGES = [
     ]
   },
   {
-    kind: "product", slug: "solar-inverters", tag: ["The Brain of Your System", "உங்கள் சிஸ்டத்தின் மூளை"], photo: "images/smart-home-flow.webp", photoAlt: "Home powered by solar with an inverter and monitoring (illustration)", pos: "50% 50%", photo2: "images/solar-inverter-kit.webp",
+    kind: "product", slug: "solar-inverters", thumb: "images/solar-inverter-kit.webp", thumbBg: "#ffffff", tag: ["The Brain of Your System", "உங்கள் சிஸ்டத்தின் மூளை"], photo: "images/smart-home-flow.webp", hero: "images/night-battery-house.webp", photo3: "images/solar-inverter-kit.webp", photoAlt: "Home powered by solar with an inverter and monitoring (illustration)", pos: "50% 38%", photo2: "images/residential-home.webp",
     name: ["Solar Inverters", "சோலார் இன்வெர்ட்டர்கள்"],
     title: "Solar Inverters: On-Grid, Hybrid and Off-Grid | Jesaron Energy",
     desc: "On-grid, hybrid and off-grid solar inverters with generation monitoring, supplied and installed by Jesaron Energy across Tamil Nadu.",
@@ -218,7 +218,7 @@ const PRODUCT_PAGES = [
     ]
   },
   {
-    kind: "product", slug: "mounting-structures", tag: ["Built to Stand the Weather", "வானிலையைத் தாங்கும்படி கட்டப்பட்டது"], photo: "images/structure-storm-wide.webp", photoAlt: "Raised solar mounting structure in a storm (illustration)", pos: "50% 40%", photo2: "images/structure-evening.webp",
+    kind: "product", slug: "mounting-structures", tag: ["Built to Stand the Weather", "வானிலையைத் தாங்கும்படி கட்டப்பட்டது"], photo: "images/mounting-structure.webp", hero: "images/structure-storm-wide.webp", photo3: "images/structure-evening.webp", photoAlt: "Large steel solar mounting structure with panels overhead", pos: "50% 45%", photo2: "images/structure-family.webp",
     name: ["Mounting Structures", "மவுண்டிங் ஸ்டாண்ட்கள்"],
     title: "Solar Mounting Structures for Roofs and Terraces | Jesaron Energy",
     desc: "Hot-dip galvanised solar mounting structures for flat roofs, sheet roofs, raised terraces and ground-mount sites in Tamil Nadu.",
@@ -240,7 +240,7 @@ const PRODUCT_PAGES = [
     ]
   },
   {
-    kind: "product", slug: "solar-accessories", tag: ["The Small Parts That Keep It Safe", "பாதுகாப்பைத் தரும் சிறிய பாகங்கள்"], photo: "images/rooftop-industrial.webp", photoAlt: "Rooftop solar installation with cabling and protection equipment", pos: "50% 50%", photo2: "images/rooftop-panels.webp",
+    kind: "product", slug: "solar-accessories", thumb: "images/accessories-kit.webp", thumbBg: "#ffffff", tag: ["The Small Parts That Keep It Safe", "பாதுகாப்பைத் தரும் சிறிய பாகங்கள்"], photo: "images/accessories-kit.webp", hero: "images/rooftop-panels.webp", photo3: "images/accessories-range.webp", contain: true, photoAlt: "Solar accessories: DC cable, MC4 connectors, AJB and ACDB protection boxes, lugs and fittings", pos: "50% 55%", photo2: "images/why-process-new.webp",
     name: ["Solar Accessories", "சோலார் துணைப்பொருட்கள்"],
     title: "Solar Cables, Protection and Earthing Accessories | Jesaron Energy",
     desc: "Solar cables, connectors, DC and AC protection boxes, earthing kits and monitoring devices supplied with every Jesaron Energy installation.",
@@ -288,7 +288,7 @@ const MODULE_SECTION = () => {
     <div class="head"><span class="eyebrow">${t(["Solar modules", "சோலார் மாட்யூல்கள்"])}</span><h2>${t(["Jesaron SS-600+ series", "ஜெசரோன் SS-600+ சீரிஸ்"])}</h2>
       <p>${t(["A solar panel designed for homes. TOPCon half-cut G2G bifacial module.", "வீடுகளுக்காக வடிவமைக்கப்பட்ட சோலார் பேனல். TOPCon ஹாஃப்-கட் G2G பைஃபேஷியல் மாட்யூல்."])}</p></div>
     <div class="mod-grid">
-      <div class="mod-art rv rv-l"><span class="mod-frame"><img class="mod-img" src="images/solar-module.webp" alt="Solar module (illustration)" width="456" height="640" loading="lazy"></span><span class="mod-badge">${t(["TOPCon Half-Cut G2G Bifacial", "TOPCon ஹாஃப்-கட் G2G பைஃபேஷியல்"])}</span><em class="mod-note">${t(["Illustration", "எடுத்துக்காட்டு படம்"])}</em></div>
+      <div class="mod-art rv rv-l"><span class="mod-frame"><img class="mod-img" src="images/solar-module-photo.webp" alt="Front and back of a half-cut bifacial solar module" width="421" height="430" loading="lazy"></span><span class="mod-badge">${t(["TOPCon Half-Cut G2G Bifacial", "TOPCon ஹாஃப்-கட் G2G பைஃபேஷியல்"])}</span><em class="mod-note">${t(["Illustrative product image", "எடுத்துக்காட்டு தயாரிப்பு படம்"])}</em></div>
       <div class="mod-stats">
         ${stats.map(([n, s, sta, l], i) => `<div class="mod-stat rv" style="--i:${i}"><b data-count="${n}" data-suffix="${s}" data-suffix-ta="${sta}">0</b><span>${t(l)}</span></div>`).join("\n        ")}
         <div class="mod-stat rv" style="--i:2"><b>&gt; 22%</b><span>${t(["Module efficiency", "மாட்யூல் செயல்திறன்"])}</span></div>
@@ -308,7 +308,7 @@ const MODULE_SECTION = () => {
 
 
 /* INVERTER_SECTION: solar inverters block on the products page */
-const INVERTER_SECTION = () => {
+const INVERTER_SECTION = (img = "images/solar-inverter-kit.webp", alt = "Solar inverter with solar panels, mounting structure and cables (illustrative product image)", w = 900, h = 703) => {
   const items = [
     [["On-grid inverters", "ஆன்-கிரிட் இன்வெர்ட்டர்கள்"], ["Run your home from solar in the daytime and send extra units to the grid through net metering.", "பகலில் வீட்டை சோலாரில் இயக்கி, மீதமுள்ள யூனிட்களை நெட் மீட்டரிங் மூலம் கிரிட்டுக்கு அனுப்புகிறது."]],
     [["Hybrid inverters", "ஹைப்ரிட் இன்வெர்ட்டர்கள்"], ["Work with a battery so important loads keep running when the grid goes off.", "பேட்டரியுடன் இணைந்து, மின்தடை நேரத்திலும் முக்கிய சாதனங்களை இயக்கும்."]],
@@ -317,7 +317,7 @@ const INVERTER_SECTION = () => {
   ];
   return `<section class="sec invsec" id="inverters">
   <div class="wrap inv-grid">
-    <div class="inv-art rv rv-l"><img src="images/solar-inverter-kit.webp" alt="Solar inverter with solar panels, mounting structure and cables (illustrative product image)" width="900" height="703" loading="lazy"><em>${t(["Illustrative product image", "எடுத்துக்காட்டு பொருள் படம்"])}</em></div>
+    <div class="inv-art rv rv-l"><img src="${img}" alt="${alt}" width="${w}" height="${h}" loading="lazy"><em>${t(["Illustrative product image", "எடுத்துக்காட்டு பொருள் படம்"])}</em></div>
     <div class="inv-copy">
       <span class="eyebrow">${t(["Solar inverters", "சோலார் இன்வெர்ட்டர்கள்"])}</span>
       <h2>${t(["The brain of your solar system", "உங்கள் சோலார் சிஸ்டத்தின் மூளை"])}</h2>
@@ -502,6 +502,71 @@ idx = idx.replace(/<script type="application\/ld\+json">[\s\S]*?<\/script>/, () 
 fs.writeFileSync("index.html", idx);
 idx = fs.readFileSync("index.html", "utf8");
 
+
+/* ---------------- more FAQs per page, so every page answers what its visitors actually ask ---------------- */
+const EXTRA_FAQS = {
+  "residential-solar": [
+    [["How long does installation take?", "நிறுவ எவ்வளவு நாள் ஆகும்?"], ["For a typical home, installation takes a few days once the materials arrive. Approvals such as net metering depend on the EB, so we give a realistic timeline in your quotation.", "ஒரு சாதாரண வீட்டுக்கு பொருட்கள் வந்த பிறகு நிறுவ சில நாட்கள் ஆகும். நெட் மீட்டரிங் போன்ற அனுமதிகள் EB-யைப் பொறுத்தது; அதனால் உண்மையான கால அளவை விலைப்பட்டியலில் தெரிவிப்போம்."]],
+    [["What is net metering?", "நெட் மீட்டரிங் என்றால் என்ன?"], ["Net metering lets your home send extra solar units to the grid and use them later. Your EB bill is reduced by the units you send. We prepare the application and follow it up.", "நெட் மீட்டரிங்கில் உங்கள் வீட்டில் மிச்சமாகும் சோலார் யூனிட்கள் கிரிட்டுக்குச் சென்று, பின்னர் பயன்படும். அனுப்பிய யூனிட்கள் அளவுக்கு EB பில் குறையும். விண்ணப்பத்தை நாங்கள் தயார் செய்து பின்தொடர்வோம்."]],
+    [["Does solar work on cloudy or rainy days?", "மேகமூட்டம், மழை நாட்களில் சோலார் வேலை செய்யுமா?"], ["Yes, but it makes less power. A system is sized for the whole year's sunshine, so the yearly saving still works out.", "ஆம், ஆனால் உற்பத்தி குறையும். ஆண்டு முழுவதற்கான சூரிய ஒளியை வைத்து சிஸ்டம் அளவிடப்படுவதால், ஆண்டுச் சேமிப்பு சரியாகவே இருக்கும்."]],
+    [["Do I need a battery for home solar?", "வீட்டு சோலாருக்கு பேட்டரி தேவையா?"], ["Not always. An on-grid system without a battery gives the best saving for the cost. Add a battery only if you face frequent power cuts and want backup.", "எப்போதும் தேவையில்லை. பேட்டரி இல்லாத ஆன்-கிரிட் சிஸ்டம் செலவுக்கு ஏற்ற சிறந்த சேமிப்பைத் தரும். அடிக்கடி மின்தடை இருந்து பேக்அப் வேண்டும் என்றால் மட்டும் பேட்டரி சேர்க்கலாம்."]]
+  ],
+  "commercial-solar": [
+    [["Will solar cut my bill during the day?", "பகலில் சோலார் என் பில்லைக் குறைக்குமா?"], ["Yes. Solar supplies your daytime load first, so you buy fewer units from the grid. Businesses that work in the daytime benefit the most.", "ஆம். பகல் நேர தேவையை முதலில் சோலார் பூர்த்தி செய்வதால், கிரிட்டிலிருந்து வாங்கும் யூனிட்கள் குறையும். பகலில் இயங்கும் தொழில்களுக்கு அதிக பலன்."]],
+    [["Will installation disturb my business?", "நிறுவல் என் தொழிலுக்கு இடையூறாக இருக்குமா?"], ["We plan the work around your working hours where possible and agree the schedule with you beforehand.", "முடிந்தவரை உங்கள் வேலை நேரத்துக்கு ஏற்ப திட்டமிட்டு, அட்டவணையை முன்பே உங்களுடன் ஒப்புக்கொள்வோம்."]],
+    [["Can I see my generation?", "என் உற்பத்தியைப் பார்க்க முடியுமா?"], ["Yes. A monitoring app or display shows what your system makes, so you can compare it with your bill.", "முடியும். கண்காணிப்பு ஆப் அல்லது டிஸ்பிளே உங்கள் சிஸ்டம் எவ்வளவு உற்பத்தி செய்கிறது என்று காட்டும்; பில்லுடன் ஒப்பிடலாம்."]],
+    [["Who looks after the system later?", "பின்னர் சிஸ்டத்தை யார் கவனிப்பார்கள்?"], ["We stay reachable for service and questions after installation.", "நிறுவலுக்குப் பிறகும் சேவை மற்றும் கேள்விகளுக்கு நாங்கள் தொடர்பில் இருப்போம்."]]
+  ],
+  "industrial-solar": [
+    [["Do you study my load before designing?", "வடிவமைக்கும் முன் என் மின் தேவையை ஆய்வு செய்வீர்களா?"], ["Yes. We study your daytime load, sanctioned demand and the roof or land available before we size the system.", "ஆம். சிஸ்டத்தை அளவிடும் முன் உங்கள் பகல் நேர தேவை, அனுமதிக்கப்பட்ட டிமாண்ட், கிடைக்கும் மேற்கூரை அல்லது நிலத்தை ஆய்வு செய்வோம்."]],
+    [["Roof or ground-mount for a factory?", "தொழிற்சாலைக்கு மேற்கூரையா, தரையில் பொருத்துவதா?"], ["A roof is quicker and uses idle space. Ground-mount suits large loads or plants with no spare roof. We compare both at the site visit.", "மேற்கூரை விரைவானது, பயன்படாத இடத்தைப் பயன்படுத்தும். பெரிய தேவை அல்லது மேற்கூரை இல்லாத ஆலைக்கு தரையில் பொருத்துவது ஏற்றது. தள ஆய்வில் இரண்டையும் ஒப்பிடுவோம்."]],
+    [["Can my roof take the load?", "என் மேற்கூரை எடையைத் தாங்குமா?"], ["Our engineers check the roof sheeting and structure at the site visit and design the mounting to suit it.", "எங்கள் பொறியாளர்கள் தள ஆய்வில் கூரைத் தகடு, கட்டமைப்பைச் சரிபார்த்து, அதற்கு ஏற்ப ஸ்டாண்டை வடிவமைப்பார்கள்."]],
+    [["What monitoring do I get?", "என்ன கண்காணிப்பு கிடைக்கும்?"], ["You can see generation and basic performance data to spot dips early. The details depend on the inverter and monitoring set chosen.", "உற்பத்தி மற்றும் அடிப்படை செயல்திறன் தரவைப் பார்த்து, குறைவுகளை முன்பே கண்டறியலாம். விவரங்கள் தேர்ந்தெடுத்த இன்வெர்ட்டர், கண்காணிப்பு கருவியைப் பொறுத்தது."]]
+  ],
+  "agricultural-solar": [
+    [["What size solar pump do I need?", "எந்த அளவு சோலார் பம்ப் தேவை?"], ["It depends on the borewell depth, your water need and the pump type. We check these at the site visit and size the panels to match.", "ஆழ்துளை கிணற்றின் ஆழம், தண்ணீர் தேவை, பம்ப் வகையைப் பொறுத்தது. தள ஆய்வில் இவற்றைச் சரிபார்த்து, அதற்கு ஏற்ப பேனல்களை அளவிடுவோம்."]],
+    [["Can a solar pump run at night?", "இரவில் சோலார் பம்ப் ஓடுமா?"], ["Panels power the pump in the daytime. For water at other times, many farmers store water in a tank during the day.", "பகலில் பேனல்கள் பம்பை இயக்கும். மற்ற நேரங்களில் தண்ணீருக்காக, பல விவசாயிகள் பகலிலேயே தொட்டியில் சேமிப்பார்கள்."]],
+    [["Does a solar pump need much maintenance?", "சோலார் பம்புக்கு அதிக பராமரிப்பு தேவையா?"], ["Very little. Keep the panels clean and free of shade. We stay reachable for service.", "மிகக் குறைவு. பேனல்களை சுத்தமாகவும் நிழல் இல்லாமலும் வைத்திருங்கள். சேவைக்கு நாங்கள் தொடர்பில் இருப்போம்."]],
+    [["Can I run farm lights or small motors too?", "பண்ணை விளக்கு, சிறிய மோட்டார் இயக்க முடியுமா?"], ["Yes. A solar system can also run lights and small motors. We size it for what you connect.", "முடியும். சோலார் சிஸ்டம் விளக்குகள், சிறிய மோட்டார்களையும் இயக்கும். இணைக்கும் சாதனங்களுக்கு ஏற்ப அளவிடுவோம்."]]
+  ],
+  "solar-consultation": [
+    [["How long does the consultation take?", "ஆலோசனைக்கு எவ்வளவு நேரம் ஆகும்?"], ["A site visit for a home or shop usually takes about an hour. Larger sites take longer.", "வீடு அல்லது கடைக்கு தள ஆய்வு பொதுவாக ஒரு மணி நேரம் ஆகும். பெரிய இடங்களுக்கு அதிக நேரம் ஆகும்."]],
+    [["Do I have to buy after the consultation?", "ஆலோசனைக்குப் பிறகு வாங்கியே ஆக வேண்டுமா?"], ["No. The consultation and quotation are free and there is no obligation to go ahead.", "இல்லை. ஆலோசனையும் விலைப்பட்டியலும் இலவசம்; தொடர வேண்டும் என்ற கட்டாயம் இல்லை."]],
+    [["What happens at the site visit?", "தள ஆய்வில் என்ன நடக்கும்?"], ["We check your roof or land, shading and direction, your bills and your goals, then explain the size and type that suits you.", "மேற்கூரை அல்லது நிலம், நிழல், திசை, உங்கள் பில், இலக்குகளைச் சரிபார்த்து, உங்களுக்கு ஏற்ற அளவு மற்றும் வகையை விளக்குவோம்."]],
+    [["Can you explain another company's quotation?", "வேறு நிறுவனத்தின் விலைப்பட்டியலை விளக்க முடியுமா?"], ["Yes. Share it with us and we will explain the items, brands and warranty in plain words.", "முடியும். எங்களிடம் பகிருங்கள்; பொருட்கள், பிராண்டுகள், வாரண்டியை எளிய வார்த்தைகளில் விளக்குவோம்."]]
+  ],
+  "battery-energy-storage": [
+    [["Can I add a battery to my existing solar?", "இருக்கும் சோலாருடன் பேட்டரி சேர்க்க முடியுமா?"], ["Often yes, but it depends on your inverter. A hybrid inverter or an AC-coupled battery may be needed. We check at the site visit.", "பெரும்பாலும் முடியும்; ஆனால் உங்கள் இன்வெர்ட்டரைப் பொறுத்தது. ஹைப்ரிட் இன்வெர்ட்டர் அல்லது AC-கப்பிள்டு பேட்டரி தேவைப்படலாம். தள ஆய்வில் சரிபார்ப்போம்."]],
+    [["How long does a battery last?", "பேட்டரி எத்தனை ஆண்டுகள் நீடிக்கும்?"], ["Life depends on the battery type, how deeply it is used and the warranty. We write the warranty terms in your quotation.", "ஆயுள் பேட்டரி வகை, எவ்வளவு ஆழமாக பயன்படுத்துகிறீர்கள், வாரண்டியைப் பொறுத்தது. வாரண்டி நிபந்தனைகளை விலைப்பட்டியலில் எழுதுவோம்."]],
+    [["Is a battery safe at home?", "வீட்டில் பேட்டரி பாதுகாப்பானதா?"], ["A battery needs proper protection, ventilation and placement. We fit it with the right breakers and earthing and keep space around it.", "பேட்டரிக்கு சரியான பாதுகாப்பு, காற்றோட்டம், இடம் தேவை. சரியான பிரேக்கர், எர்த்திங்குடன் சுற்றிலும் இடம் விட்டு பொருத்துவோம்."]],
+    [["Does the battery work during a power cut?", "மின்தடையின்போது பேட்டரி வேலை செய்யுமா?"], ["With a hybrid inverter and battery, yes. The loads you choose keep running during a cut. We decide the loads together with you.", "ஹைப்ரிட் இன்வெர்ட்டருடன் பேட்டரி இருந்தால் ஆம். நீங்கள் தேர்ந்தெடுத்த சாதனங்கள் மின்தடையிலும் இயங்கும். எந்த சாதனங்கள் என்பதை உங்களுடன் சேர்ந்து முடிவு செய்வோம்."]]
+  ],
+  "solar-products": [
+    [["Do you only supply, or supply and install?", "பொருட்களை மட்டும் தருவீர்களா, நிறுவவும் செய்வீர்களா?"], ["We supply and install, so one team is responsible for the full system.", "நாங்கள் வழங்கி நிறுவவும் செய்வோம்; முழு சிஸ்டத்துக்கும் ஒரே குழு பொறுப்பு."]],
+    [["Are warranties given in writing?", "வாரண்டி எழுத்தில் கிடைக்குமா?"], ["Yes. The warranty terms of the panels, inverter and battery are written in your quotation.", "ஆம். பேனல், இன்வெர்ட்டர், பேட்டரி வாரண்டி நிபந்தனைகள் உங்கள் விலைப்பட்டியலில் எழுதப்படும்."]],
+    [["Can I choose the brand?", "பிராண்டை நான் தேர்வு செய்யலாமா?"], ["Yes. We suggest options at different budgets and list the brand and model you choose.", "ஆம். வெவ்வேறு பட்ஜெட்டுக்கான தேர்வுகளைச் சொல்லி, நீங்கள் தேர்ந்த பிராண்ட், மாடலை பட்டியலிடுவோம்."]],
+    [["Who services the products later?", "பின்னர் பொருட்களுக்கு யார் சேவை செய்வார்கள்?"], ["We stay your first point of contact for service, and help with the maker's warranty process where needed.", "சேவைக்கு நாங்களே முதல் தொடர்பு; தேவைப்படும்போது தயாரிப்பாளரின் வாரண்டி நடைமுறைக்கும் உதவுவோம்."]]
+  ],
+  "solar-modules": [
+    [["What is the difference between mono and bifacial panels?", "மோனோ மற்றும் பைஃபேசியல் பேனல்களுக்கு என்ன வேறுபாடு?"], ["A mono panel collects light from the front. A bifacial panel also collects light reflected onto its back, which helps most on light-coloured roofs and open ground.", "மோனோ பேனல் முன்புறத்தில் ஒளியைப் பெறும். பைஃபேசியல் பேனல் பின்புறத்தில் பிரதிபலிக்கும் ஒளியையும் பெறும்; வெளிர் நிற மேற்கூரை, திறந்த தரையில் அதிக பலன்."]],
+    [["How many panels will my roof take?", "என் மேற்கூரையில் எத்தனை பேனல்கள் பொருந்தும்?"], ["It depends on your shadow-free area, roughly 100 sq ft for each kW. We measure at the site visit and give you the exact count.", "நிழல் இல்லாத இடத்தைப் பொறுத்தது; ஒரு kW-க்கு சுமார் 100 சதுர அடி. தள ஆய்வில் அளந்து சரியான எண்ணிக்கையைத் தருவோம்."]]
+  ],
+  "solar-inverters": [
+    [["What size inverter do I need?", "எந்த அளவு இன்வெர்ட்டர் தேவை?"], ["It is usually close to the size of your solar array. We match it to your panels and load and write the size in your quotation.", "பொதுவாக உங்கள் சோலார் அமைப்பின் அளவுக்கு அருகில் இருக்கும். பேனல்கள், மின் தேவைக்கு ஏற்ப பொருத்தி, அளவை விலைப்பட்டியலில் எழுதுவோம்."]],
+    [["What if the inverter shows a fault?", "இன்வெர்ட்டரில் பழுது காட்டினால் என்ன செய்வது?"], ["Call us. We guide you through simple checks, and our team handles service under the warranty.", "எங்களை அழையுங்கள். எளிய சோதனைகளை வழிகாட்டுவோம்; வாரண்டியில் சேவையை எங்கள் குழு கவனிக்கும்."]]
+  ],
+  "mounting-structures": [
+    [["How much wind can the structure take?", "ஸ்டாண்ட் எவ்வளவு காற்றைத் தாங்கும்?"], ["Our structures are designed for high wind speeds, rated up to 190 km/h and certified by Chartered Engineers.", "எங்கள் ஸ்டாண்ட்கள் அதிக காற்றின் வேகத்துக்கு வடிவமைக்கப்பட்டவை; 190 கிமீ/மணி வரை தாங்கும் தரத்தில், Chartered Engineers சான்றிதழுடன்."]],
+    [["Will fixing the structure damage my roof?", "ஸ்டாண்ட் பொருத்துவது என் மேற்கூரையை பாதிக்குமா?"], ["We use fixing and sealing methods that suit your roof type, and we agree the method with you at the site visit.", "உங்கள் மேற்கூரை வகைக்கு ஏற்ற பொருத்தல், சீலிங் முறைகளைப் பயன்படுத்துவோம்; தள ஆய்வில் முறையை உங்களுடன் முடிவு செய்வோம்."]]
+  ],
+  "solar-accessories": [
+    [["Which protection devices are fitted?", "என்ன பாதுகாப்பு சாதனங்கள் பொருத்தப்படும்?"], ["Breakers and surge protection on both the DC and AC side, matched to the size of your system.", "உங்கள் சிஸ்டம் அளவுக்கு ஏற்ப DC மற்றும் AC பக்கங்களில் பிரேக்கர்கள், சர்ஜ் பாதுகாப்பு."]],
+    [["Do the cables need replacing often?", "கேபிள்களை அடிக்கடி மாற்ற வேண்டுமா?"], ["Solar-rated, UV-resistant cables are made for outdoor use and last many years. We check them during service.", "சோலாருக்கான புற ஊதா எதிர்ப்பு கேபிள்கள் வெளிப்புறத்துக்காக உருவாக்கப்பட்டவை; பல ஆண்டுகள் நீடிக்கும். சேவையின்போது சரிபார்ப்போம்."]],
+    [["Can monitoring be added to an existing system?", "இருக்கும் சிஸ்டத்தில் கண்காணிப்பு சேர்க்க முடியுமா?"], ["In many cases yes, depending on your inverter. We check at a site visit.", "பல சமயங்களில் முடியும்; உங்கள் இன்வெர்ட்டரைப் பொறுத்தது. தள ஆய்வில் சரிபார்ப்போம்."]]
+  ]
+};
+[...PAGES, ...PRODUCT_PAGES].forEach(pg => { if (EXTRA_FAQS[pg.slug]) pg.faqs = [...pg.faqs, ...EXTRA_FAQS[pg.slug]]; });
+
 /* ---------------- header / footer for inner pages ---------------- */
 const fixLinks = h => h.replace(/href="#(?!top")/g, 'href="/#');
 const header = fixLinks(grab('<div class="progress"', "</header>")).replace('<a href="#top">Home</a>', '<a href="/">Home</a>');
@@ -549,7 +614,7 @@ ${header}
 
 <main>
 <section class="phero2">
-  <img class="phero-bg" src="/${p.photo}" alt="${esc(p.photoAlt)}" style="object-position:${p.pos}" fetchpriority="high">
+  <img class="phero-bg" src="/${p.hero || p.photo}" alt="${esc(p.photoAlt)}" style="object-position:${p.pos}" fetchpriority="high">
   <div class="phero-shade"></div>
   <div class="wrap phero-in">
     <span class="kick">Your Power Our Promise</span>
@@ -561,8 +626,8 @@ ${header}
 <section class="sec intro">
   <div class="wrap intro-grid">
     <div class="collage">
-      <img class="c1" src="/${p.photo}" alt="${esc(p.photoAlt)}" width="800" height="600" loading="lazy" style="object-position:${p.pos}">
-      <img class="c2" src="/${p.photo2}" alt="" width="800" height="600" loading="lazy">
+      <img class="c1${p.contain ? " ct" : ""}" src="/${p.photo}" alt="${esc(p.photoAlt)}" width="800" height="600" loading="lazy" style="object-position:${p.pos}">
+      ${p.noc2 ? "" : `<img class="c2" src="/${p.photo2}" alt="" width="800" height="600" loading="lazy">`}
       <div class="badge25"><b>25+</b><span>${t(["Years", "ஆண்டுகள்"])}</span><small>${t(["Typical panel life", "பேனலின் வழக்கமான ஆயுள்"])}</small></div>
     </div>
     <div class="intro-copy">
@@ -598,7 +663,7 @@ ${header}
 <section class="sec adv">
   <div class="wrap adv-grid">
     <div class="adv-photo">
-      <img src="/${p.photo2}" alt="" width="800" height="600" loading="lazy">
+      <img${p.contain ? " class=\"ct\"" : ""} src="/${p.photo3 || p.photo2}" alt="" width="800" height="600" loading="lazy">
       <div class="floatcard"><h3>${t(p.name)}</h3><p>${t(["Designed around your site and your bill.", "உங்கள் இடம் மற்றும் பில்லுக்கு ஏற்ப வடிவமைக்கப்பட்டது."])}</p></div>
     </div>
     <div class="adv-copy">
@@ -617,7 +682,7 @@ ${header}
   </div>
 </section>
 
-${p.slug === "solar-products" ? MODULE_SECTION() + INVERTER_SECTION() + SPEC_SECTION() : p.slug === "solar-modules" ? MODULE_SECTION() : p.slug === "solar-inverters" ? INVERTER_SECTION() : p.slug === "mounting-structures" ? SPEC_SECTION() : ""}
+${p.slug === "solar-products" ? MODULE_SECTION() + INVERTER_SECTION() + SPEC_SECTION() : p.slug === "solar-modules" ? MODULE_SECTION() : p.slug === "solar-inverters" ? INVERTER_SECTION("images/promise-home.webp", "Home with solar panels, a wall inverter and battery at night (illustrative image)", 1000, 667) : p.slug === "mounting-structures" ? SPEC_SECTION() : ""}
 
 <section class="sec alt" id="faq">
   <div class="wrap faq-wrap">
@@ -638,8 +703,8 @@ ${p.slug === "solar-products" ? MODULE_SECTION() + INVERTER_SECTION() + SPEC_SEC
 <section class="sec">
   <div class="wrap">
     <div class="head"><h2>${t(p.kind === "product" ? ["More solar products", "மேலும் சோலார் பொருட்கள்"] : C.other)}</h2></div>
-    <div class="chips">
-      ${other.map(o => `<a href="/${o.slug}">${t(o.name)}</a>`).join("\n      ")}
+    <div class="mc-grid" data-n="${other.length}">
+      ${other.map(o => `<a class="mc" href="/${o.slug}"><span class="mc-img"${o.thumb ? ` style="background:${o.thumbBg}"` : ""}><img${o.thumb ? " class=\"ct\"" : ""} src="/${o.thumb || o.photo}" alt="" width="400" height="260" loading="lazy" style="object-position:${o.pos}"></span><span class="mc-body"><b>${t(o.name)}</b><small>${t(o.tag)}</small><i>${t(C.more)}</i></span></a>`).join("\n      ")}
     </div>
   </div>
 </section>
