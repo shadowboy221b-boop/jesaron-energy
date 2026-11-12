@@ -2033,3 +2033,14 @@ html.noanim .inv-art img{animation:none}
 html.noanim .adv2-us .adv-tab-ic,html.noanim .adv2-av svg{animation:none}
 @media(max-width:900px){.adv2-grid{grid-template-columns:1fr;gap:30px}}
 @media(max-width:520px){.adv2-cmp{grid-template-columns:1fr}}
+/* hero energy-flow card: transparent glass, still readable */
+.hero-ef .sundial{background:linear-gradient(180deg,rgba(7,20,42,.2),rgba(7,20,42,.36))!important;border:1px solid rgba(255,210,122,.5);box-shadow:0 30px 70px -34px rgba(0,0,0,.7)}
+.hero-ef .sundial::before{background:radial-gradient(circle at 50% 62%,rgba(255,190,70,.18),transparent 60%)}
+.hero-ef .ef-t{paint-order:stroke;stroke:rgba(4,12,28,.85);stroke-width:3px;stroke-linejoin:round}
+.hero-ef .ef-c{fill:rgba(8,24,54,.55)!important}
+.hero-ef .sd-top span{text-shadow:0 1px 6px rgba(0,0,0,.8)}
+.hero-ef .sd-stats>div{background:rgba(10,30,62,.5);border:1px solid rgba(255,210,122,.45)}
+.hero-ef .sd-stats b,.hero-ef .sd-stats small,.hero-ef .sd-note{text-shadow:0 1px 6px rgba(0,0,0,.85)}
+/* hero energy card: remove the dark wrapper so the glass is really see-through */
+.lv-card.hero-ef{background:transparent!important;padding:0!important;box-shadow:none!important;border-radius:26px}
+.lv-card.hero-ef .sundial{border-radius:26px;background:linear-gradient(180deg,rgba(7,20,42,.22),rgba(7,20,42,.38))!important;border:1px solid rgba(255,210,122,.55)!important;box-shadow:0 30px 70px -34px rgba(0,0,0,.6)!important}
