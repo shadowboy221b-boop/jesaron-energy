@@ -1931,8 +1931,8 @@ html[lang=ta] .legal .legal-sec h2{font-family:"Noto Sans Tamil",inherit}
 @media(max-width:900px){.legal .legal-wrap{grid-template-columns:1fr;gap:26px}.legal-toc{position:static}.legal .legal-sec p{padding-left:0}}
 /* Our promise: picture background */
 #promise{position:relative;overflow:hidden;isolation:isolate;background:var(--d1)}
-#promise::before{content:"";position:absolute;inset:-4%;z-index:-2;background:url("/images/structure-evening.webp") center 60%/cover no-repeat;animation:kenb2 18s ease-in-out infinite alternate}
-#promise::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,rgba(var(--dk-rgb),.92) 0%,rgba(var(--dk-rgb),.8) 45%,rgba(var(--dk-rgb),.7) 100%)}
+#promise::before{content:"";position:absolute;inset:-4%;z-index:-2;background:url("/images/promise-sunrise.webp") center 78%/cover no-repeat;animation:kenb2 18s ease-in-out infinite alternate}
+#promise::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,rgba(var(--dk-rgb),.9) 0%,rgba(var(--dk-rgb),.68) 48%,rgba(var(--dk-rgb),.22) 100%)}
 html.noanim #promise::before{animation:none}
 /* video section: animated backdrop (transform/opacity only) */
 .cine-fx{position:absolute;inset:0;overflow:hidden;pointer-events:none;z-index:0}
@@ -2183,3 +2183,20 @@ html[lang=ta] .phero2 h1{font-size:clamp(22px,2.4vw,32px)}
 .phero2 .kick{font-size:12px;margin-bottom:6px}
 .phero2 .crumbs{padding-top:9px;font-size:12px}
 @media (max-width:700px){.phero2{min-height:210px}.phero2 .phero-in{padding-top:56px;padding-bottom:18px}}
+
+/* "How it works": real sunset photo with slow camera push, a breathing sun glow, a light sweep across the panels and rising sparks */
+.fl-photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 58%;transform-origin:30% 45%;animation:fpZoom 28s ease-in-out infinite alternate}
+@keyframes fpZoom{from{transform:scale(1.02)}to{transform:scale(1.13)}}
+.fp-shade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(var(--dk-rgb),.8) 0%,rgba(var(--dk-rgb),.6) 42%,rgba(var(--dk-rgb),.8) 100%)}
+.fp-sun{position:absolute;left:28%;top:32%;width:420px;height:420px;margin:-210px 0 0 -210px;border-radius:50%;background:radial-gradient(circle,rgba(255,226,150,.55),rgba(255,170,70,.18) 40%,transparent 68%);mix-blend-mode:screen;animation:fbPulse 6s ease-in-out infinite alternate}
+.fp-sweep{position:absolute;top:0;bottom:0;left:0;width:22%;background:linear-gradient(100deg,transparent,rgba(255,236,190,.16),transparent);transform:translateX(-120%) skewX(-24deg);animation:fbSweep 9s ease-in-out infinite}
+@media (max-width:760px){.fl-photo img{object-position:35% 58%}.fp-sun{width:280px;height:280px;margin:-140px 0 0 -140px}}
+@media (prefers-reduced-motion:reduce){.fl-photo img,.fp-sun,.fp-sweep{animation:none!important}}
+
+/* "How it works" icons: two-tone product icons instead of thin line icons */
+.fl-st .fl-ic svg.ri,.fl-st.lit .fl-ic svg.ri{width:46px;height:46px;stroke:none!important;transition:transform .5s,filter .5s}
+.fl-st.lit .fl-ic svg.ri{filter:drop-shadow(0 0 8px rgba(var(--glow-rgb),.55))}
+
+/* step icons supplied as pictures */
+.fl-ic img.ri-img{display:block;width:46px;height:46px;object-fit:contain;transition:filter .5s,transform .5s}
+.fl-st.lit .fl-ic img.ri-img{filter:drop-shadow(0 0 8px rgba(var(--glow-rgb),.55))}
