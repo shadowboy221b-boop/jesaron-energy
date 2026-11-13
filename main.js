@@ -581,3 +581,11 @@ card.addEventListener("pointerenter",function(){touched=true;clearInterval(timer
 function start(){if(touched||timer||document.documentElement.classList.contains("noanim"))return;timer=setInterval(function(){if(touched||document.hidden)return;go((cur+1)%chips.length);},6000);}
 if("IntersectionObserver"in window)new IntersectionObserver(function(es){es.forEach(function(x){if(x.isIntersecting)start();else{clearInterval(timer);timer=null;}});},{threshold:.5}).observe(card);
 })();
+
+
+/* hero background: rising energy sparks */
+(function(){var box=document.getElementById("hx2Sparks");if(!box)return;if(document.documentElement.classList.contains("noanim"))return;
+var n=window.innerWidth<800?14:28,f=document.createDocumentFragment();
+for(var i=0;i<n;i++){var s=document.createElement("i");s.className="hx2-sp";var z=2+Math.random()*4;
+s.style.cssText="left:"+(Math.random()*100).toFixed(1)+"%;width:"+z.toFixed(1)+"px;height:"+z.toFixed(1)+"px;--t:"+(7+Math.random()*8).toFixed(1)+"s;--dl:-"+(Math.random()*12).toFixed(1)+"s;--dx:"+((Math.random()-.5)*90).toFixed(0)+"px";f.appendChild(s);}
+box.appendChild(f);})();

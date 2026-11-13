@@ -2545,3 +2545,57 @@ html.noanim .inv-3d{transform:rotateY(-6deg)}
 
 /* hero: park the right card near the right edge of the screen on wide displays */
 @media(min-width:1200px){.hero.v2 .hero-cards{margin-right:min(0px,calc((1120px - 100vw)/2 + 56px))}}
+
+/* hero: no sun beams or glow */
+#scene,.hero.v2 .sunglow,.hero.v2 .sweep{display:none!important}
+
+/* ===== new animated hero background: dusk sky, aurora, turning wind turbines, solar field, rising sparks ===== */
+.hero.v2 .hero-bg{display:none!important}
+.hx2{position:absolute;inset:0;z-index:-4;overflow:hidden;pointer-events:none}
+.hx2-sky{position:absolute;inset:0;background:linear-gradient(180deg,var(--deep) 0%,var(--d1) 38%,var(--d2) 66%,var(--d3) 86%,rgba(var(--gold-rgb),.55) 100%)}
+.hx2-au{position:absolute;border-radius:50%;will-change:transform}
+.hx2-au.a1{width:70vw;height:60vh;left:-12vw;top:-14vh;background:radial-gradient(circle,rgba(var(--gold-rgb),.20),transparent 66%);animation:hx2Drift 22s ease-in-out infinite alternate}
+.hx2-au.a2{width:60vw;height:56vh;right:-10vw;top:6vh;background:radial-gradient(circle,rgba(70,140,230,.20),transparent 66%);animation:hx2Drift 28s ease-in-out -8s infinite alternate-reverse}
+.hx2-au.a3{width:50vw;height:42vh;left:26vw;top:30vh;background:radial-gradient(circle,rgba(var(--glow-rgb),.13),transparent 66%);animation:hx2Drift 18s ease-in-out -4s infinite alternate}
+@keyframes hx2Drift{from{transform:translate3d(-4vw,-2vh,0) scale(1)}to{transform:translate3d(6vw,4vh,0) scale(1.18)}}
+.hx2-turb{position:absolute;right:0;bottom:calc(18% - 2px);width:min(100%,1500px);height:62%;opacity:.95}
+.hx2-t .tw{fill:rgba(var(--dk-rgb),.96);stroke:rgba(var(--gold-l-rgb),.28);stroke-width:1}
+.hx2-t .bl path{fill:rgba(var(--dk-rgb),.97);stroke:rgba(var(--gold-l-rgb),.45);stroke-width:1.1}
+.hx2-t .hub{fill:var(--d1);stroke:rgba(var(--gold-l-rgb),.7);stroke-width:1.4}
+.hx2-t .rotor{animation:hx2Spin var(--d,10s) linear infinite}
+@keyframes hx2Spin{to{transform:rotate(360deg)}}
+.hx2-floor{position:absolute;left:-25%;right:-25%;bottom:0;height:34%;perspective:620px;overflow:hidden;-webkit-mask-image:linear-gradient(180deg,transparent 0,#000 24%);mask-image:linear-gradient(180deg,transparent 0,#000 24%)}
+.hx2-plane{position:absolute;left:0;right:0;bottom:0;height:260%;transform-origin:50% 100%;transform:rotateX(66deg);background:linear-gradient(180deg,rgba(var(--d2-rgb,14,34,66),.0),rgba(7,18,40,.92));overflow:hidden}
+.hx2-move{position:absolute;left:0;right:0;top:-80px;bottom:0;background-image:linear-gradient(rgba(var(--gold-l-rgb),.55) 2px,transparent 2px),linear-gradient(90deg,rgba(var(--gold-l-rgb),.35) 1.5px,transparent 1.5px),linear-gradient(180deg,rgba(34,64,124,.55),rgba(10,24,56,.9));background-size:100px 80px,100px 80px,100% 100%;animation:hx2Move 3.2s linear infinite;will-change:transform}
+@keyframes hx2Move{to{transform:translateY(80px)}}
+.hx2-glint{position:absolute;top:0;bottom:0;width:22%;left:-30%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.28),transparent);transform:skewX(-20deg);animation:hx2Glint 7s ease-in-out infinite}
+@keyframes hx2Glint{0%,30%{transform:translateX(0) skewX(-20deg)}80%,100%{transform:translateX(620%) skewX(-20deg)}}
+.hx2-horizon{position:absolute;left:0;right:0;bottom:30%;height:22%;background:radial-gradient(60% 100% at 55% 100%,rgba(var(--gold-rgb),.34),transparent 70%)}
+.hx2-sparks{position:absolute;inset:0}
+.hx2-sp{position:absolute;bottom:-12px;border-radius:50%;background:var(--glow);box-shadow:0 0 10px 2px rgba(var(--gold-l-rgb),.7);opacity:0;animation:hx2Rise var(--t,9s) linear infinite;animation-delay:var(--dl,0s);will-change:transform}
+@keyframes hx2Rise{0%{transform:translate3d(0,0,0);opacity:0}12%{opacity:.9}100%{transform:translate3d(var(--dx,20px),-78vh,0);opacity:0}}
+html.noanim .hx2 *,html.lite .hx2 *{animation:none!important}
+@media(prefers-reduced-motion:reduce){.hx2 *{animation:none!important}}
+@media(max-width:900px){.hx2-turb{height:46%;bottom:calc(20% - 2px)}.hx2-au.a2{display:none}}
+
+/* brighter scene so turbines and the solar field show */
+.hero.v2 .hero-shade{background:linear-gradient(90deg,rgba(var(--dk-rgb),.68) 0%,rgba(var(--dk-rgb),.34) 44%,rgba(var(--dk-rgb),.06) 100%),linear-gradient(0deg,rgba(var(--dk-rgb),.3),transparent 32%)!important}
+.hx2-sky{background:linear-gradient(180deg,var(--d1) 0%,var(--d2) 30%,var(--d3) 58%,#4a5f9a 76%,rgba(255,150,90,.55) 90%,rgba(var(--gold-rgb),.85) 100%)}
+.hx2-t .tw,.hx2-t .bl path{fill:#0a1630}
+.hx2-t .hub{fill:#0a1630}
+.hx2-move{background-image:linear-gradient(rgba(var(--gold-l-rgb),.8) 2px,transparent 2px),linear-gradient(90deg,rgba(var(--gold-l-rgb),.5) 1.5px,transparent 1.5px),linear-gradient(180deg,rgba(40,76,148,.75),rgba(12,28,64,.95))}
+.hx2-horizon{background:radial-gradient(60% 100% at 55% 100%,rgba(255,190,110,.5),transparent 70%)}
+
+/* bottom of the hero: a real solar-farm photo that drifts slowly, with a glass glint */
+.hx2-floor{display:none!important}
+.hx2-real{position:absolute;left:-3%;right:-3%;bottom:0;height:60%;background:url("/images/flow-sunset.webp") 50% 100%/cover no-repeat;-webkit-mask-image:linear-gradient(180deg,transparent 0,rgba(0,0,0,.55) 22%,#000 44%);mask-image:linear-gradient(180deg,transparent 0,rgba(0,0,0,.55) 22%,#000 44%);animation:hx2Pan 36s ease-in-out infinite alternate;will-change:transform;overflow:hidden}
+.hx2-real::after{content:"";position:absolute;top:0;bottom:0;width:26%;left:-40%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.22),transparent);transform:skewX(-20deg);animation:hx2Sweep 8s ease-in-out infinite}
+@keyframes hx2Pan{from{transform:translateX(-2.2%) scale(1.03)}to{transform:translateX(2.2%) scale(1.1)}}
+@keyframes hx2Sweep{0%,25%{transform:translateX(0) skewX(-20deg)}80%,100%{transform:translateX(560%) skewX(-20deg)}}
+.hx2-horizon{bottom:34%}
+html.noanim .hx2-real,html.noanim .hx2-real::after,html.lite .hx2-real,html.lite .hx2-real::after{animation:none!important}
+
+/* fix: no hard seam from the horizon glow, no turbine floating over the panel photo */
+.hx2-turb{display:none!important}
+.hx2-horizon{bottom:22%!important;height:46%!important;background:radial-gradient(56% 50% at 55% 50%,rgba(255,190,110,.38),transparent 72%)!important}
+.hx2-real{height:56%;-webkit-mask-image:linear-gradient(180deg,transparent 0,rgba(0,0,0,.4) 30%,#000 58%);mask-image:linear-gradient(180deg,transparent 0,rgba(0,0,0,.4) 30%,#000 58%)}
