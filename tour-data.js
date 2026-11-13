@@ -7,6 +7,29 @@ const HOTSPOTS = [
   { x: 38, y: 62, h: ["Usable space below", "கீழே பயன்படும் இடம்"], d: ["A raised structure turns the terrace into a shaded sit-out, a drying area or a play space.", "உயர்த்தப்பட்ட ஸ்டாண்ட் மொட்டை மாடியை நிழல் அமர்விடமாக, துணி காயவைக்கும் இடமாக மாற்றும்."] }
 ];
 
+function viewer(t) {
+  const L = (a) => t(a);
+  const pins = HOTSPOTS.map((s, i) => `<button class="tr-pin" type="button" style="left:${s.x}%;top:${s.y}%" data-i="${i}" aria-label="${L(s.h).replace(/<[^>]+>/g, "")}"><span>+</span></button>`).join("");
+  const cards = HOTSPOTS.map((s, i) => `<div class="tr-card" data-i="${i}" hidden><h3>${L(s.h)}</h3><p>${L(s.d)}</p></div>`).join("");
+  const streaks = [8, 17, 26, 34, 43, 52, 61, 70, 79, 88].map((y, i) => `<i class="w" style="top:${y}%;--t:${(0.55 + (i % 4) * 0.12).toFixed(2)}s;--dl:-${(i * 0.17).toFixed(2)}s"></i>`).join("");
+  return `<div class="tr-view" id="trView">
+      <div class="tr-layer" id="trLayer">
+        <img src="/images/family-terrace.webp" alt="Elevated rooftop solar structure with a family sit-out underneath (illustration)" width="1000" height="1341" loading="lazy" draggable="false">
+        ${pins}
+      </div>
+      <div class="tr-fx" aria-hidden="true"><div class="rain"></div>${streaks}<div class="flash"></div></div>
+      <button class="tr-storm" type="button" id="trStorm">&#9889; ${L(["Storm test", "புயல் சோதனை"])}</button>
+      <div class="tr-wind" id="trWind" aria-live="polite"><small>${L(["Wind speed", "காற்றின் வேகம்"])}</small><b><span id="trKmh">0</span> km/h</b><em id="trHold">${L(["The structure holds firm", "ஸ்டாண்ட் உறுதியாக நிற்கிறது"])}</em></div>
+      <div class="tr-tools">
+        <button type="button" data-tr="in" aria-label="Zoom in">+</button>
+        <button type="button" data-tr="out" aria-label="Zoom out">&minus;</button>
+        <button type="button" data-tr="auto" aria-label="Auto look around">&#9654;</button>
+        <button type="button" data-tr="reset" aria-label="Reset view">&#8634;</button>
+      </div>
+      <div class="tr-cards">${cards}</div>
+    </div>`;
+}
+
 function render(t) {
   const L = (a) => t(a);
   const pins = HOTSPOTS.map((s, i) => `<button class="tr-pin" type="button" style="left:${s.x}%;top:${s.y}%" data-i="${i}" aria-label="${L(s.h).replace(/<[^>]+>/g, "")}"><span>+</span></button>`).join("");
@@ -29,10 +52,9 @@ function render(t) {
         <button type="button" data-tr="reset" aria-label="Reset view">&#8634;</button>
       </div>
       <div class="tr-cards">${cards}</div>
-      <em class="tr-note">${L(["Illustrative image", "எடுத்துக்காட்டு படம்"])}</em>
     </div>
   </div>
 </section>
 `;
 }
-module.exports = { HOTSPOTS, render };
+module.exports = { HOTSPOTS, render, viewer };

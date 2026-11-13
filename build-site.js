@@ -68,7 +68,7 @@ const PAGES = [
     ]
   },
   {
-    slug: "industrial-solar", tag: ["Large-Scale Solar Built Around Your Plant Load", "உங்கள் ஆலை தேவைக்கேற்ப அமையும் பெரிய சோலார்"], photo2: "images/rooftop-home.webp", name: ["Industrial Solar", "தொழிற்சாலை சோலார்"], photo: "images/industrial-campus.webp", hero: "images/wind-sunset.webp", heroPos: "50% 60%", photoAlt: "Industrial building with rooftop and ground-mount solar (illustration)", pos: "50% 55%",
+    slug: "industrial-solar", tag: ["Large-Scale Solar Built Around Your Plant Load", "உங்கள் ஆலை தேவைக்கேற்ப அமையும் பெரிய சோலார்"], photo2: "images/rooftop-industrial.webp", name: ["Industrial Solar", "தொழிற்சாலை சோலார்"], photo: "images/industrial-campus.webp", hero: "images/wind-sunset.webp", heroPos: "50% 60%", photoAlt: "Industrial building with rooftop and ground-mount solar (illustration)", pos: "50% 55%",
     title: "Industrial Rooftop Solar in Tamil Nadu | Jesaron Energy",
     desc: "Large rooftop and ground-mount solar for factories, warehouses and cold storage across Tamil Nadu. Reduce power cost with a system designed around your plant load.",
     titleTa: "தொழிற்சாலை சோலார் | ஜெசரோன் எனர்ஜி",
@@ -88,7 +88,7 @@ const PAGES = [
     ]
   },
   {
-    slug: "agricultural-solar", tag: ["Daylight Power for Fields and Borewells", "வயல்கள் மற்றும் ஆழ்துளை கிணறுகளுக்கான பகல் ஒளி மின்சாரம்"], photo2: "images/wind-sunset.webp", name: ["Agricultural Solar", "விவசாய சோலார்"], photo: "images/farm-solar-pump.webp", hero: "images/solar-sunset.webp", heroPos: "50% 72%", photoAlt: "Solar panels and a solar pump filling a farm pond", pos: "50% 60%",
+    slug: "agricultural-solar", wide: true, tag: ["Daylight Power for Fields and Borewells", "வயல்கள் மற்றும் ஆழ்துளை கிணறுகளுக்கான பகல் ஒளி மின்சாரம்"], photo2: "images/farm-solar-field.webp", name: ["Agricultural Solar", "விவசாய சோலார்"], photo: "images/farm-solar-pump.webp", hero: "images/solar-sunset.webp", heroPos: "50% 72%", photoAlt: "Solar panels and a solar pump filling a farm pond", pos: "50% 60%",
     title: "Agricultural Solar & Solar Pumps | Jesaron Energy",
     desc: "Solar power for farms across Tamil Nadu: solar water pumping, farm power and cold rooms. Cut diesel and EB cost with a system built for your borewell and fields.",
     titleTa: "விவசாய சோலார் மற்றும் சோலார் பம்ப் | ஜெசரோன் எனர்ஜி",
@@ -108,7 +108,7 @@ const PAGES = [
     ]
   },
   {
-    slug: "solar-consultation", tag: ["Know Before You Invest", "முதலீடு செய்யும் முன் தெரிந்துகொள்ளுங்கள்"], photo2: "images/solar-sunset.webp", name: ["Solar Consultation", "சோலார் ஆலோசனை"], photo: "images/solar-pylons-sunset.png", hero: "images/solar-sunset.webp", heroPos: "50% 40%", photoAlt: "Solar field and power lines at sunset", pos: "50% 45%",
+    slug: "solar-consultation", tag: ["Know Before You Invest", "முதலீடு செய்யும் முன் தெரிந்துகொள்ளுங்கள்"], photo2: "images/handshake.webp", name: ["Solar Consultation", "சோலார் ஆலோசனை"], photo: "images/solar-pylons-sunset.png", hero: "images/solar-sunset.webp", heroPos: "50% 40%", photoAlt: "Solar field and power lines at sunset", pos: "50% 45%",
     title: "Solar & Energy Consultation, System Design | Jesaron Energy",
     desc: "Honest solar and energy consultation: bill analysis, feasibility, savings estimate and detailed system design for homes, businesses and farms.",
     titleTa: "சோலார் மற்றும் ஆற்றல் ஆலோசனை, சிஸ்டம் வடிவமைப்பு | ஜெசரோன் எனர்ஜி",
@@ -128,7 +128,7 @@ const PAGES = [
     ]
   },
   {
-    slug: "battery-energy-storage", tag: ["Store Your Sun, Keep Your Power On", "சூரிய ஆற்றலைச் சேமியுங்கள், மின்சாரத்தைத் தொடருங்கள்"], photo2: "images/night-storm-house.webp", photo3: "images/bess-site.webp", name: ["Battery Energy Storage Systems", "பேட்டரி ஆற்றல் சேமிப்பு சிஸ்டம்"], photo: "images/night-battery-house.webp", hero: "images/wind-sunset.webp", heroPos: "50% 78%", photoAlt: "Home running on solar and a wall battery at night (illustration)", pos: "50% 50%",
+    slug: "battery-energy-storage", tag: ["Store Your Sun, Keep Your Power On", "சூரிய ஆற்றலைச் சேமியுங்கள், மின்சாரத்தைத் தொடருங்கள்"], photo2: "images/battery-jesaron.webp", photo3: "images/battery-jesaron.webp", name: ["Battery Energy Storage Systems", "பேட்டரி ஆற்றல் சேமிப்பு சிஸ்டம்"], photo: "images/night-battery-house.webp", hero: "images/wind-sunset.webp", heroPos: "50% 78%", photoAlt: "Home running on solar and a wall battery at night (illustration)", pos: "50% 50%",
     title: "Solar Battery Storage & Backup Systems | Jesaron Energy",
     desc: "Battery energy storage for homes and businesses: backup during power cuts, hybrid solar and off-grid systems sized to your load.",
     titleTa: "சோலார் பேட்டரி சேமிப்பு மற்றும் பேக்அப் | ஜெசரோன் எனர்ஜி",
@@ -288,7 +288,7 @@ const MODULE_SECTION = () => {
     <div class="head"><span class="eyebrow">${t(["Solar modules", "சோலார் மாட்யூல்கள்"])}</span><h2>${t(["Jesaron SS-600+ series", "ஜெசரோன் SS-600+ சீரிஸ்"])}</h2>
       <p>${t(["A solar panel designed for homes. TOPCon half-cut G2G bifacial module.", "வீடுகளுக்காக வடிவமைக்கப்பட்ட சோலார் பேனல். TOPCon ஹாஃப்-கட் G2G பைஃபேஷியல் மாட்யூல்."])}</p></div>
     <div class="mod-grid">
-      <div class="mod-art rv rv-l"><span class="mod-frame"><img class="mod-img" src="images/solar-module.webp" alt="Solar module (illustration)" width="456" height="640" loading="lazy"></span><span class="mod-badge">${t(["TOPCon Half-Cut G2G Bifacial", "TOPCon ஹாஃப்-கட் G2G பைஃபேஷியல்"])}</span><em class="mod-note">${t(["Illustration", "எடுத்துக்காட்டு படம்"])}</em></div>
+      <div class="mod-art rv rv-l"><span class="mod-frame"><img class="mod-img" src="images/solar-module.webp" alt="Solar module (illustration)" width="456" height="640" loading="lazy"></span><span class="mod-badge">${t(["TOPCon Half-Cut G2G Bifacial", "TOPCon ஹாஃப்-கட் G2G பைஃபேஷியல்"])}</span></div>
       <div class="mod-stats">
         ${stats.map(([n, s, sta, l], i) => `<div class="mod-stat rv" style="--i:${i}"><b data-count="${n}" data-suffix="${s}" data-suffix-ta="${sta}">0</b><span>${t(l)}</span></div>`).join("\n        ")}
         <div class="mod-stat rv" style="--i:2"><b>&gt; 22%</b><span>${t(["Module efficiency", "மாட்யூல் செயல்திறன்"])}</span></div>
@@ -308,7 +308,7 @@ const MODULE_SECTION = () => {
 
 
 /* INVERTER_SECTION: solar inverters block on the products page */
-const INVERTER_SECTION = (img = "images/solar-inverter-kit.webp", alt = "Solar inverter with solar panels, mounting structure and cables (illustrative product image)", w = 900, h = 703) => {
+const INVERTER_SECTION = (img = "images/solar-inverter-wall.webp", alt = "Wall-mounted solar inverter wired to rooftop solar panels (illustrative product image)", w = 1100, h = 825) => {
   const items = [
     [["On-grid inverters", "ஆன்-கிரிட் இன்வெர்ட்டர்கள்"], ["Run your home from solar in the daytime and send extra units to the grid through net metering.", "பகலில் வீட்டை சோலாரில் இயக்கி, மீதமுள்ள யூனிட்களை நெட் மீட்டரிங் மூலம் கிரிட்டுக்கு அனுப்புகிறது."]],
     [["Hybrid inverters", "ஹைப்ரிட் இன்வெர்ட்டர்கள்"], ["Work with a battery so important loads keep running when the grid goes off.", "பேட்டரியுடன் இணைந்து, மின்தடை நேரத்திலும் முக்கிய சாதனங்களை இயக்கும்."]],
@@ -317,7 +317,7 @@ const INVERTER_SECTION = (img = "images/solar-inverter-kit.webp", alt = "Solar i
   ];
   return `<section class="sec invsec" id="inverters">
   <div class="wrap inv-grid">
-    <div class="inv-art rv rv-l"><img src="${img}" alt="${alt}" width="${w}" height="${h}" loading="lazy"><em>${t(["Illustrative product image", "எடுத்துக்காட்டு பொருள் படம்"])}</em></div>
+    <div class="inv-art rv rv-l"><img src="${img}" alt="${alt}" width="${w}" height="${h}" loading="lazy"></div>
     <div class="inv-copy">
       <span class="eyebrow">${t(["Solar inverters", "சோலார் இன்வெர்ட்டர்கள்"])}</span>
       <h2>${t(["The brain of your solar system", "உங்கள் சோலார் சிஸ்டத்தின் மூளை"])}</h2>
@@ -349,8 +349,10 @@ const SPEC_SECTION = () => {
   <div class="wrap">
     <div class="head"><span class="eyebrow">${t(["Mounting structures", "மவுண்டிங் ஸ்டாண்ட்கள்"])}</span><h2>${t(["High-performance solar mounting structures", "உயர் செயல்திறன் சோலார் மவுண்டிங் ஸ்டாண்ட்கள்"])}</h2>
       <p>${t(["Designed through R&D with structural engineers, certified by Chartered Engineers and built for harsh coastal and high-wind sites.", "கட்டமைப்பு பொறியாளர்களுடன் இணைந்த ஆராய்ச்சியில் வடிவமைக்கப்பட்டு, சார்ட்டர்டு இன்ஜினியர்களால் சான்றளிக்கப்பட்டு, கடுமையான கடலோர மற்றும் அதிக காற்று பகுதிகளுக்காக உருவாக்கப்பட்டது."])}</p></div>
-    <div class="spec-cards">
-      ${cards.map(([n, s, sta, h, d], i) => `<div class="spec-card rv" style="--i:${i}"><b data-count="${n}" data-suffix="${s}" data-suffix-ta="${sta}">0</b><h3>${t(h)}</h3><p>${t(d)}</p></div>`).join("\n      ")}
+    <div class="spec-stage">
+      <div class="ss-col">${cards.slice(0, 2).map(([n, s, sta, h, d], i) => `<div class="spec-card rv" style="--i:${i}"><b data-count="${n}" data-suffix="${s}" data-suffix-ta="${sta}">0</b><h3>${t(h)}</h3><p>${t(d)}</p></div>`).join("")}</div>
+      <div class="ss-mid rv rv-z">${require("./tour-data.js").viewer(t)}</div>
+      <div class="ss-col">${cards.slice(2, 4).map(([n, s, sta, h, d], i) => `<div class="spec-card rv" style="--i:${i}"><b data-count="${n}" data-suffix="${s}" data-suffix-ta="${sta}">0</b><h3>${t(h)}</h3><p>${t(d)}</p></div>`).join("")}</div>
     </div>
     <div class="spec-table rv">
       <div class="r h"><span>${t(["Parameter", "அளவுரு"])}</span><span>${t(["Specification standard", "விவரக்குறிப்பு தரம்"])}</span></div>
@@ -584,6 +586,8 @@ const FONTS = idx.match(/<link href="https:\/\/fonts\.googleapis\.com[^>]*>/)[0]
     { "@context": "https://schema.org", "@type": "FAQPage", mainEntity: p.faqs.map(([q, a]) => ({ "@type": "Question", name: q[0], acceptedAnswer: { "@type": "Answer", text: a[0] } })) },
     { "@context": "https://schema.org", "@type": "BreadcrumbList", itemListElement: [{ "@type": "ListItem", position: 1, name: "Home", item: BASE + "/" }, { "@type": "ListItem", position: 2, name: p.name[0], item: url }] }
   ];
+  const SLIM_ALL = ["solar-products", "solar-modules", "solar-inverters", "mounting-structures"].includes(p.slug);
+  const SLIM_ANY = SLIM_ALL || p.kind === "product";
   const html = `<!doctype html>
 <html lang="en" data-title-ta="${esc(p.titleTa)}">
 <head>
@@ -623,9 +627,9 @@ ${header}
   </div>
 </section>
 
-<section class="sec intro">
+${SLIM_ALL ? "" : `<section class="sec intro">
   <div class="wrap intro-grid">
-    <div class="collage">
+    <div class="collage${p.wide ? " wide" : ""}">
       <img class="c1${p.contain ? " ct" : ""}" src="/${p.photo}" alt="${esc(p.photoAlt)}" width="800" height="600" loading="lazy" style="object-position:${p.pos}">
       <div class="badge25"><b>25+</b><span>${t(["Years", "ஆண்டுகள்"])}</span><small>${t(["Typical panel life", "பேனலின் வழக்கமான ஆயுள்"])}</small></div>
     </div>
@@ -643,8 +647,9 @@ ${header}
     </div>
   </div>
 </section>
+`}
 
-<section class="sec alt how">
+${SLIM_ANY ? "" : `<section class="sec alt how">
   <div class="wrap how-grid">
     <div><span class="eyebrow">${t(C.how)}</span><h2>${t(["From first call to working system", "முதல் அழைப்பிலிருந்து இயங்கும் சிஸ்டம் வரை"])}</h2></div>
     <div class="how-text">
@@ -658,10 +663,11 @@ ${header}
     </ol>
   </div>
 </section>
+`}
 
-<section class="sec adv">
+${SLIM_ANY ? "" : `<section class="sec adv">
   <div class="wrap adv-grid">
-    <div class="adv-photo">
+    <div class="adv-photo${p.wide ? " wide" : ""}">
       <img${p.contain ? " class=\"ct\"" : ""} src="/${p.photo3 || p.photo2}" alt="" width="800" height="600" loading="lazy">
       <div class="floatcard"><h3>${t(p.name)}</h3><p>${t(["Designed around your site and your bill.", "உங்கள் இடம் மற்றும் பில்லுக்கு ஏற்ப வடிவமைக்கப்பட்டது."])}</p></div>
     </div>
@@ -680,13 +686,14 @@ ${header}
     </div>
   </div>
 </section>
+`}
 
-${p.slug === "solar-products" ? MODULE_SECTION() + INVERTER_SECTION() + SPEC_SECTION() + require("./tour-data.js").render(t) : p.slug === "solar-modules" ? MODULE_SECTION() : p.slug === "solar-inverters" ? INVERTER_SECTION("images/promise-home.webp", "Home with solar panels, a wall inverter and battery at night (illustrative image)", 1000, 667) : p.slug === "mounting-structures" ? SPEC_SECTION() : ""}
+${p.slug === "solar-products" ? MODULE_SECTION() + INVERTER_SECTION() + SPEC_SECTION() : p.slug === "solar-modules" ? MODULE_SECTION() : p.slug === "solar-inverters" ? INVERTER_SECTION() : p.slug === "mounting-structures" ? SPEC_SECTION() : ""}
 
 <section class="sec alt" id="faq">
   <div class="wrap faq-wrap">
     <aside class="faq-side">
-      <div class="head"><span class="eyebrow">${t(["Questions", "கேள்விகள்"])}</span><h2>${t(C.faq)}</h2></div>
+      <div class="head"><span class="eyebrow">${t(["FAQ", "கேள்வி பதில்"])}</span><h2>${t(C.faq)}</h2></div>
       <p class="muted">${t(["Cannot find your answer? Ask us on WhatsApp or book a free site visit.", "பதில் கிடைக்கவில்லையா? வாட்ஸ்அப்பில் கேளுங்கள் அல்லது இலவச தள ஆய்வை பதிவு செய்யுங்கள்."])}</p>
       <div class="faq-cta">
         <a class="btn" href="#" data-wa>${t(["Chat on WhatsApp", "வாட்ஸ்அப்பில் பேசுங்கள்"])}</a>

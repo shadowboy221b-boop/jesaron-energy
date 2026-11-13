@@ -2195,3 +2195,80 @@ html[lang=ta] .phero2 h1{font-size:clamp(22px,2.4vw,32px)}
 @media(max-width:1100px){.foot-grid{grid-template-columns:1fr 1fr 1fr}.fg-brand{grid-column:1/-1}.fg-contact{grid-column:1/-1}}
 @media(max-width:900px){.foot-grid{grid-template-columns:1fr 1fr}.fg-prod{grid-column:auto}}
 @media(max-width:640px){.fg-serv,.fg-prod{grid-column:auto}.fg-cities{grid-column:1/-1}}
+
+/* hero timer card: subsidy hook + timer, clickable */
+a.hero-mini{text-decoration:none;color:inherit;display:flex;flex-wrap:wrap;gap:6px 18px;max-width:460px;transition:transform .3s,box-shadow .3s}
+a.hero-mini:hover{transform:translateY(-3px);box-shadow:0 26px 50px -20px rgba(0,0,0,.65)}
+.hm-top{flex:1 0 100%;display:flex;align-items:center;justify-content:space-between;gap:10px;padding-bottom:8px;border-bottom:1px solid rgba(20,40,80,.1)}
+.hm-top b{font-size:15px;font-weight:800;color:var(--gold-d);letter-spacing:.01em}
+.hm-top svg{width:18px;height:18px;fill:none;stroke:var(--gold-d);stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round;transition:transform .3s}
+a.hero-mini:hover .hm-top svg{transform:translateX(5px)}
+.hero-mini .hm-t{max-width:120px;align-self:center}
+.hero-mini .hm-clock{align-self:center}
+@media(max-width:520px){a.hero-mini{max-width:none;width:100%}.hm-top b{font-size:14px}}
+
+/* timer card = same width as the two buttons */
+.cta-block{display:grid;width:fit-content;max-width:100%}
+.cta-block a.hero-mini{width:0;min-width:100%;max-width:none;margin-top:14px;justify-content:space-between;box-sizing:border-box}
+.cta-block .hm-clock{margin-left:auto}
+@media(max-width:640px){.cta-block{width:100%}}
+
+/* hero right: card centred in its column, slow orbit rings behind it fill the gap */
+@media(min-width:901px){.hero-ef{margin-left:auto;margin-right:auto}.hero-cards{position:relative}
+.hero-cards::before,.hero-cards::after{content:"";position:absolute;left:50%;top:50%;border-radius:50%;pointer-events:none;z-index:0;border:1.5px dashed rgba(var(--gold-l-rgb),.35)}
+.hero-cards::before{width:min(560px,92%);aspect-ratio:1;margin:calc(min(560px,92%)/-2) 0 0 calc(min(560px,92%)/-2);animation:orbitA 60s linear infinite}
+.hero-cards::after{width:min(430px,72%);aspect-ratio:1;margin:calc(min(430px,72%)/-2) 0 0 calc(min(430px,72%)/-2);border-style:dotted;border-color:rgba(var(--gold-l-rgb),.28);animation:orbitA 44s linear infinite reverse}
+@keyframes orbitA{to{transform:rotate(360deg)}}
+html.noanim .hero-cards::before,html.noanim .hero-cards::after{animation:none}}
+
+/* mounting structure: viewer in the middle, spec cards on both sides */
+.spec-stage{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr) minmax(0,1fr);gap:20px;align-items:center;margin:30px 0 26px;padding:26px;border-radius:24px;background:radial-gradient(900px 420px at 50% 0,var(--d3) 0,var(--d1) 62%,var(--deep) 100%);box-shadow:0 40px 90px -50px rgba(0,0,0,.8)}
+.ss-col{display:grid;gap:16px}
+.ss-col .spec-card{background:rgba(255,255,255,.05);text-align:center;padding:18px 16px}
+.ss-col .spec-card b{font-size:clamp(28px,2.8vw,40px)}
+.ss-mid .tr-view{margin:0;max-width:none}
+@media(max-width:1000px){.spec-stage{grid-template-columns:1fr 1fr;padding:16px}.ss-mid{grid-column:1/-1;order:-1}}
+@media(max-width:520px){.spec-stage{gap:10px}.ss-col{gap:10px}}
+/* storm test */
+.tr-fx{position:absolute;inset:0;z-index:2;pointer-events:none;overflow:hidden;opacity:0;transition:opacity .5s}
+.tr-fx::before{content:"";position:absolute;inset:0;background:rgba(4,10,24,.5)}
+.storming .tr-fx{opacity:1}
+.tr-fx .w{position:absolute;left:-40%;width:40%;height:2px;border-radius:2px;background:linear-gradient(90deg,transparent,rgba(255,255,255,.8),transparent);animation:trWind var(--t,.7s) linear infinite;animation-delay:var(--dl,0s)}
+@keyframes trWind{to{transform:translateX(350%)}}
+.tr-fx .rain{position:absolute;inset:-25%;background:repeating-linear-gradient(105deg,transparent 0 13px,rgba(255,255,255,.2) 13px 14px);animation:trRain .45s linear infinite}
+@keyframes trRain{to{transform:translate(-40px,90px)}}
+.tr-fx .flash{position:absolute;inset:0;background:#fff;opacity:0}
+.storming .tr-fx .flash{animation:trFlash 3.8s ease-out}
+@keyframes trFlash{0%,8%{opacity:0}10%{opacity:.7}14%{opacity:0}17%{opacity:.4}22%,48%{opacity:0}50%{opacity:.75}55%,100%{opacity:0}}
+.storming .tr-layer img{animation:trShake .09s linear infinite}
+@keyframes trShake{0%{transform:translate(0,0)}25%{transform:translate(1.5px,-1px)}50%{transform:translate(-1.5px,1px)}75%{transform:translate(1px,1px)}100%{transform:translate(0,0)}}
+.tr-storm{position:absolute;left:12px;top:12px;z-index:4;display:inline-flex;gap:6px;align-items:center;padding:8px 14px;border-radius:999px;border:1px solid rgba(var(--gold-l-rgb),.6);background:rgba(var(--dk-rgb),.75);color:#fff;font-weight:800;font-size:12.5px;letter-spacing:.04em;cursor:pointer}
+.tr-storm:hover,.storming .tr-storm{background:var(--gold);color:#111}
+.tr-wind{position:absolute;right:12px;top:46px;z-index:4;text-align:right;padding:8px 14px;border-radius:12px;background:rgba(var(--dk-rgb),.78);border:1px solid rgba(var(--gold-l-rgb),.45);opacity:0;transform:translateY(-6px);transition:opacity .4s,transform .4s;pointer-events:none}
+.tr-wind small{display:block;font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:var(--glow);font-weight:700}
+.tr-wind b{display:block;font-size:24px;font-weight:800;color:#fff;font-variant-numeric:tabular-nums;line-height:1.15}
+.tr-wind em{display:none;font-style:normal;font-size:11.5px;font-weight:700;color:#4be39a}
+.storming .tr-wind,.holding .tr-wind{opacity:1;transform:none}
+.holding .tr-wind em{display:block}
+html.noanim .tr-fx,html.noanim .storming .tr-layer img{animation:none}
+@media(max-width:640px){.tr-storm{padding:7px 11px;font-size:11.5px}.tr-wind b{font-size:20px}}
+
+/* modules section: light background so it contrasts with the dark hero */
+.modsec{background:radial-gradient(800px 380px at 85% 0,rgba(var(--gold-rgb),.14),transparent 62%),var(--cream);color:var(--ink)}
+.modsec .head h2{color:var(--d2)}.modsec .head p{color:var(--muted);opacity:1}
+.modsec .eyebrow{color:var(--gold-d)}
+.mod-frame,.mod-svg{filter:drop-shadow(0 26px 30px rgba(var(--dk2-rgb),.35))}
+.mod-note{color:var(--muted)}
+.mod-stat{background:linear-gradient(160deg,var(--d2),var(--d1));border:1px solid rgba(var(--gold-l-rgb),.4);box-shadow:0 20px 40px -24px rgba(var(--dk2-rgb),.6)}
+.mod-tests{background:#fff;border:1px solid rgba(20,40,80,.12);box-shadow:0 18px 40px -28px rgba(var(--dk2-rgb),.4)}
+.mod-tests h3{color:var(--d2)}
+.mod-tests .ticks li{color:var(--ink)}
+
+.adv-photo img[src$="farm-solar-field.webp"]{object-position:60% 50%}
+
+/* agriculture page: photos are landscape and small, so show them landscape (no upscaling blur) */
+.collage.wide{height:auto;aspect-ratio:4/3}
+.adv-photo.wide{aspect-ratio:16/10}
+.adv-photo.wide img[src$="farm-solar-field.webp"]{object-position:50% 50%}
+.intro-grid:has(.collage.wide){align-items:center}
+.collage.wide{align-self:center;width:100%}

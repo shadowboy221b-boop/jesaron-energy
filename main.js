@@ -551,3 +551,14 @@ function init(){size();focusAt(52,52.5);}
 if(img.complete)init();else img.addEventListener("load",init);addEventListener("resize",size);
 if("IntersectionObserver"in window)new IntersectionObserver(function(es){if(!es[0].isIntersecting)stop();},{threshold:.1}).observe(view);
 })();
+
+
+/* storm test: wind, rain and lightning sweep over the structure, speed climbs to 190 km/h, structure holds */
+(function(){var view=document.getElementById("trView"),btn=document.getElementById("trStorm"),out=document.getElementById("trKmh");if(!view||!btn||!out)return;
+var running=false,auto=false;
+function run(){if(running)return;running=true;view.classList.remove("holding");view.classList.add("storming");var t0=null,dur=3600;
+function step(ts){if(t0===null)t0=ts;var p=Math.min(1,(ts-t0)/dur);out.textContent=Math.round(190*(1-Math.pow(1-p,2.2)));if(p<1)requestAnimationFrame(step);else{out.textContent="190";view.classList.remove("storming");view.classList.add("holding");setTimeout(function(){view.classList.remove("holding");running=false;},3200);}}
+requestAnimationFrame(step);}
+btn.addEventListener("click",function(e){e.stopPropagation();run();});
+if("IntersectionObserver"in window)new IntersectionObserver(function(es){es.forEach(function(x){if(x.isIntersecting&&!auto&&!document.documentElement.classList.contains("noanim")){auto=true;setTimeout(run,700);}});},{threshold:.6}).observe(view);
+})();
