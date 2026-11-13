@@ -2599,3 +2599,53 @@ html.noanim .hx2-real,html.noanim .hx2-real::after,html.lite .hx2-real,html.lite
 .hx2-turb{display:none!important}
 .hx2-horizon{bottom:22%!important;height:46%!important;background:radial-gradient(56% 50% at 55% 50%,rgba(255,190,110,.38),transparent 72%)!important}
 .hx2-real{height:56%;-webkit-mask-image:linear-gradient(180deg,transparent 0,rgba(0,0,0,.4) 30%,#000 58%);mask-image:linear-gradient(180deg,transparent 0,rgba(0,0,0,.4) 30%,#000 58%)}
+
+/* hero energy card: a little smaller */
+.hero.v2 .hero-cards .lv-card.hero-ef{max-width:470px}
+.hero-ef .sundial{padding:13px 16px 11px}
+.hero-ef .sundial svg{min-height:205px;margin:4px 0}
+.hero-ef .sd-stats b{font-size:20px}
+.hero-ef .sd-stats small{font-size:10.5px}
+.hero-ef .sd-stats>div{padding:8px 10px}
+.hero-ef .sd-top span{font-size:12.5px}
+.hero-ef .sd-note{font-size:11px}
+.lv-card.hero-ef,.lv-card.hero-ef .sundial{height:auto}
+.hero-ef .sundial svg{flex:0 0 auto;height:auto;min-height:0}
+@media(min-width:901px){.hero.v2 .hero-cards{align-self:end!important;align-items:flex-end;height:auto}.hero.v2 .hero-cards .lv-card.hero-ef{align-self:flex-end;height:auto}}
+
+/* hero energy card: a bit bigger again (the last step was too small) */
+.hero.v2 .hero-cards .lv-card.hero-ef{max-width:530px}
+.hero-ef .sundial{padding:16px 20px 14px}
+.hero-ef .sd-stats b{font-size:22px}
+.hero-ef .sd-stats small{font-size:11px}
+.hero-ef .sd-stats>div{padding:10px 12px}
+.hero-ef .sd-top span{font-size:13px}
+.hero-ef .sd-note{font-size:11.5px}
+
+/* hero energy card: slightly bigger and nudged left of the right edge */
+.hero.v2 .hero-cards .lv-card.hero-ef{max-width:575px;margin-right:clamp(30px,4.2vw,72px)}
+.hero-ef .sd-stats b{font-size:23px}
+.hero-ef .sd-stats small{font-size:11.5px}
+.hero-ef .sundial{padding:17px 22px 15px}
+
+/* Guarantee Solar: the generation guarantee, shown first and highlighted */
+.sec.gg{background:linear-gradient(160deg,var(--d1),#10235a 55%,var(--d2));color:#fff;padding:72px 0}
+.gg-head{text-align:center;max-width:760px;margin:0 auto 34px}
+.gg-head h2{color:#fff;font-size:clamp(28px,3.8vw,48px);line-height:1.12;margin:6px 0 14px}
+.gg-head h2 em{display:block;font-style:normal;color:var(--gold-l);position:relative;width:fit-content;margin:6px auto 0}
+.gg-head h2 em::after{content:"";position:absolute;left:4%;right:4%;bottom:-8px;height:3px;border-radius:3px;background:linear-gradient(90deg,transparent,var(--gold-l),transparent)}
+.gg-head p{color:rgba(255,255,255,.82);font-size:17px;line-height:1.6;margin:22px 0 0}
+.gg-steps{list-style:none;margin:0 auto 30px;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;max-width:980px}
+.gg-steps li{display:grid;grid-template-columns:40px 1fr;gap:14px;align-items:start;padding:18px;border-radius:14px;background:rgba(255,255,255,.06);border:1px solid rgba(var(--gold-l-rgb),.3)}
+.gg-steps b{display:grid;place-items:center;width:40px;height:40px;border-radius:50%;background:var(--gold);color:var(--on-gold);font-size:17px}
+.gg-steps h3{margin:0 0 4px;font-size:16px;color:#fff}
+.gg-steps p{margin:0;font-size:13.5px;line-height:1.55;color:rgba(255,255,255,.75)}
+.gg-table{max-width:980px;margin:0 auto;border-radius:16px;overflow:hidden;background:#fff;color:var(--ink);box-shadow:0 30px 70px -34px rgba(0,0,0,.7)}
+.gg-table .r{display:grid;grid-template-columns:1.7fr .8fr 1fr 1.3fr;gap:12px;padding:15px 20px;border-top:1px solid #dde4f1;align-items:center;font-size:15px}
+.gg-table .r:first-child{border-top:0}
+.gg-table .h{background:var(--d2);color:#fff;font-weight:700;font-size:13.5px}
+.gg-table .r span:nth-child(2),.gg-table .r span:nth-child(3){font-weight:700;font-variant-numeric:tabular-nums}
+.gg-table .win{background:#fff5d6;color:#6a4500;font-weight:800;box-shadow:inset 0 0 0 2px var(--gold)}
+.gg-table .win span{font-weight:800!important}
+.gg-note{max-width:980px;margin:14px auto 0;font-size:12.5px;color:rgba(255,255,255,.65);text-align:center}
+@media(max-width:900px){.gg-steps{grid-template-columns:1fr}.gg-table .r{grid-template-columns:1.4fr .7fr .9fr;font-size:13.5px;padding:12px 14px}.gg-table .r span:nth-child(4){grid-column:1/-1;font-size:12px;opacity:.8}.gg-table .h span:nth-child(4){display:none}}

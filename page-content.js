@@ -128,6 +128,27 @@ module.exports = function (T, esc) {
 
 
   C["guarantee-solar"] = [
+    /* DRAFT: sample numbers for the generation guarantee. Confirm the real guaranteed units, rate per unit and conditions with the owner before this goes live. */
+    sec("gg", (() => {
+      const rows = [
+        [["Guaranteed generation (A)", "உத்தரவாத உற்பத்தி (A)"], "6,900", "27,200", ["Written in your quotation", "உங்கள் விலைப்பட்டியலில் எழுதப்படும்"]],
+        [["Recorded generation (B)", "பதிவான உற்பத்தி (B)"], "6,500", "26,400", ["Inverter monitoring", "இன்வெர்ட்டர் கண்காணிப்பு"]],
+        [["Allowance for outages, shade, cleaning gaps (C)", "மின்தடை, நிழல், சுத்தம் செய்யாத இடைவெளி கழிவு (C)"], "100", "150", ["Our site report", "எங்கள் தள அறிக்கை"]],
+        [["Lost generation (A - B - C)", "இழந்த உற்பத்தி (A - B - C)"], "300", "650", ["Worked out from the above", "மேலே உள்ளவற்றிலிருந்து கணக்கிடப்படும்"]]
+      ];
+      return '<div class="gg-head"><span class="eyebrow light">' + t(["Generation Guarantee", "உற்பத்தி உத்தரவாதம்"]) + '</span>' +
+        '<h2>' + t(["Generation Guarantee With", "உற்பத்தி உத்தரவாதத்துடன்"]) + ' <em>' + t(["Money-Back Promise", "பணம் திரும்பப் பெறும் உறுதி"]) + '</em></h2>' +
+        '<p>' + t(["If your solar system generates less than the guarantee written in your quotation, we compensate you for the lost units.", "உங்கள் விலைப்பட்டியலில் எழுதப்பட்ட உத்தரவாதத்தை விட உங்கள் சோலார் சிஸ்டம் குறைவாக உற்பத்தி செய்தால், இழந்த யூனிட்களுக்கு நாங்கள் ஈடு தருவோம்."]) + '</p></div>' +
+        '<ol class="gg-steps">' + [
+          [["We write the guarantee", "உத்தரவாதத்தை எழுதித் தருவோம்"], ["For your roof and system size, your quotation states the yearly units we guarantee.", "உங்கள் மேற்கூரை மற்றும் சிஸ்டம் அளவுக்கு, நாங்கள் உத்தரவாதம் தரும் ஆண்டு யூனிட்களை விலைப்பட்டியலில் குறிப்பிடுவோம்."]],
+          [["Your inverter keeps the record", "உங்கள் இன்வெர்ட்டர் பதிவு செய்யும்"], ["Generation is recorded by the inverter, and you can see it in the monitoring app.", "உற்பத்தியை இன்வெர்ட்டர் பதிவு செய்யும்; கண்காணிப்பு ஆப்பில் நீங்களும் பார்க்கலாம்."]],
+          [["A shortfall is made good", "குறைவு ஈடு செய்யப்படும்"], ["If recorded units fall short of the guarantee, after fair allowances, we compensate you for the lost units.", "பதிவான யூனிட்கள் உத்தரவாதத்தை விடக் குறைந்தால், நியாயமான கழிவுகளுக்குப் பிறகு, இழந்த யூனிட்களுக்கு ஈடு தருவோம்."]]
+        ].map(([h, p], i) => '<li><b>' + (i + 1) + '</b><div><h3>' + t(h) + '</h3><p>' + t(p) + '</p></div></li>').join("") + '</ol>' +
+        '<div class="gg-table" role="table"><div class="r h" role="row"><span>' + t(["Metric", "அளவீடு"]) + '</span><span>' + t(["Year 1", "முதல் ஆண்டு"]) + '</span><span>' + t(["Years 2 to 5 (total)", "2 முதல் 5 ஆண்டுகள் (மொத்தம்)"]) + '</span><span>' + t(["Where it comes from", "எங்கிருந்து வரும்"]) + '</span></div>' +
+        rows.map(([a, y1, y2, src]) => '<div class="r" role="row"><span>' + t(a) + '</span><span>' + y1 + '</span><span>' + y2 + '</span><span>' + t(src) + '</span></div>').join("") +
+        '<div class="r win" role="row"><span>' + t(["Compensation at Rs 6 per unit", "யூனிட்டுக்கு ரூ 6 வீதம் ஈடு"]) + '</span><span>Rs 1,800</span><span>Rs 3,900</span><span>' + t(["Credited to you", "உங்களுக்கு வரவு வைக்கப்படும்"]) + '</span></div></div>' +
+        '<p class="gg-note">' + t(["*Sample figures for a 5 kW rooftop system. The guaranteed units, the rate per unit and the conditions are written in your quotation.", "*5 kW ரூஃப்டாப் சிஸ்டத்துக்கான மாதிரி எண்கள். உத்தரவாத யூனிட், யூனிட் விலை, நிபந்தனைகள் உங்கள் விலைப்பட்டியலில் எழுதப்படும்."]) + '</p>';
+    })()),
     sec("alt", head(["Guarantee Solar", "உத்தரவாத சோலார்"], ["What Jesaron stands behind", "ஜெசரோன் எதன் பின்னால் நிற்கிறது"], ["Solar is a long-term decision. Here is what we back, in writing, so you know exactly what you are buying.", "சோலார் ஒரு நீண்டகால முடிவு. நீங்கள் என்ன வாங்குகிறீர்கள் என்று தெளிவாக அறிய, நாங்கள் எழுத்தில் உறுதி அளிப்பவை இதோ."]) +
       '<div class="spec-cards cp-spec">' + [
         ["30", " years", " ஆண்டுகள்", ["Performance warranty", "செயல்திறன் உத்தரவாதம்"], ["On our solar modules.", "எங்கள் சோலார் மாடியூல்களுக்கு."]],
