@@ -11,45 +11,148 @@ module.exports = function (T, esc) {
   const cta = (h, b) => `<section class="sec cp-cta"><div class="wrap"><h2>${t(h)}</h2><div class="cp-btns"><a class="btn" href="/contact">${t(["Book your free site visit", "உங்கள் இலவச தள ஆய்வை பதிவு செய்யுங்கள்"])}</a><a class="btn btn-ghost-dark" href="#" data-wa>${t(["Chat on WhatsApp", "வாட்ஸ்அப்பில் பேசுங்கள்"])}</a></div></div></section>`;
   const C = {};
 
+  /* ---- About page: animated layout ---- */
+  const abStat = (n, s, sta, l, i) => `<div class="ab-stat" style="--i:${i}"><b data-count="${n}" data-suffix="${s}" data-suffix-ta="${sta}">0</b><span>${t(l)}</span></div>`;
+  const abMis = (n, h, p) => `<article class="ab-mc"><span class="n">${n}</span><h3>${t(h)}</h3><p>${t(p)}</p></article>`;
+  const abPil = (svg, h, p, i) => `<article class="ab-pil" style="--i:${i}"><svg viewBox="0 0 64 64" aria-hidden="true">${svg}</svg><h3>${t(h)}</h3><p>${t(p)}</p></article>`;
+  const abPin = (x, y, name, i) => `<g class="ab-pin" style="--i:${i}"><circle cx="${x}" cy="${y}" r="6"/><circle class="ring" cx="${x}" cy="${y}" r="6"/><text x="${x}" y="${y + 22}" text-anchor="middle">${t(name)}</text></g>`;
+  const hub = [250, 262];
+  const cityPts = [[["Tenkasi", "தென்காசி"], 150, 190], [["Thoothukudi", "தூத்துக்குடி"], 360, 250], [["Nagercoil", "நாகர்கோவில்"], 215, 345], [["Kanyakumari", "கன்னியாகுமரி"], 268, 398], [["Chennai", "சென்னை"], 430, 62]];
+  const radar = `<svg class="ab-radar" viewBox="0 0 520 440" role="img" aria-label="Cities we serve in Tamil Nadu">
+      <g class="ab-lines">${cityPts.map(([, x, y], i) => `<path style="--i:${i}" d="M${hub[0]} ${hub[1]} Q ${(hub[0] + x) / 2 + (i % 2 ? 22 : -22)} ${(hub[1] + y) / 2} ${x} ${y}"/>`).join("")}</g>
+      <g class="ab-hub"><circle class="r r1" cx="${hub[0]}" cy="${hub[1]}" r="14"/><circle class="r r2" cx="${hub[0]}" cy="${hub[1]}" r="14"/><circle class="r r3" cx="${hub[0]}" cy="${hub[1]}" r="14"/><circle class="core" cx="${hub[0]}" cy="${hub[1]}" r="11"/><text x="${hub[0]}" y="${hub[1] + 36}" text-anchor="middle">${t(["Tirunelveli", "திருநெல்வேலி"])}</text></g>
+      ${cityPts.map(([nm, x, y], i) => abPin(x, y, nm, i + 1)).join("")}
+    </svg>`;
+
+  /* Tamil Nadu map: real outline (Natural Earth, public domain) + every district headquarters */
+  const TN = require("./tn-map-data.js");
+  const DIST = [["Ariyalur",11.14,79.08],["Chengalpattu",12.69,79.98],["Coimbatore",11.00,76.96],["Cuddalore",11.75,79.77],["Dharmapuri",12.13,78.16],["Dindigul",10.36,77.98],["Erode",11.34,77.72],["Kallakurichi",11.74,78.96],["Kancheepuram",12.83,79.70],["Karur",10.96,78.08],["Krishnagiri",12.52,78.21],["Madurai",9.93,78.12],["Mayiladuthurai",11.10,79.65],["Nagapattinam",10.77,79.84],["Namakkal",11.22,78.17],["Nilgiris",11.41,76.70],["Perambalur",11.23,78.88],["Pudukkottai",10.38,78.82],["Ramanathapuram",9.37,78.83],["Ranipet",12.93,79.33],["Salem",11.66,78.15],["Sivaganga",9.85,78.48],["Thanjavur",10.79,79.14],["Theni",10.01,77.48],["Tiruchirappalli",10.79,78.69],["Tirupathur",12.50,78.57],["Tiruppur",11.11,77.34],["Tiruvallur",13.14,79.91],["Tiruvannamalai",12.23,79.07],["Tiruvarur",10.77,79.64],["Vellore",12.92,79.13],["Villupuram",11.94,79.49],["Virudhunagar",9.59,77.96]];
+  /* served cities: [English, Tamil, lat, lon, label side] */
+  const SERVED = [["Tenkasi","தென்காசி",8.96,77.31,"l"],["Thoothukudi","தூத்துக்குடி",8.76,78.13,"r"],["Nagercoil","நாகர்கோவில்",8.18,77.43,"l"],["Kanyakumari","கன்னியாகுமரி",8.08,77.54,"r"],["Chennai","சென்னை",13.08,80.27,"l"]];
+  const HUB = TN.project(8.73, 77.70);
+  const tnDots = DIST.map(([n, la, lo]) => { const [x, y] = TN.project(la, lo); const d = Math.round(Math.hypot(x - HUB[0], y - HUB[1]) * 5); return `<circle class="tn-d" cx="${x}" cy="${y}" r="3.2" style="--d:${d}"><title>${n}</title></circle>`; }).join("");
+  const tnLines = SERVED.map(([, , la, lo], i) => { const [x, y] = TN.project(la, lo); const mx = (HUB[0] + x) / 2 + (i % 2 ? 14 : -14), my = (HUB[1] + y) / 2; return `<path style="--i:${i}" d="M${HUB[0]} ${HUB[1]} Q ${mx.toFixed(1)} ${my.toFixed(1)} ${x} ${y}"/>`; }).join("");
+  const tnPins = SERVED.map(([en, ta, la, lo, side], i) => { const [x, y] = TN.project(la, lo); const tx = side === "l" ? x - 11 : x + 11; return `<g class="tn-pin" style="--i:${i + 1}"><circle class="ring" cx="${x}" cy="${y}" r="5.5"/><circle class="dot" cx="${x}" cy="${y}" r="5.5"/><text x="${tx}" y="${y + 4}" text-anchor="${side === "l" ? "end" : "start"}">${t([en, ta])}</text></g>`; }).join("");
+  const tnmap = `<svg class="tn-map" viewBox="0 0 ${TN.W} ${TN.H}" role="img" aria-label="Map of Tamil Nadu with the districts we serve">
+      <defs><clipPath id="tnClip"><path d="${TN.path}"/></clipPath>
+      <linearGradient id="tnFill" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#1b3a73" stop-opacity=".9"/><stop offset="1" stop-color="#0b1a38" stop-opacity=".95"/></linearGradient></defs>
+      <path class="tn-fill" d="${TN.path}"/>
+      <g clip-path="url(#tnClip)"><circle class="tn-wave w1" cx="${HUB[0]}" cy="${HUB[1]}" r="14"/><circle class="tn-wave w2" cx="${HUB[0]}" cy="${HUB[1]}" r="14"/><circle class="tn-wave w3" cx="${HUB[0]}" cy="${HUB[1]}" r="14"/></g>
+      <path class="tn-edge" pathLength="1" d="${TN.path}"/>
+      <g class="tn-lines">${tnLines}</g>
+      <g class="tn-dots">${tnDots}</g>
+      <g class="tn-pin tn-hub" style="--i:0"><circle class="ring" cx="${HUB[0]}" cy="${HUB[1]}" r="8"/><circle class="ring r2" cx="${HUB[0]}" cy="${HUB[1]}" r="8"/><circle class="dot" cx="${HUB[0]}" cy="${HUB[1]}" r="8"/><text x="${HUB[0]}" y="${HUB[1] - 17}" text-anchor="middle">${t(["Tirunelveli", "திருநெல்வேலி"])}</text></g>
+      ${tnPins}
+    </svg>`;
+
+  /* Google Map (free embed, no API key) with city shortcuts */
+  const GM = (q, z) => "https://maps.google.com/maps?q=" + encodeURIComponent(q) + "&z=" + z + "&output=embed";
+  const GM_STOPS = [
+    [["All Tamil Nadu", "தமிழ்நாடு முழுவதும்"], "Tamil Nadu, India", 7],
+    [["Our office", "எங்கள் அலுவலகம்"], "Suresh Complex, VOC Nagar, Suthamalli Vilakku, Tirunelveli 627604", 15],
+    [["Tenkasi", "தென்காசி"], "Tenkasi, Tamil Nadu", 11],
+    [["Thoothukudi", "தூத்துக்குடி"], "Thoothukudi, Tamil Nadu", 11],
+    [["Nagercoil", "நாகர்கோவில்"], "Nagercoil, Tamil Nadu", 11],
+    [["Kanyakumari", "கன்னியாகுமரி"], "Kanyakumari, Tamil Nadu", 11],
+    [["Chennai", "சென்னை"], "Chennai, Tamil Nadu", 10]
+  ];
+  const gmapCard = '<div class="gmap-card ab-go"><div class="gmap-frame"><iframe id="gmapFrame" title="Google Map of Tamil Nadu" src="' + GM(GM_STOPS[0][1], GM_STOPS[0][2]) + '" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe><i class="gm-c gm-tl"></i><i class="gm-c gm-tr"></i><i class="gm-c gm-bl"></i><i class="gm-c gm-br"></i><i class="gm-scan"></i></div><div class="gmap-chips" role="tablist">' +
+    GM_STOPS.map(([n, q, z], i) => '<button type="button" class="gm-chip' + (i === 0 ? " on" : "") + '" data-src="' + GM(q, z) + '">' + t(n) + '</button>').join("") + '</div><p class="tn-cap">' + t(["Serving all of Tamil Nadu: 38 districts", "தமிழ்நாடு முழுவதும் சேவை: 38 மாவட்டங்கள்"]) + '</p></div></div>';
+
   C.about = [
-    sec("", head(["Welcome to Jesaron Energy", "ஜெசரோன் எனர்ஜிக்கு வரவேற்கிறோம்"], ["An India-based clean energy enterprise from Tamil Nadu", "தமிழ்நாட்டிலிருந்து செயல்படும் இந்திய தூய ஆற்றல் நிறுவனம்"], null) +
-      '<p class="muted cp-p">' + t(["Jesaron Energy is a dynamic, India-based renewable energy enterprise proudly operating from Tamil Nadu. Our expertise was built through years of hands-on engineering and field execution across the Indian clean energy landscape, through practical, real-world project work.", "ஜெசரோன் எனர்ஜி தமிழ்நாட்டிலிருந்து பெருமையுடன் செயல்படும், இந்தியாவை அடிப்படையாகக் கொண்ட ஒரு துடிப்பான புதுப்பிக்கத்தக்க ஆற்றல் நிறுவனம். இந்திய தூய ஆற்றல் துறையில் பல ஆண்டுகளாகக் களத்தில் பெற்ற பொறியியல் அனுபவமும், நடைமுறை திட்டங்களும் எங்கள் அடித்தளம்."]) + '</p>' +
-      '<p class="muted cp-p">' + t(["Today we are a comprehensive, multi-technology Indian clean energy provider, dedicated to accelerating the nation's green transition. Attuned to India's diverse geography and climate, we deliver end-to-end renewable energy solutions for residential, commercial, industrial, agricultural and utility-scale clients.", "இன்று நாங்கள் நாட்டின் பசுமை மாற்றத்தை விரைவுபடுத்த உறுதிபூண்ட, பல தொழில்நுட்பங்களைக் கொண்ட முழுமையான இந்திய தூய ஆற்றல் நிறுவனமாக உள்ளோம். இந்தியாவின் பல்வேறு நிலப்பரப்பு மற்றும் காலநிலையைப் புரிந்து, வீடு, வணிகம், தொழிற்சாலை, விவசாயம் மற்றும் பெரிய அளவிலான வாடிக்கையாளர்களுக்கு முழுமையான புதுப்பிக்கத்தக்க ஆற்றல் தீர்வுகளை வழங்குகிறோம்."]) + '</p>'),
-    sec("alt", head(["Our vision", "எங்கள் நோக்கம்"], ["Pure air for the next generation", "அடுத்த தலைமுறைக்கு தூய காற்று"], null) +
-      '<p class="cp-quote">' + t(["To breathe life back into our communities by replacing toxic emissions with pure, life-giving air. We envision a future where every clean kilowatt-hour we generate directly heals human health, reduces respiratory illnesses, and safeguards the beating heart of future generations across India. The purest form of energy is the one that protects human life.", "நச்சுப் புகையை மாற்றி தூய, உயிர் தரும் காற்றை வழங்கி, நம் சமூகங்களுக்கு மீண்டும் உயிர் கொடுப்பதே எங்கள் நோக்கம். நாங்கள் உருவாக்கும் ஒவ்வொரு தூய கிலோவாட்-மணி நேரமும் மனித ஆரோக்கியத்தை நேரடியாக குணப்படுத்தி, சுவாச நோய்களைக் குறைத்து, இந்தியா முழுவதும் வரும் தலைமுறைகளின் இதயத் துடிப்பைக் காக்கும் எதிர்காலத்தை நாங்கள் காண்கிறோம். தூய்மையான ஆற்றல் என்பது மனித உயிரைக் காக்கும் ஆற்றலே."]) + '</p>'),
-    sec("", head(["Our mission", "எங்கள் பணி"], ["Three things we hold ourselves to", "நாங்கள் எங்களுக்கே விதித்துக்கொண்ட மூன்று உறுதிகள்"], null) +
-      cards([
-        [["Engineer excellence", "சிறப்பைப் பொறியியலாக்குவது"], ["Deliver precision-designed renewable and battery storage infrastructure that optimises lifetime energy yield, durability and financial return on investment.", "வாழ்நாள் மின் உற்பத்தி, உறுதித்தன்மை, முதலீட்டு வருவாயை உயர்த்தும் துல்லியமாக வடிவமைக்கப்பட்ட புதுப்பிக்கத்தக்க ஆற்றல் மற்றும் பேட்டரி சேமிப்பு அமைப்புகளை வழங்குவது."]],
-        [["Accelerate the clean energy transition", "தூய ஆற்றல் மாற்றத்தை விரைவுபடுத்துவது"], ["Make the move to renewable energy seamless and commercially viable for homes, businesses, industries and farms.", "வீடுகள், வணிகங்கள், தொழிற்சாலைகள், பண்ணைகளுக்கு புதுப்பிக்கத்தக்க ஆற்றலுக்கு மாறுவதை எளிமையாகவும் லாபகரமாகவும் ஆக்குவது."]],
-        [["Lead through execution", "செயல்பாட்டின் மூலம் முன்னிலை"], ["Use our technical foundation and field-tested engineering discipline to guarantee quality in every design, product supply and installation.", "எங்கள் தொழில்நுட்ப அடித்தளத்தையும் களத்தில் சோதிக்கப்பட்ட பொறியியல் ஒழுக்கத்தையும் கொண்டு ஒவ்வொரு வடிவமைப்பு, பொருள் விநியோகம், நிறுவலிலும் தரத்தை உறுதி செய்வது."]]
-      ])),
-    sec("alt", head(["What we do", "நாங்கள் என்ன செய்கிறோம்"], ["End-to-end clean energy, built for Indian conditions", "இந்திய சூழ்நிலைக்கு ஏற்ற முழுமையான தூய ஆற்றல் தீர்வுகள்"], ["We serve residential, commercial, industrial, agricultural and utility-scale clients across India's varied geography and climate.", "இந்தியாவின் பல்வேறு நிலப்பரப்பு மற்றும் காலநிலைக்கு ஏற்ப வீடு, வணிகம், தொழிற்சாலை, விவசாயம் மற்றும் பெரிய அளவிலான வாடிக்கையாளர்களுக்கு சேவை செய்கிறோம்."]) +
+    '<div class="ab-root">',
+    `<section class="sec ab-dark ab-intro"><div class="ab-rays"></div><div class="wrap">
+      <span class="eyebrow light">${t(["Welcome to Jesaron Energy", "ஜெசரோன் எனர்ஜிக்கு வரவேற்கிறோம்"])}</span>
+      <h2 class="ab-h1 ab-go">${t(["We engineer a healthier tomorrow", "ஆரோக்கியமான நாளையை நாங்கள் உருவாக்குகிறோம்"])}</h2>
+      <div class="ab-cols ab-go">
+        <p>${t(["Jesaron Energy is a dynamic, India-based renewable energy enterprise proudly operating from Tamil Nadu. Our expertise was built through years of hands-on engineering and field execution across the Indian clean energy landscape, through practical, real-world project work.", "ஜெசரோன் எனர்ஜி தமிழ்நாட்டிலிருந்து பெருமையுடன் செயல்படும், இந்தியாவை அடிப்படையாகக் கொண்ட ஒரு துடிப்பான புதுப்பிக்கத்தக்க ஆற்றல் நிறுவனம். இந்திய தூய ஆற்றல் துறையில் பல ஆண்டுகளாகக் களத்தில் பெற்ற பொறியியல் அனுபவமும், நடைமுறை திட்டங்களும் எங்கள் அடித்தளம்."])}</p>
+        <p>${t(["Today we are a comprehensive, multi-technology Indian clean energy provider, dedicated to accelerating the nation's green transition. Attuned to India's diverse geography and climate, we deliver end-to-end renewable energy solutions for residential, commercial, industrial, agricultural and utility-scale clients.", "இன்று நாங்கள் நாட்டின் பசுமை மாற்றத்தை விரைவுபடுத்த உறுதிபூண்ட, பல தொழில்நுட்பங்களைக் கொண்ட முழுமையான இந்திய தூய ஆற்றல் நிறுவனமாக உள்ளோம். இந்தியாவின் பல்வேறு நிலப்பரப்பு மற்றும் காலநிலையைப் புரிந்து, வீடு, வணிகம், தொழிற்சாலை, விவசாயம் மற்றும் பெரிய அளவிலான வாடிக்கையாளர்களுக்கு முழுமையான புதுப்பிக்கத்தக்க ஆற்றல் தீர்வுகளை வழங்குகிறோம்."])}</p>
+      </div>
+      <div class="ab-stats ab-go">
+        ${abStat(190, " km/h", " கிமீ/மணி", ["Wind-rated structures", "காற்று தாங்கும் ஸ்டாண்ட்"], 0)}
+        ${abStat(30, " years", " ஆண்டுகள்", ["Module performance warranty", "மாடியூல் செயல்திறன் உத்தரவாதம்"], 1)}
+        ${abStat(80, " micron", " மைக்ரான்", ["Hot-dip galvanized coating", "ஹாட்-டிப் கால்வனைஸ் பூச்சு"], 2)}
+        ${abStat(100, "%", "%", ["Structural welds inspected", "வெல்டிங் ஆய்வு"], 3)}
+      </div>
+    </div></section>`,
+    sec("ab-founder", '<div class="founder-grid ab-go"><div class="founder-ph"><img src="/images/founder-rahul.webp" alt="Rahul, founder of Jesaron Energy" width="800" height="800" loading="lazy"></div><div class="founder-tx">' +
+      '<span class="eyebrow">' + t(["Meet the founder", "நிறுவனரைச் சந்தியுங்கள்"]) + '</span>' +
+      '<h2>' + t(["Rahul", "ராகுல்"]) + '</h2>' +
+      '<p class="founder-role">' + t(["Founder, Jesaron Energy", "நிறுவனர், ஜெசரோன் எனர்ஜி"]) + '</p>' +
+      '<p class="muted cp-p">' + t(["Rahul leads Jesaron Energy, the team behind every site visit, design and installation. Call or WhatsApp us and we will confirm a free site visit for your home, business or farm.", "ராகுல் ஜெசரோன் எனர்ஜியை வழிநடத்துகிறார்; ஒவ்வொரு தள ஆய்வு, வடிவமைப்பு, நிறுவலுக்குப் பின்னால் இருப்பது இந்தக் குழுவே. அழையுங்கள் அல்லது வாட்ஸ்அப் செய்யுங்கள்; உங்கள் வீடு, வணிகம் அல்லது பண்ணைக்கு இலவச தள ஆய்வை உறுதி செய்வோம்."]) + '</p>' +
+      '<p><a class="btn" href="#" data-wa>' + t(["Chat on WhatsApp", "வாட்ஸ்அப்பில் பேசுங்கள்"]) + '</a></p></div></div>'),
+    `<section class="sec ab-dark ab-vision"><div class="ab-vbg"></div><div class="wrap">
+      <span class="eyebrow light">${t(["Our vision", "எங்கள் நோக்கம்"])}</span>
+      <h2 class="ab-h1 ab-go">${t(["Pure air for the next generation", "அடுத்த தலைமுறைக்கு தூய காற்று"])}</h2>
+      <p class="ab-quote ab-go">${t(["To breathe life back into our communities by replacing toxic emissions with pure, life-giving air. We envision a future where every clean kilowatt-hour we generate directly heals human health, reduces respiratory illnesses, and safeguards the beating heart of future generations across India. The purest form of energy is the one that protects human life.", "நச்சுப் புகையை மாற்றி தூய, உயிர் தரும் காற்றை வழங்கி, நம் சமூகங்களுக்கு மீண்டும் உயிர் கொடுப்பதே எங்கள் நோக்கம். நாங்கள் உருவாக்கும் ஒவ்வொரு தூய கிலோவாட்-மணி நேரமும் மனித ஆரோக்கியத்தை நேரடியாக குணப்படுத்தி, சுவாச நோய்களைக் குறைத்து, இந்தியா முழுவதும் வரும் தலைமுறைகளின் இதயத் துடிப்பைக் காக்கும் எதிர்காலத்தை நாங்கள் காண்கிறோம். தூய்மையான ஆற்றல் என்பது மனித உயிரைக் காக்கும் ஆற்றலே."])}</p>
+    </div></section>`,
+    sec("alt ab-mission", head(["Our mission", "எங்கள் பணி"], ["Three things we hold ourselves to", "நாங்கள் எங்களுக்கே விதித்துக்கொண்ட மூன்று உறுதிகள்"], null) +
+      '<div class="ab-mis ab-go">' +
+      abMis("01", ["Engineer excellence", "சிறப்பைப் பொறியியலாக்குவது"], ["Deliver precision-designed renewable and battery storage infrastructure that optimises lifetime energy yield, durability and financial return on investment.", "வாழ்நாள் மின் உற்பத்தி, உறுதித்தன்மை, முதலீட்டு வருவாயை உயர்த்தும் துல்லியமாக வடிவமைக்கப்பட்ட புதுப்பிக்கத்தக்க ஆற்றல் மற்றும் பேட்டரி சேமிப்பு அமைப்புகளை வழங்குவது."]) +
+      abMis("02", ["Accelerate the clean energy transition", "தூய ஆற்றல் மாற்றத்தை விரைவுபடுத்துவது"], ["Make the move to renewable energy seamless and commercially viable for homes, businesses, industries and farms.", "வீடுகள், வணிகங்கள், தொழிற்சாலைகள், பண்ணைகளுக்கு புதுப்பிக்கத்தக்க ஆற்றலுக்கு மாறுவதை எளிமையாகவும் லாபகரமாகவும் ஆக்குவது."]) +
+      abMis("03", ["Lead through execution", "செயல்பாட்டின் மூலம் முன்னிலை"], ["Use our technical foundation and field-tested engineering discipline to guarantee quality in every design, product supply and installation.", "எங்கள் தொழில்நுட்ப அடித்தளத்தையும் களத்தில் சோதிக்கப்பட்ட பொறியியல் ஒழுக்கத்தையும் கொண்டு ஒவ்வொரு வடிவமைப்பு, பொருள் விநியோகம், நிறுவலிலும் தரத்தை உறுதி செய்வது."]) +
+      '</div>'),
+    sec("ab-what", head(["What we do", "நாங்கள் என்ன செய்கிறோம்"], ["End-to-end clean energy, built for Indian conditions", "இந்திய சூழ்நிலைக்கு ஏற்ற முழுமையான தூய ஆற்றல் தீர்வுகள்"], ["We serve residential, commercial, industrial, agricultural and utility-scale clients across India's varied geography and climate.", "இந்தியாவின் பல்வேறு நிலப்பரப்பு மற்றும் காலநிலைக்கு ஏற்ப வீடு, வணிகம், தொழிற்சாலை, விவசாயம் மற்றும் பெரிய அளவிலான வாடிக்கையாளர்களுக்கு சேவை செய்கிறோம்."]) +
       cards([
         [["Solar PV systems", "சோலார் PV சிஸ்டம்கள்"], ["Complete EPC (engineering, procurement and construction) for rooftop, ground-mounted and agricultural solar pump and grid installations.", "ரூஃப்டாப், தரையில் அமைக்கும் மற்றும் விவசாய சோலார் பம்ப், கிரிட் நிறுவல்களுக்கான முழுமையான EPC (பொறியியல், கொள்முதல், கட்டுமானம்)."], "/solutions"],
         [["Battery storage and microgrids", "பேட்டரி சேமிப்பு மற்றும் மைக்ரோகிரிட்"], ["Electrochemical storage for peak shaving, load shifting, grid stabilisation and reliable power backup in urban and rural sites.", "உச்ச தேவை குறைப்பு, மின்சுமை மாற்றம், கிரிட் நிலைப்படுத்தல், நகர்ப்புற மற்றும் கிராமப்புறங்களில் நம்பகமான மின் காப்புக்கான பேட்டரி சேமிப்பு."], "/battery-energy-storage"],
         [["Engineering and design", "பொறியியல் மற்றும் வடிவமைப்பு"], ["Electrical modelling, local climate yield simulation and custom structural engineering that follows Indian regulatory and environmental standards.", "மின் மாதிரி வடிவமைப்பு, உள்ளூர் காலநிலை அடிப்படையிலான உற்பத்தி கணிப்பு, இந்திய விதிமுறைகளுக்கு ஏற்ற தனிப்பயன் கட்டமைப்பு பொறியியல்."], "/solar-consultation"],
         [["Equipment and structure supply", "உபகரணங்கள் மற்றும் ஸ்டாண்ட் விநியோகம்"], ["Durable mounting structures, trackers and balance-of-system hardware built for Indian weather extremes.", "இந்திய வானிலை தீவிரங்களைத் தாங்கும் உறுதியான மவுண்டிங் ஸ்டாண்ட், டிராக்கர், BOS உபகரணங்கள்."], "/solar-products"]
       ])),
-    sec("", head(["Our services and products", "எங்கள் சேவைகளும் பொருட்களும்"], ["What you can get from Jesaron", "ஜெசரோனிடம் நீங்கள் பெறக்கூடியவை"], null) +
+    sec("alt ab-what", head(["Our services and products", "எங்கள் சேவைகளும் பொருட்களும்"], ["What you can get from Jesaron", "ஜெசரோனிடம் நீங்கள் பெறக்கூடியவை"], null) +
       cards([
         [["Solar systems", "சோலார் சிஸ்டம்கள்"], ["Residential, commercial and industrial solar, designed, supplied and installed by one team.", "வீடு, வணிகம், தொழிற்சாலைக்கான சோலார், ஒரே குழுவால் வடிவமைத்து, விநியோகித்து, நிறுவப்படும்."], "/solutions"],
         [["Solar design service", "சோலார் வடிவமைப்பு சேவை"], ["Electrical modelling, yield estimates and structural design before you invest.", "முதலீடு செய்யும் முன் மின் மாதிரி, உற்பத்தி கணிப்பு, கட்டமைப்பு வடிவமைப்பு."], "/solar-consultation"],
         [["Battery energy storage (BESS)", "பேட்டரி ஆற்றல் சேமிப்பு (BESS)"], ["Storage for backup power, peak shaving and load shifting.", "மின் காப்பு, உச்ச தேவை குறைப்பு, மின்சுமை மாற்றத்துக்கான சேமிப்பு."], "/battery-energy-storage"],
         [["Solar module mounting structures (MMS)", "சோலார் மாடியூல் மவுண்டிங் ஸ்டாண்ட் (MMS)"], ["Storm-ready, hot-dip galvanized mounting structures for rooftops and terraces.", "மேற்கூரை, மொட்டை மாடிக்கான புயலைத் தாங்கும், ஹாட்-டிப் கால்வனைஸ் மவுண்டிங் ஸ்டாண்ட்."], "/mounting-structures"]
       ])),
-    sec("alt", head(["Our story", "எங்கள் கதை"], ["Why we look at a rooftop as a shield", "ஒரு ரூஃப்டாப்பை நாங்கள் ஏன் கவசமாகப் பார்க்கிறோம்"], null) +
-      '<p class="muted cp-p">' + t(["We look at every rooftop installation, every industrial clean-energy grid and every battery storage system not just as electrical infrastructure, but as a shield. Every clean watt we harness is a breath of fresh air restored to a child playing outside, a step away from respiratory illness for our elders, and a promise kept to the next generation.", "ஒவ்வொரு ரூஃப்டாப் நிறுவலையும், தொழிற்சாலை தூய ஆற்றல் அமைப்பையும், பேட்டரி சேமிப்பையும் மின் கட்டமைப்பாக மட்டும் அல்ல, ஒரு கவசமாகப் பார்க்கிறோம். நாங்கள் பயன்படுத்தும் ஒவ்வொரு தூய வாட்டும் வெளியே விளையாடும் குழந்தைக்கு கிடைக்கும் ஒரு சுத்தமான மூச்சு, முதியவர்களுக்கு சுவாச நோயிலிருந்து ஒரு படி விலகல், அடுத்த தலைமுறைக்கு நாங்கள் காக்கும் வாக்குறுதி."]) + '</p>' +
-      '<p class="muted cp-p">' + t(["They will inherit a world where they can breathe deeply and live fully.", "அவர்கள் ஆழமாக மூச்சுவிட்டு முழுமையாக வாழக்கூடிய உலகை அவர்கள் பெறுவார்கள்."]) + '</p>'),
-    sec("", head(["The Jesaron promise", "ஜெசரோன் வாக்குறுதி"], ["Engineering, quality and honesty", "பொறியியல், தரம், நேர்மை"], null) +
+    sec("ab-story", head(["Our story", "எங்கள் கதை"], ["Why we look at a rooftop as a shield", "ஒரு ரூஃப்டாப்பை நாங்கள் ஏன் கவசமாகப் பார்க்கிறோம்"], null) +
+      '<p class="ab-quote ab-quote-dk ab-go">' + t(["We look at every rooftop installation, every industrial clean-energy grid and every battery storage system not just as electrical infrastructure, but as a shield. Every clean watt we harness is a breath of fresh air restored to a child playing outside, a step away from respiratory illness for our elders, and a promise kept to the next generation.", "ஒவ்வொரு ரூஃப்டாப் நிறுவலையும், தொழிற்சாலை தூய ஆற்றல் அமைப்பையும், பேட்டரி சேமிப்பையும் மின் கட்டமைப்பாக மட்டும் அல்ல, ஒரு கவசமாகப் பார்க்கிறோம். நாங்கள் பயன்படுத்தும் ஒவ்வொரு தூய வாட்டும் வெளியே விளையாடும் குழந்தைக்கு கிடைக்கும் ஒரு சுத்தமான மூச்சு, முதியவர்களுக்கு சுவாச நோயிலிருந்து ஒரு படி விலகல், அடுத்த தலைமுறைக்கு நாங்கள் காக்கும் வாக்குறுதி."]) + '</p>' +
+      '<p class="muted cp-p ab-after">' + t(["They will inherit a world where they can breathe deeply and live fully.", "அவர்கள் ஆழமாக மூச்சுவிட்டு முழுமையாக வாழக்கூடிய உலகை அவர்கள் பெறுவார்கள்."]) + '</p>'),
+    `<section class="sec ab-dark ab-promise"><div class="ab-rays ab-rays-l"></div><div class="wrap">
+      <span class="eyebrow light">${t(["The Jesaron promise", "ஜெசரோன் வாக்குறுதி"])}</span>
+      <h2 class="ab-h1 ab-go">${t(["Engineering, quality and honesty", "பொறியியல், தரம், நேர்மை"])}</h2>
+      <div class="ab-pils ab-go">
+        ${abPil('<circle cx="32" cy="32" r="9"/><path d="M32 6v9M32 49v9M6 32h9M49 32h9M13.6 13.6l6.4 6.4M44 44l6.4 6.4M13.6 50.4l6.4-6.4M44 20l6.4-6.4"/>', ["Engineering-led innovation", "பொறியியல் வழிநடத்தும் புதுமை"], ["Specialised structural engineering teams build mounting structures that withstand tough environmental extremes with absolute safety.", "சிறப்பு கட்டமைப்பு பொறியியல் குழுக்கள் கடுமையான சூழ்நிலைகளையும் முழு பாதுகாப்புடன் தாங்கும் ஸ்டாண்ட்களை உருவாக்குகின்றன."], 0)}
+        ${abPil('<path d="M32 6l20 8v16c0 13-8 22-20 28C20 52 12 43 12 30V14z"/><path d="M22 32l7 7 13-14"/>', ["Tier-1 quality and reliability", "முதல்தர தரம் மற்றும் நம்பகத்தன்மை"], ["World-class equipment backed by robust warranties that protect your investment for decades.", "பல ஆண்டுகள் உங்கள் முதலீட்டைக் காக்கும் வலுவான உத்தரவாதத்துடன் உலகத் தர உபகரணங்கள்."], 1)}
+        ${abPil('<path d="M6 32s10-16 26-16 26 16 26 16-10 16-26 16S6 32 6 32z"/><circle cx="32" cy="32" r="8"/>', ["Uncompromising integrity", "சமரசம் இல்லாத நேர்மை"], ["Total transparency at every step, so you feel secure, valued and empowered.", "ஒவ்வொரு படியிலும் முழு வெளிப்படைத்தன்மை, அதனால் நீங்கள் பாதுகாப்பாகவும் மதிக்கப்பட்டவராகவும் உணர்வீர்கள்."], 2)}
+      </div>
+      <p class="ab-closer">${t(["We do not just engineer renewable energy systems. We engineer a healthier tomorrow.", "நாங்கள் புதுப்பிக்கத்தக்க ஆற்றல் அமைப்புகளை மட்டும் உருவாக்கவில்லை. ஆரோக்கியமான நாளையை உருவாக்குகிறோம்."])}</p>
+    </div></section>`,
+    sec("ab-where", '<div class="ab-where-grid"><div>' + head(["Where we work", "நாங்கள் சேவை செய்யும் இடம்"], ["All over Tamil Nadu", "தமிழ்நாடு முழுவதும்"], ["Our office is in Tirunelveli and we serve homes, businesses, industries and farms across Tamil Nadu, including Tenkasi, Tirunelveli, Thoothukudi, Nagercoil, Kanyakumari and Chennai. Call us and we will confirm a site visit for your location.", "எங்கள் அலுவலகம் திருநெல்வேலியில் உள்ளது. தென்காசி, திருநெல்வேலி, தூத்துக்குடி, நாகர்கோவில், கன்னியாகுமரி, சென்னை உட்பட தமிழ்நாடு முழுவதும் வீடு, வணிகம், தொழிற்சாலை, பண்ணைகளுக்கு சேவை செய்கிறோம். உங்கள் இடத்திற்கு தள ஆய்வு உறுதி செய்ய அழையுங்கள்."]) +
+      ticks([["Free site visit and written quotation", "இலவச தள ஆய்வு மற்றும் எழுத்துப்பூர்வ விலைப்பட்டியல்"], ["Net metering and subsidy paperwork support", "நெட் மீட்டரிங் மற்றும் மானிய ஆவண உதவி"], ["Tamil and English support on call and WhatsApp", "அழைப்பு மற்றும் வாட்ஸ்அப்பில் தமிழ் மற்றும் ஆங்கில ஆதரவு"]]) +
+      '</div>' + gmapCard),
+    cta(["Want to know what solar will mean for your bill?", "சோலார் உங்கள் பில்லில் என்ன மாற்றம் தரும் என்று அறிய வேண்டுமா?"]),
+    '</div>'
+  ].join("\n\n");
+
+
+  C["guarantee-solar"] = [
+    sec("alt", head(["Guarantee Solar", "உத்தரவாத சோலார்"], ["What Jesaron stands behind", "ஜெசரோன் எதன் பின்னால் நிற்கிறது"], ["Solar is a long-term decision. Here is what we back, in writing, so you know exactly what you are buying.", "சோலார் ஒரு நீண்டகால முடிவு. நீங்கள் என்ன வாங்குகிறீர்கள் என்று தெளிவாக அறிய, நாங்கள் எழுத்தில் உறுதி அளிப்பவை இதோ."]) +
+      '<div class="spec-cards cp-spec">' + [
+        ["30", " years", " ஆண்டுகள்", ["Performance warranty", "செயல்திறன் உத்தரவாதம்"], ["On our solar modules.", "எங்கள் சோலார் மாடியூல்களுக்கு."]],
+        ["12", " years", " ஆண்டுகள்", ["Product warranty", "பொருள் உத்தரவாதம்"], ["On our solar modules.", "எங்கள் சோலார் மாடியூல்களுக்கு."]],
+        ["190", " km/h", " கிமீ/மணி", ["Wind rated", "காற்று தாங்கும் திறன்"], ["Mounting structures certified by Chartered Engineers.", "சார்ட்டர்டு இன்ஜினியர்கள் சான்றளித்த மவுண்டிங் ஸ்டாண்ட்."]],
+        ["80", " micron", " மைக்ரான்", ["HDG coating", "HDG பூச்சு"], ["Hot-dip galvanization for 10+ years of rust protection.", "10+ ஆண்டுகள் துரு பாதுகாப்புக்கான ஹாட்-டிப் கால்வனைசேஷன்."]]
+      ].map(([n, s, sta, h, d]) => '<div class="spec-card"><b>' + n + t([s, sta]) + '</b><h3>' + t(h) + '</h3><p>' + t(d) + '</p></div>').join("") + '</div>'),
+    sec("", head(["Our promises", "எங்கள் வாக்குறுதிகள்"], ["Six things you can hold us to", "நீங்கள் எங்களிடம் கேட்கக்கூடிய ஆறு உறுதிகள்"], null) +
       cards([
-        [["Engineering-led innovation", "பொறியியல் வழிநடத்தும் புதுமை"], ["Specialised structural engineering teams build mounting structures that withstand tough environmental extremes with absolute safety.", "சிறப்பு கட்டமைப்பு பொறியியல் குழுக்கள் கடுமையான சூழ்நிலைகளையும் முழு பாதுகாப்புடன் தாங்கும் ஸ்டாண்ட்களை உருவாக்குகின்றன."]],
-        [["Tier-1 quality and reliability", "முதல்தர தரம் மற்றும் நம்பகத்தன்மை"], ["World-class equipment backed by robust warranties that protect your investment for decades.", "பல ஆண்டுகள் உங்கள் முதலீட்டைக் காக்கும் வலுவான உத்தரவாதத்துடன் உலகத் தர உபகரணங்கள்."]],
-        [["Uncompromising integrity", "சமரசம் இல்லாத நேர்மை"], ["Total transparency at every step, so you feel secure, valued and empowered.", "ஒவ்வொரு படியிலும் முழு வெளிப்படைத்தன்மை, அதனால் நீங்கள் பாதுகாப்பாகவும் மதிக்கப்பட்டவராகவும் உணர்வீர்கள்."]]
-      ]) +
-      '<p class="cp-quote cp-quote-sm">' + t(["We do not just engineer renewable energy systems. We engineer a healthier tomorrow.", "நாங்கள் புதுப்பிக்கத்தக்க ஆற்றல் அமைப்புகளை மட்டும் உருவாக்கவில்லை. ஆரோக்கியமான நாளையை உருவாக்குகிறோம்."]) + '</p>'),
-    sec("alt", head(["Where we work", "நாங்கள் சேவை செய்யும் இடம்"], ["All over Tamil Nadu", "தமிழ்நாடு முழுவதும்"], ["Our office is in Tirunelveli and we serve homes, businesses, industries and farms across Tamil Nadu, including Tenkasi, Tirunelveli, Thoothukudi, Nagercoil, Kanyakumari and Chennai. Call us and we will confirm a site visit for your location.", "எங்கள் அலுவலகம் திருநெல்வேலியில் உள்ளது. தென்காசி, திருநெல்வேலி, தூத்துக்குடி, நாகர்கோவில், கன்னியாகுமரி, சென்னை உட்பட தமிழ்நாடு முழுவதும் வீடு, வணிகம், தொழிற்சாலை, பண்ணைகளுக்கு சேவை செய்கிறோம். உங்கள் இடத்திற்கு தள ஆய்வு உறுதி செய்ய அழையுங்கள்."]) +
-      ticks([["Free site visit and written quotation", "இலவச தள ஆய்வு மற்றும் எழுத்துப்பூர்வ விலைப்பட்டியல்"], ["Net metering and subsidy paperwork support", "நெட் மீட்டரிங் மற்றும் மானிய ஆவண உதவி"], ["Tamil and English support on call and WhatsApp", "அழைப்பு மற்றும் வாட்ஸ்அப்பில் தமிழ் மற்றும் ஆங்கில ஆதரவு"]])),
-    cta(["Want to know what solar will mean for your bill?", "சோலார் உங்கள் பில்லில் என்ன மாற்றம் தரும் என்று அறிய வேண்டுமா?"])
+        [["Everything in writing", "எல்லாமே எழுத்தில்"], ["Every item, brand, model, warranty and price is listed in your written quotation before you decide.", "நீங்கள் முடிவு செய்யும் முன் ஒவ்வொரு பொருள், பிராண்ட், மாடல், உத்தரவாதம், விலை எழுத்துப்பூர்வ விலைப்பட்டியலில் இருக்கும்."]],
+        [["Sized from your real bills", "உங்கள் உண்மையான பில்லின்படி அளவு"], ["We size your system from your last twelve EB bills, not from a bigger sale.", "பெரிய விற்பனைக்காக அல்ல, உங்கள் கடைசி பன்னிரண்டு EB பில்களின் அடிப்படையில் சிஸ்டத்தை அளவிடுகிறோம்."]],
+        [["Storm-ready structure", "புயலைத் தாங்கும் ஸ்டாண்ட்"], ["Chartered Engineer certified, rated up to 190 km/h, with every structural weld inspected.", "சார்ட்டர்டு இன்ஜினியர் சான்றளித்த, 190 கிமீ/மணி வரை தாங்கும், ஒவ்வொரு வெல்டும் சோதிக்கப்பட்ட ஸ்டாண்ட்."]],
+        [["Paperwork handled", "ஆவண வேலைகள் எங்கள் பொறுப்பு"], ["We help with subsidy registration and net metering follow-up, so you are not left chasing offices.", "மானிய பதிவு மற்றும் நெட் மீட்டரிங் பின்தொடர்தலில் உதவுகிறோம்; நீங்கள் அலுவலகங்களுக்கு அலைய வேண்டாம்."]],
+        [["One team, start to finish", "தொடக்கம் முதல் முடிவு வரை ஒரே குழு"], ["The team that visits your site designs, installs and supports your system.", "உங்கள் இடத்தைப் பார்க்கும் குழுவே வடிவமைத்து, நிறுவி, ஆதரவும் அளிக்கும்."]],
+        [["Support after installation", "நிறுவலுக்குப் பிறகு ஆதரவு"], ["We stay reachable on call and WhatsApp for service and questions.", "சேவை மற்றும் கேள்விகளுக்கு அழைப்பிலும் வாட்ஸ்அப்பிலும் தொடர்பில் இருப்போம்."]]
+      ])),
+    sec("alt", head(["What is covered", "எவை உள்ளடக்கம்"], ["Where each warranty is written", "ஒவ்வொரு உத்தரவாதமும் எங்கே எழுதப்படும்"], null) +
+      '<div class="cp-table"><div class="r h"><span>' + t(["Item", "பொருள்"]) + '</span><span>' + t(["Warranty or rating", "உத்தரவாதம் அல்லது தரம்"]) + '</span><span>' + t(["Where it is written", "எங்கே எழுதப்படும்"]) + '</span></div>' + [
+        [["Solar modules, performance", "சோலார் மாடியூல், செயல்திறன்"], ["30 years", "30 ஆண்டுகள்"], ["Module warranty and your quotation", "மாடியூல் உத்தரவாதம் மற்றும் உங்கள் விலைப்பட்டியல்"]],
+        [["Solar modules, product", "சோலார் மாடியூல், பொருள்"], ["12 years", "12 ஆண்டுகள்"], ["Module warranty and your quotation", "மாடியூல் உத்தரவாதம் மற்றும் உங்கள் விலைப்பட்டியல்"]],
+        [["Mounting structure", "மவுண்டிங் ஸ்டாண்ட்"], ["Up to 190 km/h wind, 80 micron HDG, 10+ years anti-corrosion life", "190 கிமீ/மணி வரை காற்று, 80 மைக்ரான் HDG, 10+ ஆண்டுகள் துரு எதிர்ப்பு"], ["Chartered Engineer certification and your quotation", "சார்ட்டர்டு இன்ஜினியர் சான்றிதழ் மற்றும் உங்கள் விலைப்பட்டியல்"]],
+        [["Inverter and battery", "இன்வெர்ட்டர் மற்றும் பேட்டரி"], ["As given by the maker for the model you choose", "நீங்கள் தேர்வு செய்யும் மாடலுக்கு தயாரிப்பாளர் வழங்குவது"], ["Your quotation lists brand, model and years", "பிராண்ட், மாடல், ஆண்டுகள் உங்கள் விலைப்பட்டியலில் இருக்கும்"]]
+      ].map(([a, b2, c]) => '<div class="r"><span>' + t(a) + '</span><span>' + t(b2) + '</span><span>' + t(c) + '</span></div>').join("") + '</div>' +
+      note(["Warranty terms differ by product and brand, and the exact terms are in your written quotation. We do not promise savings figures we cannot verify: your quotation shows estimates worked out from your own bills.", "உத்தரவாத விதிமுறைகள் பொருள் மற்றும் பிராண்டைப் பொறுத்து மாறும்; சரியான விதிமுறைகள் உங்கள் எழுத்துப்பூர்வ விலைப்பட்டியலில் இருக்கும். எங்களால் உறுதி செய்ய முடியாத சேமிப்பு தொகைகளை நாங்கள் வாக்களிப்பதில்லை: உங்கள் விலைப்பட்டியல் உங்கள் சொந்த பில்களின் அடிப்படையிலான கணிப்பைக் காட்டும்."])),
+    cta(["Want it all in writing for your home?", "உங்கள் வீட்டுக்கு எல்லாவற்றையும் எழுத்தில் பெற வேண்டுமா?"])
   ].join("\n\n");
 
   C.solutions = [

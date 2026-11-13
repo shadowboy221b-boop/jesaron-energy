@@ -526,7 +526,7 @@ if(main){main.addEventListener("play",function(){v.pause();});main.addEventListe
 /* explore viewer: drag to pan, zoom, auto look-around, tap + points */
 (function(){var view=document.getElementById("trView"),layer=document.getElementById("trLayer");if(!view||!layer)return;
 var img=layer.querySelector("img"),cards=view.querySelectorAll(".tr-card"),pins=view.querySelectorAll(".tr-pin");
-var z=1.15,minZ=1.15,maxZ=3,x=0,y=0,vw=0,vh=0,iw=0,ih=0,auto=false,dir=1,raf=0,drag=null,moved=0;
+var z=1,minZ=1,maxZ=3,x=0,y=0,vw=0,vh=0,iw=0,ih=0,auto=false,dir=1,raf=0,drag=null,moved=0;
 function size(){vw=view.clientWidth;vh=view.clientHeight;iw=vw*z;ih=iw*(img.naturalHeight&&img.naturalWidth?img.naturalHeight/img.naturalWidth:1.341);layer.style.width=iw+"px";layer.style.height=ih+"px";clamp();}
 function clamp(){x=Math.min(0,Math.max(vw-iw,x));y=Math.min(0,Math.max(vh-ih,y));layer.style.transform="translate("+x+"px,"+y+"px)";}
 function focusAt(px,py){x=vw/2-px/100*iw;y=vh/2-py/100*ih;clamp();}
@@ -542,12 +542,12 @@ view.addEventListener("pointerdown",function(e){if(e.target.closest(".tr-tools,.
 view.addEventListener("pointermove",function(e){if(!drag)return;var dx=e.clientX-drag.px,dy=e.clientY-drag.py;moved=Math.max(moved,Math.abs(dx)+Math.abs(dy));x=drag.x+dx;y=drag.y+dy;clamp();});
 function up(){drag=null;view.classList.remove("drag");}
 view.addEventListener("pointerup",up);view.addEventListener("pointercancel",up);
-view.addEventListener("click",function(e){var p=e.target.closest(".tr-pin");if(p&&moved<6){var i=p.getAttribute("data-i");stop();var hs=pins[i];if(hs.classList.contains("on")){show(-1);tween(1.15,52,52.5);}else{show(i);tween(2.5,parseFloat(hs.style.left),parseFloat(hs.style.top));}}});
+view.addEventListener("click",function(e){var p=e.target.closest(".tr-pin");if(p&&moved<6){var i=p.getAttribute("data-i");stop();var hs=pins[i];if(hs.classList.contains("on")){show(-1);tween(1,50,50);}else{show(i);tween(2.5,parseFloat(hs.style.left),parseFloat(hs.style.top));}}});
 view.querySelector(".tr-tools").addEventListener("click",function(e){var b=e.target.closest("button");if(!b)return;var a=b.getAttribute("data-tr");
-if(a==="in")zoomTo(z+.4);else if(a==="out")zoomTo(z-.4);else if(a==="reset"){stop();show(-1);tween(1.15,52,52.5);}
-else if(a==="auto"){if(auto){stop();}else{auto=true;b.classList.add("on");loop();}}});
+if(a==="in")zoomTo(z+.4);else if(a==="out")zoomTo(z-.4);else if(a==="reset"){stop();show(-1);tween(1,50,50);}
+else if(a==="auto"){if(auto){stop();}else{if(z<1.3)zoomTo(1.6);auto=true;b.classList.add("on");loop();}}});
 view.addEventListener("wheel",function(e){if(!e.ctrlKey)return;e.preventDefault();zoomTo(z+(e.deltaY<0?.2:-.2));},{passive:false});
-function init(){size();focusAt(52,52.5);}
+function init(){size();focusAt(50,50);}
 if(img.complete)init();else img.addEventListener("load",init);addEventListener("resize",size);
 if("IntersectionObserver"in window)new IntersectionObserver(function(es){if(!es[0].isIntersecting)stop();},{threshold:.1}).observe(view);
 })();
@@ -561,4 +561,23 @@ function step(ts){if(t0===null)t0=ts;var p=Math.min(1,(ts-t0)/dur);out.textConte
 requestAnimationFrame(step);}
 btn.addEventListener("click",function(e){e.stopPropagation();run();});
 if("IntersectionObserver"in window)new IntersectionObserver(function(es){es.forEach(function(x){if(x.isIntersecting&&!auto&&!document.documentElement.classList.contains("noanim")){auto=true;setTimeout(run,700);}});},{threshold:.6}).observe(view);
+})();
+
+
+/* About page: start the entrance animations when each group scrolls into view */
+(function(){var els=document.querySelectorAll(".ab-go");if(!els.length)return;
+if(!("IntersectionObserver"in window)){els.forEach(function(e){e.classList.add("go");});return;}
+var io=new IntersectionObserver(function(es){es.forEach(function(x){if(x.isIntersecting){x.target.classList.add("go");io.unobserve(x.target);}});},{threshold:.2});
+els.forEach(function(e){io.observe(e);});
+/* safety net: if the observer is throttled, reveal what is on screen */
+var t=setInterval(function(){var left=0;els.forEach(function(e){if(e.classList.contains("go"))return;left++;var r=e.getBoundingClientRect();if(r.top<innerHeight*.85&&r.bottom>0){e.classList.add("go");io.unobserve(e);}});if(!left)clearInterval(t);},500);})();
+
+
+/* About page Google map: chips jump to a city; it tours the cities by itself until the visitor touches it */
+(function(){var f=document.getElementById("gmapFrame");if(!f)return;var card=f.closest(".gmap-card"),frame=f.parentNode,chips=[].slice.call(card.querySelectorAll(".gm-chip"));var cur=0,timer=null,touched=false;
+function go(i){cur=i;chips.forEach(function(c,k){c.classList.toggle("on",k===i);});frame.classList.add("swap");f.src=chips[i].getAttribute("data-src");setTimeout(function(){frame.classList.remove("swap");},900);}
+chips.forEach(function(c,i){c.addEventListener("click",function(){touched=true;clearInterval(timer);go(i);});});
+card.addEventListener("pointerenter",function(){touched=true;clearInterval(timer);});
+function start(){if(touched||timer||document.documentElement.classList.contains("noanim"))return;timer=setInterval(function(){if(touched||document.hidden)return;go((cur+1)%chips.length);},6000);}
+if("IntersectionObserver"in window)new IntersectionObserver(function(es){es.forEach(function(x){if(x.isIntersecting)start();else{clearInterval(timer);timer=null;}});},{threshold:.5}).observe(card);
 })();

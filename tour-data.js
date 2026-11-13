@@ -1,10 +1,10 @@
 /* Explore-the-structure viewer (shared by index.html generator script and build-site.js) */
 const HOTSPOTS = [
-  { x: 52, y: 22, h: ["Solar modules", "சோலார் மாடியூல்கள்"], d: ["Panels sit high on the structure, so the shade below stays usable. Exact brand, model and warranty are listed in your quotation.", "பேனல்கள் உயரத்தில் அமைவதால் கீழே நிழல் இடம் பயன்படும். சரியான பிராண்ட், மாடல், உத்தரவாதம் விலைப்பட்டியலில் குறிப்பிடப்படும்."] },
-  { x: 50, y: 36, h: ["Rails and purlins", "ரெயில்கள் மற்றும் பர்லின்கள்"], d: ["Strong cross members hold every panel firmly and spread the load evenly.", "வலிமையான குறுக்கு உறுப்புகள் ஒவ்வொரு பேனலையும் உறுதியாகத் தாங்கி எடையை சமமாகப் பகிரும்."] },
-  { x: 64, y: 54, h: ["Galvanized columns", "கால்வனைஸ் தூண்கள்"], d: ["Hot-dip galvanized steel with an 80-micron coating to resist rust. Built for storms, rated up to 190 km/h.", "துருவை எதிர்க்கும் 80 மைக்ரான் ஹாட்-டிப் கால்வனைஸ் ஸ்டீல். 190 கிமீ/மணி வரை புயலைத் தாங்கும்."] },
-  { x: 66, y: 77, h: ["Base plate", "பேஸ் பிளேட்"], d: ["The base plate is fixed to your slab, so the whole structure stands firm.", "பேஸ் பிளேட் உங்கள் மேல்தளத்தில் பொருத்தப்படுவதால் முழு ஸ்டாண்டும் உறுதியாக நிற்கும்."] },
-  { x: 38, y: 62, h: ["Usable space below", "கீழே பயன்படும் இடம்"], d: ["A raised structure turns the terrace into a shaded sit-out, a drying area or a play space.", "உயர்த்தப்பட்ட ஸ்டாண்ட் மொட்டை மாடியை நிழல் அமர்விடமாக, துணி காயவைக்கும் இடமாக மாற்றும்."] }
+  { x: 62, y: 25.8, h: ["Solar modules", "சோலார் மாடியூல்கள்"], d: ["Panels sit high on the structure, so the shade below stays usable. Exact brand, model and warranty are listed in your quotation.", "பேனல்கள் உயரத்தில் அமைவதால் கீழே நிழல் இடம் பயன்படும். சரியான பிராண்ட், மாடல், உத்தரவாதம் விலைப்பட்டியலில் குறிப்பிடப்படும்."] },
+  { x: 44, y: 36.6, h: ["Rails and purlins", "ரெயில்கள் மற்றும் பர்லின்கள்"], d: ["Strong cross members hold every panel firmly and spread the load evenly.", "வலிமையான குறுக்கு உறுப்புகள் ஒவ்வொரு பேனலையும் உறுதியாகத் தாங்கி எடையை சமமாகப் பகிரும்."] },
+  { x: 63, y: 53.8, h: ["Galvanized columns", "கால்வனைஸ் தூண்கள்"], d: ["Hot-dip galvanized steel with an 80-micron coating to resist rust. Built for storms, rated up to 190 km/h.", "துருவை எதிர்க்கும் 80 மைக்ரான் ஹாட்-டிப் கால்வனைஸ் ஸ்டீல். 190 கிமீ/மணி வரை புயலைத் தாங்கும்."] },
+  { x: 67, y: 78.5, h: ["Base plate", "பேஸ் பிளேட்"], d: ["The base plate is fixed to your slab, so the whole structure stands firm.", "பேஸ் பிளேட் உங்கள் மேல்தளத்தில் பொருத்தப்படுவதால் முழு ஸ்டாண்டும் உறுதியாக நிற்கும்."] },
+  { x: 30, y: 66.7, h: ["Usable space below", "கீழே பயன்படும் இடம்"], d: ["A raised structure turns the terrace into a shaded sit-out, a drying area or a play space.", "உயர்த்தப்பட்ட ஸ்டாண்ட் மொட்டை மாடியை நிழல் அமர்விடமாக, துணி காயவைக்கும் இடமாக மாற்றும்."] }
 ];
 
 function viewer(t) {
@@ -14,7 +14,7 @@ function viewer(t) {
   const streaks = [8, 17, 26, 34, 43, 52, 61, 70, 79, 88].map((y, i) => `<i class="w" style="top:${y}%;--t:${(0.55 + (i % 4) * 0.12).toFixed(2)}s;--dl:-${(i * 0.17).toFixed(2)}s"></i>`).join("");
   return `<div class="tr-view" id="trView">
       <div class="tr-layer" id="trLayer">
-        <img src="/images/family-terrace.webp" alt="Elevated rooftop solar structure with a family sit-out underneath (illustration)" width="1000" height="1341" loading="lazy" draggable="false">
+        <img src="/images/structure-storm-viewer.webp" alt="Rooftop solar mounting structure standing firm in heavy rain and wind (illustration)" width="1100" height="1356" loading="lazy" draggable="false">
         ${pins}
       </div>
       <div class="tr-fx" aria-hidden="true"><div class="rain"></div>${streaks}<div class="flash"></div></div>
@@ -42,7 +42,7 @@ function render(t) {
     </div>
     <div class="tr-view rv rv-z" id="trView">
       <div class="tr-layer" id="trLayer">
-        <img src="/images/family-terrace.webp" alt="Elevated rooftop solar structure with a family sit-out underneath (illustration)" width="1000" height="1341" loading="lazy" draggable="false">
+        <img src="/images/structure-storm-viewer.webp" alt="Rooftop solar mounting structure standing firm in heavy rain and wind (illustration)" width="1100" height="1356" loading="lazy" draggable="false">
         ${pins}
       </div>
       <div class="tr-tools">
