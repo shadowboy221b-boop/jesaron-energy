@@ -765,7 +765,7 @@ ${["", ...PAGES.map(p => p.slug), ...PRODUCT_PAGES.map(p => p.slug)].map(s => ` 
 </urlset>
 `);
 fs.writeFileSync("robots.txt", `User-agent: *\nAllow: /\n\nSitemap: ${BASE}/sitemap.xml\n`);
-fs.writeFileSync("vercel.json", JSON.stringify({ cleanUrls: true, trailingSlash: false, redirects: [{ source: "/rooftop-solar-tirunelveli", destination: "/rooftop-solar-tamil-nadu", permanent: true }] }, null, 2) + "\n");
+fs.writeFileSync("vercel.json", JSON.stringify({ cleanUrls: true, trailingSlash: false, redirects: [{ source: "/rooftop-solar-tirunelveli", destination: "/rooftop-solar-tamil-nadu", permanent: true }].concat(BASE.includes("jesaronenergy.com") ? [{ source: "/:path(.*)", has: [{ type: "host", value: "www.jesaronenergy.com" }], destination: BASE + "/:path", permanent: true }, { source: "/:path(.*)", has: [{ type: "host", value: "jeasaron-solar.vercel.app" }], destination: BASE + "/:path", permanent: true }] : []) }, null, 2) + "\n");
 
 /* ---------------- Tamil dictionary ---------------- */
 Object.assign(TA, {

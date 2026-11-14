@@ -6,6 +6,28 @@
       "source": "/rooftop-solar-tirunelveli",
       "destination": "/rooftop-solar-tamil-nadu",
       "permanent": true
+    },
+    {
+      "source": "/:path(.*)",
+      "has": [
+        {
+          "type": "host",
+          "value": "www.jesaronenergy.com"
+        }
+      ],
+      "destination": "https://jesaronenergy.com/:path",
+      "permanent": true
+    },
+    {
+      "source": "/:path(.*)",
+      "has": [
+        {
+          "type": "host",
+          "value": "jeasaron-solar.vercel.app"
+        }
+      ],
+      "destination": "https://jesaronenergy.com/:path",
+      "permanent": true
     }
   ]
 }
