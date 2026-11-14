@@ -76,7 +76,7 @@ PAGES.forEach(p => {
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 ${FONTS}
-<script>var t="navy";try{t=localStorage.getItem("theme3")||"navy"}catch(e){}if(t!=="gold")document.documentElement.setAttribute("data-theme",t)</script>
+<script>document.documentElement.setAttribute("data-theme","navy")</script>
 <link rel="stylesheet" href="/style.css">
 <meta property="og:type" content="website">
 <meta property="og:title" content="${esc(p.title)}">
@@ -108,7 +108,6 @@ ${waFloat}
 
 ${require("fs").readFileSync("popup-snippet.html", "utf8")}
 <script src="/main.js"></script>
-<script src="/theme.js"></script>
 <script src="/i18n.js"></script>
 </body>
 </html>
