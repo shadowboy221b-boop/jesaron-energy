@@ -150,7 +150,7 @@ const PAGES = [
   {
     slug: "solar-products", tag: ["Quality Parts, Clearly Listed", "தரமான பாகங்கள், தெளிவான பட்டியல்"], photo2: "images/wind-sunset.webp", name: ["Solar Products", "சோலார் பொருட்கள்"], photo: "images/structure-storm-wide.webp", photoAlt: "Elevated mounting structure with solar modules on a terrace, shown in heavy rain (illustration)", pos: "50% 40%",
     title: "Solar Panels, Inverters & Mounting Structures | Jesaron Energy",
-    desc: "Solar modules, inverters, mounting structures, batteries and accessories supplied with installation for homes, businesses and farms.",
+    desc: "Solar modules, inverters, mounting structures and accessories supplied with installation for homes, businesses and farms.",
     titleTa: "சோலார் பேனல், இன்வெர்ட்டர், ஸ்டாண்ட் | ஜெசரோன் எனர்ஜி",
     h1: ["Solar products we supply and install", "நாங்கள் வழங்கி நிறுவும் சோலார் பொருட்கள்"],
     lead: ["A solar system is only as good as its parts. We supply the full set and tell you what each item is and why we chose it.", "சோலார் சிஸ்டம் அதன் பாகங்களின் தரத்தைப் பொறுத்தது. முழு தொகுப்பையும் வழங்கி, ஒவ்வொன்றும் என்ன, ஏன் தேர்வு செய்தோம் என்று சொல்வோம்."],
@@ -158,7 +158,6 @@ const PAGES = [
       [["Solar Modules", "சோலார் மாட்யூல்கள்"], ["Mono-crystalline panels in the wattage that fits your roof. Bifacial and high-efficiency options where they make sense.", "உங்கள் மேற்கூரைக்கு ஏற்ற வாட்டேஜில் மோனோ-கிரிஸ்டலைன் பேனல்கள். பொருத்தமான இடங்களில் பைஃபேசியல் மற்றும் உயர்-திறன் தேர்வுகள்."]],
       [["Solar Inverters", "சோலார் இன்வெர்ட்டர்கள்"], ["On-grid, hybrid and off-grid inverters with monitoring so you can see your generation.", "உற்பத்தியைப் பார்க்க கண்காணிப்புடன் ஆன்-கிரிட், ஹைப்ரிட், ஆஃப்-கிரிட் இன்வெர்ட்டர்கள்."]],
       [["Mounting Structures", "பொருத்தும் ஸ்டாண்ட்கள்"], ["Hot-dip galvanised and powder-coated structures, from flat-roof frames to raised terrace structures.", "ஹாட்-டிப் கால்வனைஸ்டு மற்றும் பவுடர் கோட் ஸ்டாண்ட்கள்; தட்டை மேற்கூரை ஃப்ரேம் முதல் உயர்த்திய மாடி ஸ்டாண்ட் வரை."]],
-      [["Batteries & Storage", "பேட்டரிகள் & சேமிப்பு"], ["Lithium and lead-acid batteries for backup and hybrid systems.", "பேக்அப் மற்றும் ஹைப்ரிட் சிஸ்டம்களுக்கு லித்தியம் மற்றும் லெட்-ஆசிட் பேட்டரிகள்."]],
       [["Solar Accessories", "சோலார் துணைப்பொருட்கள்"], ["Cables, connectors, DC and AC protection, earthing kits and monitoring devices.", "கேபிள், கனெக்டர், DC மற்றும் AC பாதுகாப்பு, எர்த்திங் கிட், கண்காணிப்பு கருவிகள்."]]
     ],
     suitsTitle: ["Why the parts matter", "பாகங்கள் ஏன் முக்கியம்"],
@@ -437,10 +436,10 @@ function patchHome() {
       <a href="#top">Home</a>
       <a href="#about">About</a>
       <div class="dd"><a href="#solutions" class="dd-t" aria-haspopup="true">Services</a><div class="dd-m" role="menu"><a href="/residential-solar" role="menuitem">Residential Solar</a><a href="/commercial-solar" role="menuitem">Commercial Solar</a><a href="/industrial-solar" role="menuitem">Industrial Solar</a><a href="/agricultural-solar" role="menuitem">Agricultural Solar</a><a href="/solar-consultation" role="menuitem">Solar Consultation</a><a href="/battery-energy-storage" role="menuitem">Battery Energy Storage</a><a href="/solar-sizes" role="menuitem">Solar Sizes</a><a href="/solutions" class="dd-all" role="menuitem">All services</a></div></div>
-      <div class="dd"><a href="#products" class="dd-t" aria-haspopup="true">Products</a><div class="dd-m" role="menu"><a href="/solar-modules" role="menuitem">Solar Modules</a><a href="/solar-inverters" role="menuitem">Solar Inverters</a><a href="/mounting-structures" role="menuitem">Mounting Structures</a><a href="/battery-energy-storage" role="menuitem">Batteries &amp; Storage</a><a href="/solar-accessories" role="menuitem">Solar Accessories</a><a href="/solar-products" class="dd-all" role="menuitem">All products</a></div></div>
-      <a href="#calc">Solar Calculator</a>
       <a href="/guarantee-solar">Guarantee Solar</a>
+      <div class="dd"><a href="#products" class="dd-t" aria-haspopup="true">Products</a><div class="dd-m" role="menu"><a href="/solar-modules" role="menuitem">Solar Modules</a><a href="/solar-inverters" role="menuitem">Solar Inverters</a><a href="/mounting-structures" role="menuitem">Mounting Structures</a><a href="/solar-accessories" role="menuitem">Solar Accessories</a><a href="/solar-products" class="dd-all" role="menuitem">All products</a></div></div>
       <a href="#subsidy">Subsidy</a>
+      <a href="#calc">Solar Calculator</a>
       <a href="#faq">FAQ</a>
       <button class="lang" id="lang" type="button" aria-label="தமிழுக்கு மாற்று">தமிழ்</button>
       <a class="btn btn-sm" href="#contact">Free site visit</a>
@@ -465,7 +464,7 @@ function patchHome() {
     ["solar-consultation", ["Solar System Design", "சோலார் சிஸ்டம் வடிவமைப்பு"], ["Layout, sizing, structure and protection planned on paper first.", "அமைப்பு, அளவு, ஸ்டாண்ட், பாதுகாப்பு ஆகியவை முதலில் காகிதத்தில் திட்டமிடப்படும்."]],
     ["battery-energy-storage", ["Battery Energy Storage Systems", "பேட்டரி ஆற்றல் சேமிப்பு சிஸ்டம்"], ["Backup for power cuts and storage for hybrid and off-grid systems.", "மின்வெட்டுக்கு பேக்அப்; ஹைப்ரிட் மற்றும் ஆஃப்-கிரிட் சிஸ்டம்களுக்கு சேமிப்பு."]]
   ];
-  const prods = [["Solar Modules", "சோலார் மாட்யூல்கள்"], ["Solar Inverters", "சோலார் இன்வெர்ட்டர்கள்"], ["Mounting Structures", "பொருத்தும் ஸ்டாண்ட்கள்"], ["Batteries & Storage", "பேட்டரிகள் & சேமிப்பு"], ["Solar Accessories", "சோலார் துணைப்பொருட்கள்"]];
+  const prods = [["Solar Modules", "சோலார் மாட்யூல்கள்"], ["Solar Inverters", "சோலார் இன்வெர்ட்டர்கள்"], ["Mounting Structures", "பொருத்தும் ஸ்டாண்ட்கள்"], ["Solar Accessories", "சோலார் துணைப்பொருட்கள்"]];
   const block = `<!-- SOLUTIONS -->
 <section class="sec alt" id="solutions">
   <div class="wrap">
@@ -521,7 +520,7 @@ idx = idx.replace('<li><a href="#popular">', '<li><a href="#sizes">');
 
 /* JSON-LD for the homepage */
 const org = {
-  "@context": "https://schema.org", "@type": "LocalBusiness", name: "Jesaron Energy", slogan: "Your Power Our Promise", url: BASE + "/", telephone: PHONE,
+  "@context": "https://schema.org", "@type": "LocalBusiness", name: "Jesaron Energy", slogan: "Your Power Our Promise", url: BASE + "/", telephone: PHONE, email: "business@jesaronenergy.com",
   description: "Solar for homes, businesses, industries and farms: design, supply, installation, net metering and subsidy support.",
   areaServed: CITY_AREAS, address: ADDRESS, image: BASE + "/logo.png",
   hasOfferCatalog: { "@type": "OfferCatalog", name: "Solar services", itemListElement: PAGES.map(p => ({ "@type": "Offer", itemOffered: { "@type": "Service", name: p.name[0], url: BASE + "/" + p.slug } })) }
@@ -608,7 +607,7 @@ const FONTS = idx.match(/<link href="https:\/\/fonts\.googleapis\.com[^>]*>/)[0]
 [...PAGES, ...PRODUCT_PAGES].forEach(p => {
   const url = `${BASE}/${p.slug}`;
   TA[p.name[0]] = p.name[1];
-  const other = p.kind === "product" ? [byslug["solar-products"], ...PRODUCT_PAGES.filter(x => x.slug !== p.slug), byslug["battery-energy-storage"]] : PAGES.filter(x => x.slug !== p.slug);
+  const other = p.kind === "product" ? [byslug["solar-products"], ...PRODUCT_PAGES.filter(x => x.slug !== p.slug)] : PAGES.filter(x => x.slug !== p.slug);
   const ld = [
     { "@context": "https://schema.org", "@type": "Service", name: p.name[0], description: p.desc, areaServed: "Tamil Nadu, India", url, provider: { "@type": "LocalBusiness", name: "Jesaron Energy", telephone: PHONE, url: BASE + "/", address: ADDRESS } },
     { "@context": "https://schema.org", "@type": "FAQPage", mainEntity: p.faqs.map(([q, a]) => ({ "@type": "Question", name: q[0], acceptedAnswer: { "@type": "Answer", text: a[0] } })) },
@@ -677,7 +676,7 @@ ${SLIM_ALL ? "" : `<section class="sec intro">
 </section>
 `}
 
-${SLIM_ANY ? "" : `<section class="sec alt how">
+${true ? "" : `<section class="sec alt how">
   <div class="wrap how-grid">
     <div><span class="eyebrow">${t(C.how)}</span><h2>${t(["From first call to working system", "முதல் அழைப்பிலிருந்து இயங்கும் சிஸ்டம் வரை"])}</h2></div>
     <div class="how-text">
@@ -749,6 +748,7 @@ ${footer}
 
 ${waFloat}
 
+${require("fs").readFileSync("popup-snippet.html", "utf8")}
 <script src="/main.js"></script>
 <script src="/theme.js"></script>
 <script src="/i18n.js"></script>

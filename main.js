@@ -589,3 +589,22 @@ var n=window.innerWidth<800?14:28,f=document.createDocumentFragment();
 for(var i=0;i<n;i++){var s=document.createElement("i");s.className="hx2-sp";var z=2+Math.random()*4;
 s.style.cssText="left:"+(Math.random()*100).toFixed(1)+"%;width:"+z.toFixed(1)+"px;height:"+z.toFixed(1)+"px;--t:"+(7+Math.random()*8).toFixed(1)+"s;--dl:-"+(Math.random()*12).toFixed(1)+"s;--dx:"+((Math.random()-.5)*90).toFixed(0)+"px";f.appendChild(s);}
 box.appendChild(f);})();
+
+
+/* booking popup: shows once per visit, photo on the left, form on the right, closes with X / Esc / outside click */
+(function(){var ov=document.getElementById("jpOv");if(!ov)return;var card=ov.querySelector(".jp-card"),form=document.getElementById("jpForm"),KEY="jePopSeen",last=null;
+function seen(){try{return sessionStorage.getItem(KEY)==="1";}catch(e){return false;}}
+function mark(){try{sessionStorage.setItem(KEY,"1");}catch(e){}}
+function open(){if(ov.classList.contains("on"))return;last=document.activeElement;ov.hidden=false;ov.setAttribute("aria-hidden","false");document.body.classList.add("jp-lock");requestAnimationFrame(function(){requestAnimationFrame(function(){ov.classList.add("on");setTimeout(function(){var i=form.querySelector("input");if(i)i.focus({preventScroll:true});},420);});});}
+function close(){mark();ov.classList.remove("on");ov.setAttribute("aria-hidden","true");document.body.classList.remove("jp-lock");setTimeout(function(){ov.hidden=true;},400);if(last&&last.focus)try{last.focus({preventScroll:true});}catch(e){}}
+document.getElementById("jpClose").addEventListener("click",close);document.getElementById("jpLater").addEventListener("click",close);
+ov.addEventListener("click",function(e){if(!card.contains(e.target))close();});
+document.addEventListener("keydown",function(e){if(e.key==="Escape"&&ov.classList.contains("on"))close();if(e.key==="Tab"&&ov.classList.contains("on")){var f=[].slice.call(ov.querySelectorAll("button,input,select,a[href]")).filter(function(x){return !x.disabled&&x.offsetParent!==null;});if(!f.length)return;var a=f[0],z=f[f.length-1];if(e.shiftKey&&document.activeElement===a){e.preventDefault();z.focus();}else if(!e.shiftKey&&document.activeElement===z){e.preventDefault();a.focus();}}});
+form.addEventListener("submit",function(e){e.preventDefault();var ok=true;["name","phone","area"].forEach(function(n){var el=form.elements[n],bad=!el.value.trim();el.classList.toggle("bad",bad);if(bad)ok=false;});if(!ok)return;
+var num=(typeof SITE!=="undefined"&&SITE.phone)?SITE.phone:"917904724241";
+var msg=["Hi Jesaron Energy, I want a free site visit.","Name: "+form.name.value.trim(),"Phone: "+form.phone.value.trim(),"Area: "+form.area.value.trim(),"Monthly bill: "+form.bill.value].join("\n");
+window.open("https://wa.me/"+num+"?text="+encodeURIComponent(msg),"_blank","noopener");close();});
+form.addEventListener("input",function(e){if(e.target.classList)e.target.classList.remove("bad");});
+if(!seen()&&!/[?&]nopopup/.test(location.search))setTimeout(open,1400);
+window.openBooking=open;
+})();

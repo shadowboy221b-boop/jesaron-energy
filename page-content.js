@@ -75,12 +75,12 @@ module.exports = function (T, esc) {
         ${abStat(100, "%", "%", ["Structural welds inspected", "வெல்டிங் ஆய்வு"], 3)}
       </div>
     </div></section>`,
-    sec("ab-founder", '<div class="founder-grid ab-go"><div class="founder-ph"><img src="/images/founder-rahul.webp" alt="Rahul, founder of Jesaron Energy" width="800" height="800" loading="lazy"></div><div class="founder-tx">' +
+    sec("ab-founder", '<div class="founder-grid ab-go"><div class="founder-ph"><img src="/images/founder-rahul.webp" alt="Rakul K, founder of Jesaron Energy" width="800" height="800" loading="lazy"></div><div class="founder-tx">' +
       '<span class="eyebrow">' + t(["Meet the founder", "நிறுவனரைச் சந்தியுங்கள்"]) + '</span>' +
-      '<h2>' + t(["Rahul", "ராகுல்"]) + '</h2>' +
-      '<p class="founder-role">' + t(["Founder, Jesaron Energy", "நிறுவனர், ஜெசரோன் எனர்ஜி"]) + '</p>' +
-      '<p class="muted cp-p">' + t(["Rahul leads Jesaron Energy, the team behind every site visit, design and installation. Call or WhatsApp us and we will confirm a free site visit for your home, business or farm.", "ராகுல் ஜெசரோன் எனர்ஜியை வழிநடத்துகிறார்; ஒவ்வொரு தள ஆய்வு, வடிவமைப்பு, நிறுவலுக்குப் பின்னால் இருப்பது இந்தக் குழுவே. அழையுங்கள் அல்லது வாட்ஸ்அப் செய்யுங்கள்; உங்கள் வீடு, வணிகம் அல்லது பண்ணைக்கு இலவச தள ஆய்வை உறுதி செய்வோம்."]) + '</p>' +
-      '<p><a class="btn" href="#" data-wa>' + t(["Chat on WhatsApp", "வாட்ஸ்அப்பில் பேசுங்கள்"]) + '</a></p></div></div>'),
+      '<h2>' + t(["Rakul K", "ரகுல் கே"]) + '</h2>' +
+      '<p class="founder-role">' + t(["Founder, Jesaron Energy", "நிறுவனர், ஜெசரோன் எனர்ஜி"]) + '</p>' + '<p class="founder-edu"><b>' + t(["Education", "கல்வி"]) + '</b> ME (Energy Engineering)</p>' +
+      '<p class="muted cp-p">' + t(["Rakul K leads Jesaron Energy, the team behind every site visit, design and installation. Call or WhatsApp us and we will confirm a free site visit for your home, business or farm.", "ரகுல் கே ஜெசரோன் எனர்ஜியை வழிநடத்துகிறார்; ஒவ்வொரு தள ஆய்வு, வடிவமைப்பு, நிறுவலுக்குப் பின்னால் இருப்பது இந்தக் குழுவே. அழையுங்கள் அல்லது வாட்ஸ்அப் செய்யுங்கள்; உங்கள் வீடு, வணிகம் அல்லது பண்ணைக்கு இலவச தள ஆய்வை உறுதி செய்வோம்."]) + '</p>' +
+      '<p class="founder-mail"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18v12H3z"/><path d="M3 7l9 7 9-7"/></svg><a href="mailto:rakul.k@jesaronenergy.com">rakul.k@jesaronenergy.com</a></p>' + '<p><a class="btn" href="#" data-wa>' + t(["Chat on WhatsApp", "வாட்ஸ்அப்பில் பேசுங்கள்"]) + '</a></p></div></div>'),
     `<section class="sec ab-dark ab-vision"><div class="ab-vbg"></div><div class="wrap">
       <span class="eyebrow light">${t(["Our vision", "எங்கள் நோக்கம்"])}</span>
       <h2 class="ab-h1 ab-go">${t(["Pure air for the next generation", "அடுத்த தலைமுறைக்கு தூய காற்று"])}</h2>
@@ -137,7 +137,7 @@ module.exports = function (T, esc) {
         [["Lost generation (A - B - C)", "இழந்த உற்பத்தி (A - B - C)"], "300", "650", ["Worked out from the above", "மேலே உள்ளவற்றிலிருந்து கணக்கிடப்படும்"]]
       ];
       return '<div class="gg-head"><span class="eyebrow light">' + t(["Generation Guarantee", "உற்பத்தி உத்தரவாதம்"]) + '</span>' +
-        '<h2>' + t(["Generation Guarantee With", "உற்பத்தி உத்தரவாதத்துடன்"]) + ' <em>' + t(["Money-Back Promise", "பணம் திரும்பப் பெறும் உறுதி"]) + '</em></h2>' +
+        '<h2>' + t(["Jesaron Generation Guarantee With", "ஜெசரோன் உற்பத்தி உத்தரவாதத்துடன்"]) + ' <em>' + t(["Money-Back Promise", "பணம் திரும்பப் பெறும் உறுதி"]) + '</em></h2>' +
         '<p>' + t(["If your solar system generates less than the guarantee written in your quotation, we compensate you for the lost units.", "உங்கள் விலைப்பட்டியலில் எழுதப்பட்ட உத்தரவாதத்தை விட உங்கள் சோலார் சிஸ்டம் குறைவாக உற்பத்தி செய்தால், இழந்த யூனிட்களுக்கு நாங்கள் ஈடு தருவோம்."]) + '</p></div>' +
         '<ol class="gg-steps">' + [
           [["We write the guarantee", "உத்தரவாதத்தை எழுதித் தருவோம்"], ["For your roof and system size, your quotation states the yearly units we guarantee.", "உங்கள் மேற்கூரை மற்றும் சிஸ்டம் அளவுக்கு, நாங்கள் உத்தரவாதம் தரும் ஆண்டு யூனிட்களை விலைப்பட்டியலில் குறிப்பிடுவோம்."]],
@@ -146,7 +146,7 @@ module.exports = function (T, esc) {
         ].map(([h, p], i) => '<li><b>' + (i + 1) + '</b><div><h3>' + t(h) + '</h3><p>' + t(p) + '</p></div></li>').join("") + '</ol>' +
         '<div class="gg-table" role="table"><div class="r h" role="row"><span>' + t(["Metric", "அளவீடு"]) + '</span><span>' + t(["Year 1", "முதல் ஆண்டு"]) + '</span><span>' + t(["Years 2 to 5 (total)", "2 முதல் 5 ஆண்டுகள் (மொத்தம்)"]) + '</span><span>' + t(["Where it comes from", "எங்கிருந்து வரும்"]) + '</span></div>' +
         rows.map(([a, y1, y2, src]) => '<div class="r" role="row"><span>' + t(a) + '</span><span>' + y1 + '</span><span>' + y2 + '</span><span>' + t(src) + '</span></div>').join("") +
-        '<div class="r win" role="row"><span>' + t(["Compensation at Rs 6 per unit", "யூனிட்டுக்கு ரூ 6 வீதம் ஈடு"]) + '</span><span>Rs 1,800</span><span>Rs 3,900</span><span>' + t(["Credited to you", "உங்களுக்கு வரவு வைக்கப்படும்"]) + '</span></div></div>' +
+        '<div class="r win" role="row"><span>' + t(["Compensation at Rs 8 per unit", "யூனிட்டுக்கு ரூ 8 வீதம் ஈடு"]) + '</span><span>Rs 2,400</span><span>Rs 5,200</span><span>' + t(["Credited to you", "உங்களுக்கு வரவு வைக்கப்படும்"]) + '</span></div></div>' +
         '<p class="gg-note">' + t(["*Sample figures for a 5 kW rooftop system. The guaranteed units, the rate per unit and the conditions are written in your quotation.", "*5 kW ரூஃப்டாப் சிஸ்டத்துக்கான மாதிரி எண்கள். உத்தரவாத யூனிட், யூனிட் விலை, நிபந்தனைகள் உங்கள் விலைப்பட்டியலில் எழுதப்படும்."]) + '</p>';
     })()),
     sec("alt", head(["Guarantee Solar", "உத்தரவாத சோலார்"], ["What Jesaron stands behind", "ஜெசரோன் எதன் பின்னால் நிற்கிறது"], ["Solar is a long-term decision. Here is what we back, in writing, so you know exactly what you are buying.", "சோலார் ஒரு நீண்டகால முடிவு. நீங்கள் என்ன வாங்குகிறீர்கள் என்று தெளிவாக அறிய, நாங்கள் எழுத்தில் உறுதி அளிப்பவை இதோ."]) +

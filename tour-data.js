@@ -18,7 +18,7 @@ function viewer(t) {
         ${pins}
       </div>
       <div class="tr-fx" aria-hidden="true"><div class="rain"></div>${streaks}<div class="flash"></div></div>
-      <button class="tr-storm" type="button" id="trStorm">&#9889; ${L(["Storm test", "புயல் சோதனை"])}</button>
+      <button class="tr-storm" type="button" id="trStorm"><span class="ic">&#9889;</span>${L(["Storm test", "புயல் சோதனை"])}</button>
       <div class="tr-wind" id="trWind" aria-live="polite"><small>${L(["Wind speed", "காற்றின் வேகம்"])}</small><b><span id="trKmh">0</span> km/h</b><em id="trHold">${L(["The structure holds firm", "ஸ்டாண்ட் உறுதியாக நிற்கிறது"])}</em></div>
       <div class="tr-tools">
         <button type="button" data-tr="in" aria-label="Zoom in">+</button>

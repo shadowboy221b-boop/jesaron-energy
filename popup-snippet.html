@@ -1,0 +1,29 @@
+<!-- BOOKING POPUP -->
+<div class="jp-ov" id="jpOv" hidden aria-hidden="true">
+  <div class="jp-card" role="dialog" aria-modal="true" aria-labelledby="jpTitle">
+    <button class="jp-x" type="button" id="jpClose" aria-label="Close">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+    </button>
+    <div class="jp-photo" aria-hidden="true"><i class="jp-glow"></i></div>
+    <form class="jp-form" id="jpForm" novalidate>
+      <span class="jp-badge">Free site visit</span>
+      <h2 id="jpTitle">Book your free site visit</h2>
+      <p class="jp-sub">Get a written quotation and PM Surya Ghar subsidy guidance</p>
+      <label class="lf"><span>Full name</span><input name="name" required autocomplete="name"></label>
+      <label class="lf"><span>WhatsApp number</span><input name="phone" type="tel" inputmode="tel" required autocomplete="tel"></label>
+      <label class="lf"><span>Town / PIN code</span><input name="area" required></label>
+      <label class="lf"><span>Monthly electricity bill</span>
+        <select name="bill">
+          <option value="Below ₹1,500">Below ₹1,500</option>
+          <option value="₹1,500 - ₹2,500" selected>₹1,500 - ₹2,500</option>
+          <option value="₹2,500 - ₹4,000">₹2,500 - ₹4,000</option>
+          <option value="₹4,000 - ₹8,000">₹4,000 - ₹8,000</option>
+          <option value="Above ₹8,000">Above ₹8,000</option>
+        </select>
+      </label>
+      <button class="btn jp-go" type="submit">Book my free site visit</button>
+      <button class="jp-later" type="button" id="jpLater">Maybe later</button>
+      <p class="jp-fine">This opens WhatsApp with your details filled in. Nothing is stored on this website.</p>
+    </form>
+  </div>
+</div>
